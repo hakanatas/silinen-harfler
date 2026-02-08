@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silinen Harfler - Bulmaca Üretici</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Forum&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:'Outfit',system-ui,-apple-system,sans-serif;
+  background:#FAFAFA;color:#1F2937;
+  min-height:100vh;display:flex;flex-direction:column;
+  overflow-x:hidden;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#D8C7BD;color:#22495A}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#f5f5f5}
+::-webkit-scrollbar-thumb{background:#D8C7BD;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#22495A}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+:root{
+  --teal:#22495A;--dark-teal:#1A3642;--beige:#D8C7BD;
+  --light-beige:#F2EBE7;--cream:#FAFAFA;--text:#1F2937;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;
+  --gray-600:#4b5563;--gray-800:#1f2937;
+  --green-100:#dcfce7;--green-500:#22c55e;--green-600:#16a34a;
+  --font-serif:'Caudex',Georgia,serif;
+  --font-display:'Forum','Caudex',serif;
+  --shadow-card:0 4px 6px -1px rgba(0,0,0,.04),0 2px 4px -1px rgba(0,0,0,.02);
+  --shadow-lg:0 8px 25px rgba(0,0,0,.08);
+}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* Background Decor */
+.bg-decor1{position:fixed;top:0;right:0;width:500px;height:500px;background:rgba(216,199,189,.1);border-radius:50%;filter:blur(100px);z-index:-1;pointer-events:none}
+.bg-decor2{position:fixed;bottom:0;left:0;width:600px;height:600px;background:rgba(34,73,90,.05);border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none}
+
+/* Header */
+.hdr{
+  width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--gray-100);padding:16px 24px;
+  display:flex;justify-content:center;align-items:center;
+  position:sticky;top:0;z-index:40;
+}
+.hdr-inner{display:flex;align-items:center;gap:12px}
+.hdr-icon{width:40px;height:40px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:700}
+.hdr-title{font-family:var(--font-display);font-size:1.5rem;color:var(--teal);letter-spacing:.02em;font-weight:700}
+.hdr-sub{font-size:.8rem;color:var(--gray-400);margin-left:4px}
+
+/* Controls */
+.controls{
+  text-align:center;padding:24px 20px;
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.btn{
+  padding:12px 24px;border:none;border-radius:12px;
+  font-size:.875rem;font-weight:600;cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{
+  background:var(--teal);color:#fff;
+  box-shadow:0 4px 12px rgba(34,73,90,.2);
+}
+.btn-primary:hover{background:var(--dark-teal);transform:translateY(-1px)}
+.btn-secondary{
+  background:#fff;border:1px solid var(--gray-200);color:var(--gray-600);
+}
+.btn-secondary:hover{background:var(--gray-50);transform:translateY(-1px)}
+
+/* Container */
+.container{max-width:48rem;margin:0 auto;padding:0 16px 40px}
+@media(min-width:768px){.container{padding:0 32px 40px}}
+
+/* Card base */
+.card{
+  background:#fff;box-shadow:var(--shadow-card);
+  border:1px solid rgba(229,231,235,.5);border-radius:1rem;
+}
+
+/* Kademe cards */
+.kademe{
+  background:#fff;border-radius:1.5rem;padding:28px;
+  margin-bottom:24px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-card);border:1px solid rgba(229,231,235,.5);
+  animation:slideUp .4s ease-out forwards;
+}
+.kademe-top-line{
+  position:absolute;top:0;left:0;width:100%;height:5px;
+  background:linear-gradient(90deg,var(--beige),var(--teal));
+}
+.kademe-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;margin-top:8px}
+.kademe-blocks{display:flex;gap:5px}
+.kademe-block{width:24px;height:44px;background:var(--teal);border-radius:6px}
+.kademe-title{
+  font-family:var(--font-display);font-size:1.5rem;font-weight:700;
+  color:var(--teal);letter-spacing:.01em;
+}
+.kademe-subtitle{
+  font-size:.75rem;color:var(--gray-400);font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.kademe-desc{
+  color:var(--gray-500);font-size:.9rem;margin-bottom:24px;line-height:1.6;
+}
+
+/* Puzzle letter boxes */
+.puzzle-row{
+  display:flex;justify-content:center;gap:0;
+  margin-bottom:12px;flex-wrap:wrap;
+}
+.letter-box{
+  width:48px;height:48px;
+  border:2px solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:700;font-family:var(--font-serif);
+  color:var(--teal);background:#fff;margin-left:-2px;
+  transition:all .15s;
+}
+.letter-box:first-child{margin-left:0;border-top-left-radius:8px;border-bottom-left-radius:8px}
+.letter-box:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}
+.letter-box.empty{background:var(--light-beige);color:transparent}
+
+/* Answer section */
+.answer-section{margin-top:20px;text-align:center}
+.answer-toggle{
+  padding:8px 20px;border:1px solid var(--gray-200);background:#fff;
+  color:var(--gray-600);border-radius:12px;cursor:pointer;
+  font-size:.8rem;font-weight:600;transition:all .2s;
+}
+.answer-toggle:hover{background:var(--gray-50);border-color:var(--teal);color:var(--teal)}
+.answer-text{
+  display:none;margin-top:12px;padding:14px 20px;
+  background:var(--light-beige);border-radius:12px;
+  font-size:.9rem;color:var(--teal);font-weight:600;
+  border:1px solid var(--beige);
+}
+.answer-text.visible{display:block;animation:fadeIn .3s ease-out}
+
+/* Kademe 3 separator */
+.kademe3-separator{
+  text-align:center;margin:16px 0 12px;
+  color:var(--gray-300);font-size:.8rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* Print styles */
+@media print{
+  .controls,.answer-toggle,.hdr,.no-print,.bg-decor1,.bg-decor2{display:none!important}
+  .answer-text{display:none!important}
+  .kademe{box-shadow:none;border:1px solid #ddd;break-inside:avoid;border-radius:8px}
+  .kademe-top-line{display:none}
+  body{background:#fff}
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .letter-box{width:38px;height:38px;font-size:1rem}
+  .kademe{padding:20px;border-radius:1rem}
+  .kademe-title{font-size:1.2rem}
+  .hdr-title{font-size:1.2rem}
+}
+    </style>
+</head>
+<body>
+
+<!-- Background Decor -->
+<div class="bg-decor1"></div>
+<div class="bg-decor2"></div>
+
+<!-- Header -->
+<header class="hdr no-print">
+    <div class="hdr-inner">
+        <div class="hdr-icon">SH</div>
+        <span class="hdr-title">Silinen Harfler</span>
+        <span class="hdr-sub">Bulmaca Üretici</span>
+    </div>
+</header>
+
+<!-- Controls -->
+<div class="controls no-print">
+    <button class="btn btn-primary" onclick="generateAll()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        Yeni Bulmaca Üret
+    </button>
+    <button class="btn btn-secondary" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        Yazdır
+    </button>
+</div>
+
+<!-- Puzzle Container -->
+<div class="container" id="puzzleContainer">
+    <!-- Bulmacalar buraya üretilecek -->
+</div>
+
+<script>
+// ============================================================
+// TÜRKÇE KELİME LİSTESİ (el ile seçilmiş, doğru kelimeler)
+// ============================================================
+const CURATED_WORDS = [
+    // 5 harfli
+    "ADRES","AHLAK","ALBÜM","ARABA","ASLAN","ATLAS","BAHÇE","BAHAR","BALIK","BANKA",
+    "BAŞAK","BAYAT","BEYİN","BİLGİ","BİTKİ","BOYUT","BULUT","BÜYÜK","CADDE","CESUR",
+    "CEVAP","ÇAĞRI","ÇANTA","ÇELİK","ÇEVRE","ÇİÇEK","ÇINAR","ÇIRAK","ÇOBAN","DALGA",
+    "DAMAR","DAMLA","DARBE","DENİZ","DEVAM","DİKEN","DİLEK","DOLAP","DOLMA","DÖNEM",
+    "DURAK","DUVAR","DÜĞME","DÜNYA","DÜŞÜK","EKMEK","EMSAL","ERKEN","EVRAK","FENER",
+    "FİDAN","FORMA","GARAJ","GENİŞ","GEYİK","GİRİŞ","GİZEM","GÖREV","GÖRÜŞ","GÜÇLÜ",
+    "GÜNEŞ","GÜVEN","HABER","HAKEM","HALAT","HAMUR","HAYAT","HEDEF","HUKUK","İKLİM",
+    "İLHAM","İNSAN","İPLİK","İŞLEM","İTHAL","KABUL","KAFES","KABLO","KALEM","KAPAK",
+    "KARGA","KAŞIK","KAVUN","KAYAK","KAYIT","KEBAP","KİLİT","KİTAP","KOMUT","KORKU",
+    "KÖPEK","KUKLA","KÜMES","KÜREK","LAMBA","LİMAN","LİMON","MAKAS","MASAL","MEKAN",
+    "MELEK","MESAJ","METAL","MİRAS","MOBİL","MÜDÜR","MUTLU","NAMAZ","NEDEN","NEHİR",
+    "NESİL","NİŞAN","NOKTA","OKUMA","OLMAK","ORGAN","ORMAN","ORTAK","ÖZGÜR","PAKET",
+    "PAMUK","PANDA","PAZAR","PİLOT","PLAKA","POLİS","RADAR","RAHAT","RAPOR","ROBOT",
+    "SABAH","SAKİN","SALON","SANAT","SAVAŞ","SEÇİM","SEVGİ","SERGİ","SINAV","SİLAH",
+    "SINIR","SOKAK","SORUN","ŞAFAK","ŞEHİR","ŞEKER","TABAK","TABİP","TAKIM","TALEP",
+    "TARAF","TARLA","TASMA","TEMEL","TEPKİ","TOHUM","TOKAT","TOPUK","TÖREN","TÜRKÜ",
+    "TUZAK","TÜNEL","VAGON","VAPUR","VATAN","YABAN","YAKIN","YANIK","YARIM","YAVRU",
+    "YAZAR","YEŞİL","YOKSA","YOĞUN","YÜZÜK","ZAMAN","ZEMİN","ZİRVE",
+    // 6 harfli
+    "AKSAMA","ASALET","AVUKAT","BALKON","CENAZE","CENNET","CÜZDAN","ÇARPMA","ÇEMBER",
+    "DAMPER","DEVLET","DİKKAT","DÜRÜST","EFSANE","FATURA","FORMAT","GEÇİCİ","GÖZLEM",
+    "HALTER","HARABE","HATIRA","HAYALİ","HEYKEL","İŞARET","KALECİ","KALKAN","KAMERA",
+    "KAPTAN","KARTAL","KASABA","KAYNAK","KAZANÇ","KORUMA","KUMSAL","LASTİK","MAĞARA",
+    "MAKALE","MAKYAJ","MANGAL","MARKET","MATBAA","MEYDAN","MUTFAK","OTOBÜS","PEYNİR",
+    "REFORM","SAHİBİ","SULTAN","TABİAT","TAHMİN","TAKDİR","TARTMA","TEHDİT","TEKNİK",
+    "TERMAL","TİCARİ","TOPLUM","TRAFİK","ULAŞIM","UYUMLU","YÜZYIL","ZÜMRÜT","SÜTLÜK",
+    "SARHOŞ","SATICI","DAKİKA","HÜRMET","PARDON","SADECE","MEŞALE","MİKTAR","DOLMUŞ",
+    // 7 harfli
+    "ANAHTAR","ÇALIŞMA","DİPLOMA","DÜŞÜNCE","FORMÜLA","GELİŞME","GÖSTERİ","GÖZYAŞI",
+    "GÜVENLİ","KARARLI","KATILIM","KONUŞMA","ÖĞRETME","PROBLEM","PROGRAM","YAZILIM",
+    "YÖNETİM","KABLOLU","NÖBETÇİ","BELİRLİ","DEĞERLİ","EMANETİ","KONSERİ","KÜTÜPÇÜ",
+    // 8 harfli
+    "AÇIKLAMA","BAŞARILI","ÇALIŞKAN","DİPLOMAT","ELEKTRİK","GÜVENLİK","İLETİŞİM",
+    "İSTANBUL","KAMPANYA","KAPASİTE","KÜLTÜREL","MATERYAL","MİMARLIK","ÖĞRETMEN",
+    "PAZARLIK","PLATFORM","PROTOKOL","SAĞLIKLI","STANDART","STRATEJİ","TOPLANTI",
+    "UYGULAMA","VATANDAŞ","YAKLAŞIM","YARDIMCI","YÖNETİCİ","KARAYOLU","BELGELER",
+    "NOKTALAR","TARİHSEL","MEKANİZM"
+];
+
+// Türkçe alfabetik sıralama
+const TURKISH_ALPHABET = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+
+function turkishSort(a, b) {
+    const maxLen = Math.max(a.length, b.length);
+    for (let i = 0; i < maxLen; i++) {
+        if (i >= a.length) return -1;
+        if (i >= b.length) return 1;
+        const ia = TURKISH_ALPHABET.indexOf(a[i]);
+        const ib = TURKISH_ALPHABET.indexOf(b[i]);
+        if (ia !== ib) return ia - ib;
+    }
+    return 0;
+}
+
+function sortLettersTurkish(letters) {
+    return [...letters].sort((a, b) => turkishSort(a, b));
+}
+
+// Rastgele eleman seç
+function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Rastgele indeksler seç (benzersiz)
+function randomIndices(length, count) {
+    const indices = [];
+    while (indices.length < count) {
+        const idx = Math.floor(Math.random() * length);
+        if (!indices.includes(idx)) indices.push(idx);
+    }
+    return indices;
+}
+
+// ============================================================
+// BULMACA ÜRETİCİ
+// ============================================================
+
+function generateKademe1() {
+    const word = randomItem(CURATED_WORDS.filter(w => w.length >= 5));
+    const letters = [...word];
+    const removeIdx = randomIndices(letters.length, 1)[0];
+    const removedLetter = letters[removeIdx];
+    const remaining = letters.filter((_, i) => i !== removeIdx);
+    const sorted = sortLettersTurkish(remaining);
+
+    return {
+        word: word,
+        removedLetters: [removedLetter],
+        displayLetters: sorted,
+        emptyCount: 1,
+        totalLength: word.length
+    };
+}
+
+function generateKademe2() {
+    const word = randomItem(CURATED_WORDS.filter(w => w.length >= 6));
+    const letters = [...word];
+    const removeIdxs = randomIndices(letters.length, 2);
+    const removedLetters = removeIdxs.map(i => letters[i]);
+    const remaining = letters.filter((_, i) => !removeIdxs.includes(i));
+    const sorted = sortLettersTurkish(remaining);
+
+    return {
+        word: word,
+        removedLetters: removedLetters,
+        displayLetters: sorted,
+        emptyCount: 2,
+        totalLength: word.length
+    };
+}
+
+function generateKademe3() {
+    // İki farklı kelimeden AYNI 2 harf silinecek.
+    // Önce tüm olası harf çiftlerini ve bu çifti içeren kelimeleri indexle.
+    const candidates = CURATED_WORDS.filter(w => w.length >= 6);
+
+    // Her kelimede hangi benzersiz harfler var
+    function getUniquePairs(word) {
+        const letters = [...new Set([...word])];
+        const pairs = [];
+        for (let i = 0; i < letters.length; i++) {
+            for (let j = i; j < letters.length; j++) {
+                // i===j durumu: aynı harf 2 kez varsa (ör. KALKAN'da iki K)
+                if (i === j) {
+                    // Bu harften kelimede en az 2 tane olmalı
+                    const count = [...word].filter(c => c === letters[i]).length;
+                    if (count >= 2) {
+                        pairs.push([letters[i], letters[j]]);
+                    }
+                } else {
+                    pairs.push([letters[i], letters[j]]);
+                }
+            }
+        }
+        return pairs;
+    }
+
+    // Harf çifti → kelime listesi map'i oluştur
+    const pairMap = {};
+    for (const word of candidates) {
+        const pairs = getUniquePairs(word);
+        for (const [a, b] of pairs) {
+            const key = [a, b].sort((x, y) => turkishSort(x, y)).join(",");
+            if (!pairMap[key]) pairMap[key] = [];
+            pairMap[key].push(word);
+        }
+    }
+
+    // En az 2 kelimesi olan çiftleri bul
+    const validPairs = Object.entries(pairMap).filter(([_, words]) => words.length >= 2);
+
+    if (validPairs.length === 0) {
+        // Fallback
+        return fallbackKademe3();
+    }
+
+    // Rastgele bir geçerli çift seç
+    const [pairKey, words] = randomItem(validPairs);
+    const [letter1, letter2] = pairKey.split(",");
+
+    // Bu çiftten 2 farklı kelime seç
+    const shuffled = [...words].sort(() => Math.random() - 0.5);
+    const word1 = shuffled[0];
+    const word2 = shuffled[1];
+
+    // Her kelimeden bu 2 harfi sil (her birinden sadece 1 tane)
+    function removeLettersFromWord(word, l1, l2) {
+        const letters = [...word];
+        const toRemove = [];
+        let found1 = false, found2 = false;
+        for (let i = 0; i < letters.length; i++) {
+            if (!found1 && letters[i] === l1) { toRemove.push(i); found1 = true; continue; }
+            if (!found2 && letters[i] === l2) { toRemove.push(i); found2 = true; continue; }
+        }
+        const remaining = letters.filter((_, i) => !toRemove.includes(i));
+        return remaining;
+    }
+
+    const remaining1 = removeLettersFromWord(word1, letter1, letter2);
+    const remaining2 = removeLettersFromWord(word2, letter1, letter2);
+
+    return {
+        word1: word1,
+        word2: word2,
+        removedLetters: [letter1, letter2].sort((a, b) => turkishSort(a, b)),
+        displayLetters1: sortLettersTurkish(remaining1),
+        displayLetters2: sortLettersTurkish(remaining2),
+        emptyCount: 2,
+        totalLength1: word1.length,
+        totalLength2: word2.length
+    };
+}
+
+function fallbackKademe3() {
+    return {
+        word1: "KAPTAN",
+        word2: "KARTAL",
+        removedLetters: ["A", "T"],
+        displayLetters1: sortLettersTurkish(["K", "P", "A", "N"]),
+        displayLetters2: sortLettersTurkish(["K", "R", "A", "L"]),
+        emptyCount: 2,
+        totalLength1: 6,
+        totalLength2: 6
+    };
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+
+function renderLetterBoxes(letters, emptyCount) {
+    let html = '<div class="puzzle-row">';
+    for (const ch of letters) {
+        html += `<div class="letter-box">${ch}</div>`;
+    }
+    for (let i = 0; i < emptyCount; i++) {
+        html += `<div class="letter-box empty"></div>`;
+    }
+    html += '</div>';
+    return html;
+}
+
+function toggleAnswer(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('visible');
+}
+
+function renderKademe1(puzzle, index) {
+    const answerId = `answer-k1-${index}`;
+    return `
+        <div class="kademe">
+            <div class="kademe-top-line"></div>
+            <div class="kademe-header">
+                <div class="kademe-blocks">
+                    <div class="kademe-block"></div>
+                </div>
+                <div>
+                    <div class="kademe-title">Silinen Harfler</div>
+                    <div class="kademe-subtitle">KADEME 1</div>
+                </div>
+            </div>
+            <div class="kademe-desc">
+                Bir sözcüğün bir harfi silinmiş ve kalan harfler alfabetik olarak sıralanmıştır.
+                Silinen harfi ve bu sözcüğü bulunuz.
+            </div>
+            ${renderLetterBoxes(puzzle.displayLetters, puzzle.emptyCount)}
+            <div class="answer-section no-print">
+                <button class="answer-toggle" onclick="toggleAnswer('${answerId}')">Cevabı Göster / Gizle</button>
+                <div class="answer-text" id="${answerId}">
+                    Silinen harf: <strong>${puzzle.removedLetters[0]}</strong> &nbsp;&rarr;&nbsp; Sözcük: <strong>${puzzle.word}</strong>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderKademe2(puzzle, index) {
+    const answerId = `answer-k2-${index}`;
+    return `
+        <div class="kademe">
+            <div class="kademe-top-line"></div>
+            <div class="kademe-header">
+                <div class="kademe-blocks">
+                    <div class="kademe-block"></div>
+                    <div class="kademe-block"></div>
+                </div>
+                <div>
+                    <div class="kademe-title">Silinen Harfler</div>
+                    <div class="kademe-subtitle">KADEME 2</div>
+                </div>
+            </div>
+            <div class="kademe-desc">
+                Bir sözcüğün iki harfi silinmiş ve kalan harfler alfabetik olarak sıralanmıştır.
+                Silinen harfleri ve bu sözcüğü bulunuz.
+            </div>
+            ${renderLetterBoxes(puzzle.displayLetters, puzzle.emptyCount)}
+            <div class="answer-section no-print">
+                <button class="answer-toggle" onclick="toggleAnswer('${answerId}')">Cevabı Göster / Gizle</button>
+                <div class="answer-text" id="${answerId}">
+                    Silinen harfler: <strong>${puzzle.removedLetters.join(", ")}</strong> &nbsp;&rarr;&nbsp; Sözcük: <strong>${puzzle.word}</strong>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderKademe3(puzzle, index) {
+    const answerId = `answer-k3-${index}`;
+    return `
+        <div class="kademe">
+            <div class="kademe-top-line"></div>
+            <div class="kademe-header">
+                <div class="kademe-blocks">
+                    <div class="kademe-block"></div>
+                    <div class="kademe-block"></div>
+                </div>
+                <div>
+                    <div class="kademe-title" style="font-style:italic">Silinen Harfler</div>
+                    <div class="kademe-subtitle">KADEME 3</div>
+                </div>
+            </div>
+            <div class="kademe-desc">
+                İki sözcüğün aynı olan iki harfi silinmiş ve kalan harfler alfabetik olarak sıralanmıştır.
+                Silinen harfleri ve bu iki sözcüğü bulunuz.
+            </div>
+            ${renderLetterBoxes(puzzle.displayLetters1, puzzle.emptyCount)}
+            <div class="kademe3-separator">&mdash; ve &mdash;</div>
+            ${renderLetterBoxes(puzzle.displayLetters2, puzzle.emptyCount)}
+            <div class="answer-section no-print">
+                <button class="answer-toggle" onclick="toggleAnswer('${answerId}')">Cevabı Göster / Gizle</button>
+                <div class="answer-text" id="${answerId}">
+                    Silinen harfler: <strong>${puzzle.removedLetters.join(", ")}</strong><br>
+                    Sözcük 1: <strong>${puzzle.word1}</strong><br>
+                    Sözcük 2: <strong>${puzzle.word2}</strong>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function generateAll() {
+    const container = document.getElementById('puzzleContainer');
+    let html = '';
+
+    // Her kademeden birer bulmaca üret
+    const k1 = generateKademe1();
+    html += renderKademe1(k1, 0);
+
+    const k2 = generateKademe2();
+    html += renderKademe2(k2, 0);
+
+    const k3 = generateKademe3();
+    html += renderKademe3(k3, 0);
+
+    container.innerHTML = html;
+}
+
+// Sayfa yüklenince ilk bulmacaları üret
+document.addEventListener('DOMContentLoaded', generateAll);
+</script>
+
+</body>
+</html>
