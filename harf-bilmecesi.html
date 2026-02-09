@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harf Bilmecesi | ABC End View Bulmaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Forum&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:#FAFAFA;color:#1F2937;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:#D8C7BD;color:#22495A}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#f5f5f5}::-webkit-scrollbar-thumb{background:#D8C7BD;border-radius:3px}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+:root{
+  --teal:#22495A;--dteal:#1A3642;--beige:#D8C7BD;--lbeige:#F2EBE7;
+  --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g800:#1f2937;
+  --red50:#fef2f2;--red500:#ef4444;--grn100:#dcfce7;--grn500:#22c55e;--grn600:#16a34a;
+  --fs:'Caudex',Georgia,serif;--fd:'Forum','Caudex',serif;
+  --sc:0 4px 6px -1px rgba(0,0,0,.04);--sl:0 8px 25px rgba(0,0,0,.08);--sx:0 20px 25px -5px rgba(0,0,0,.1);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(34,73,90,.3)}50%{box-shadow:0 0 20px rgba(34,73,90,.5)}}
+@keyframes confF{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.bg1{position:fixed;top:0;right:0;width:500px;height:500px;background:rgba(216,199,189,.1);border-radius:50%;filter:blur(100px);z-index:-1;pointer-events:none}
+.bg2{position:fixed;bottom:0;left:0;width:600px;height:600px;background:rgba(34,73,90,.05);border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none}
+.card{background:#fff;box-shadow:var(--sc);border:1px solid rgba(229,231,235,.5);border-radius:1rem}
+.screen{display:none}.screen.active{display:flex;flex-direction:column;align-items:center}
+.sp{padding:16px;flex:1;overflow-y:auto}@media(min-width:768px){.sp{padding:32px}}
+
+.hdr{width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40}
+@media(min-width:768px){.hdr{padding:12px 32px}}
+.hdr-logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.hdr-ic{width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.hdr-t{font-family:var(--fd);font-size:1.25rem;color:var(--teal);font-weight:700}
+.bi{width:32px;height:32px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;color:var(--g500);transition:background .2s;font-size:14px}.bi:hover{background:var(--g200)}
+
+/* MENU */
+.mw{width:100%;max-width:48rem;margin:0 auto}
+.hero{text-align:center;margin-bottom:2rem}
+.hero-ic{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:var(--lbeige);color:var(--teal);margin-bottom:16px;box-shadow:0 8px 25px rgba(216,199,189,.2);font-size:2.5rem}
+.hero h1{font-size:2.25rem;font-family:var(--fd);font-weight:700;color:var(--teal);margin-bottom:8px}
+@media(min-width:768px){.hero h1{font-size:3rem}}
+.hero p{color:var(--g500);font-size:1rem;max-width:32rem;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;max-width:28rem;margin-left:auto;margin-right:auto}
+.stc{text-align:center;padding:12px}
+.stl{font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.08em;font-weight:700;display:block}
+.stv{font-size:1.25rem;font-family:var(--fs);font-weight:700;color:var(--teal)}
+
+.ds{margin-top:24px}
+.dt{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dt h3{font-family:var(--fd);font-size:1.125rem;font-weight:700;color:var(--teal)}
+.db{font-size:.65rem;padding:2px 8px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.db.easy{background:#dcfce7;color:#16a34a}.db.med{background:#fef3c7;color:#d97706}.db.hard{background:#fee2e2;color:#dc2626}
+
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.lc{padding:16px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.lc:hover{transform:translateY(-2px);box-shadow:var(--sl)}
+.lc.done::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grn500)}
+.ln{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--teal)}
+.ld{font-size:.7rem;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-top:2px}
+.ls{margin-top:6px;font-size:.875rem}
+.btn-tm{display:flex;align-items:center;gap:8px;margin:0 auto 24px;padding:12px 24px;background:var(--teal);color:#fff;font-weight:600;font-size:.875rem;border-radius:12px;box-shadow:0 4px 12px rgba(34,73,90,.2);transition:background .2s}.btn-tm:hover{background:var(--dteal)}
+
+/* TUTORIAL */
+.tw{width:100%;max-width:40rem;margin:0 auto}
+.tp{display:flex;gap:8px;margin-bottom:24px;justify-content:center}
+.td{width:10px;height:10px;border-radius:50%;background:var(--g200);transition:all .3s}.td.act{background:var(--teal);transform:scale(1.2)}.td.dn{background:var(--grn500)}
+.tc{padding:24px;text-align:center}@media(min-width:768px){.tc{padding:32px}}
+.tc h2{font-family:var(--fd);font-size:1.5rem;color:var(--teal);margin-bottom:12px}
+.tc p{color:var(--g500);margin-bottom:12px;line-height:1.7}
+.hl{background:var(--lbeige);padding:2px 8px;border-radius:6px;color:var(--teal);font-weight:600}
+.tb{display:flex;gap:8px;margin-top:24px;justify-content:center}
+.bt{padding:10px 24px;border-radius:12px;font-weight:600;font-size:.875rem;transition:all .2s}
+.btp{background:#fff;border:1px solid var(--g200);color:var(--g600)}.btp:hover{background:var(--g50)}
+.btn{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(34,73,90,.2)}.btn:hover{background:var(--dteal)}
+.bsk{color:var(--g400);font-size:.75rem;text-decoration:underline;margin-top:12px;display:inline-block}
+.rc{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px;background:var(--g50);border-radius:12px;margin-bottom:8px}
+.ri{width:32px;height:32px;border-radius:8px;background:var(--lbeige);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;font-weight:700}
+.rt{font-size:.85rem;color:var(--g600);line-height:1.5}.rt strong{color:var(--teal)}
+.tbk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+
+/* GAME */
+.gw{width:100%;max-width:700px;margin:0 auto}
+.gh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bb{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--g200);display:flex;align-items:center;justify-content:center;color:var(--g500);transition:background .2s;font-size:18px}.bb:hover{background:var(--g50)}
+.gi{flex:1}.gil{font-size:.65rem;color:var(--g400);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.gin{font-family:var(--fd);font-size:1.125rem;font-weight:700;color:var(--teal)}
+.gt{text-align:right}.gtl{font-size:.65rem;color:var(--g400);text-transform:uppercase;letter-spacing:.1em;font-weight:700;display:block}.gtv{font-family:var(--fs);font-size:1.25rem;font-weight:700;color:var(--teal)}
+.pb{text-align:center;padding:40px 50px 50px 50px;margin-bottom:8px}
+.gc{position:relative;display:inline-block}
+.gg{display:inline-grid;gap:2px}
+.pc{display:flex;align-items:center;justify-content:center;font-weight:700;border-radius:8px;transition:all .15s;user-select:none;position:relative}
+.pc.em{background:#fff;border:2px solid var(--g200);cursor:pointer;font-family:var(--fs);font-size:1.5rem;color:var(--teal)}
+.pc.em:hover{border-color:var(--teal);background:var(--lbeige)}
+.pc.em.sl{border-color:var(--teal);background:var(--lbeige);box-shadow:0 0 12px rgba(34,73,90,.2)}
+.pc.em.ok{border-color:var(--grn500);background:var(--grn100);color:var(--grn600)}
+.pc.em.er{border-color:var(--red500);background:var(--red50);color:var(--red500);animation:shake .4s}
+.pc.em.is-z{color:var(--g400);font-style:italic}
+.pc.diag::after{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--beige)}
+.cl{position:absolute;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-weight:700;font-size:1rem;color:var(--teal)}
+.nb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--g200)}
+.nbtn{width:52px;height:52px;border-radius:12px;background:#fff;border:2px solid var(--g200);font-family:var(--fs);font-weight:700;font-size:1.3rem;color:var(--teal);transition:all .15s;display:flex;align-items:center;justify-content:center}
+.nbtn:hover{border-color:var(--teal);background:var(--lbeige);transform:translateY(-2px)}
+.nbtn.used{opacity:.2;pointer-events:none;border-style:dashed}
+.nbtn.is-z{color:var(--g400);font-style:italic}
+.da{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto;padding:10px 16px;background:var(--lbeige);border-radius:12px;border:1px solid var(--beige);max-width:400px}
+.da-lbl{font-size:.7rem;color:var(--g500);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+.da-cell{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-weight:700;font-size:.9rem;color:var(--teal);background:#fff;border:1px solid var(--beige)}
+.da-cell.filled{background:var(--lbeige);border-color:var(--teal)}
+.ga{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.gbtn{padding:10px 18px;border-radius:12px;font-weight:600;font-size:.8rem;transition:all .2s;display:flex;align-items:center;gap:6px}
+.gcl{background:#fff;border:1px solid var(--g200);color:var(--g600)}.gcl:hover{background:var(--g50)}
+.ghi{background:#fff;border:1px solid var(--beige);color:var(--teal)}.ghi:hover{background:var(--lbeige)}
+.gch{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(34,73,90,.2)}.gch:hover{background:var(--dteal)}
+.hc{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--beige);color:var(--teal);font-size:.7rem;font-weight:700}
+.ef{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.er2{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;font-size:.8rem;font-weight:600}
+.er2.ok{background:var(--grn100);color:var(--grn600)}.er2.fail{background:var(--red50);color:var(--red500)}.er2.pend{background:var(--g50);color:var(--g400)}
+.loading{text-align:center;padding:40px;color:var(--g400);font-size:.9rem}
+.loading .spin{display:inline-block;width:24px;height:24px;border:3px solid var(--g200);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
+
+/* PRINT SCREEN */
+.prw{width:100%;max-width:48rem;margin:0 auto}
+.prh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.prh h2{font-family:var(--fd);font-size:1.5rem;color:var(--teal)}
+.prs{display:flex;gap:8px;margin-bottom:16px;justify-content:center}
+.prd{padding:8px 20px;border-radius:12px;font-weight:600;font-size:.85rem;border:1px solid var(--g200);color:var(--g600);transition:all .2s}
+.prd:hover{background:var(--g50)}.prd.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pra{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px;background:#fff;border:1px solid var(--g200);border-radius:12px}
+.pr-puzzle{border:1px solid var(--g300);border-radius:8px;padding:16px;text-align:center;break-inside:avoid}
+.pr-title{font-family:var(--fd);font-size:.9rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+.pr-grid{display:inline-block;margin:0 auto}
+.pr-grid table{border-collapse:collapse;margin:0 auto}
+.pr-grid td{text-align:center;vertical-align:middle;font-weight:700;font-size:.8rem;width:28px;height:28px}
+.pr-grid td.gc2{border:1px solid #333}
+.pr-grid td.clue{color:var(--teal);font-family:var(--fs)}
+.pr-diag{font-size:.7rem;color:var(--g500);margin-top:6px}
+.pr-ans{font-size:.6rem;color:var(--g400);margin-top:4px;transform:rotate(180deg);display:inline-block}
+.pr-btn{display:flex;align-items:center;gap:8px;margin:16px auto 0;padding:12px 24px;background:var(--teal);color:#fff;font-weight:600;font-size:.875rem;border-radius:12px;box-shadow:0 4px 12px rgba(34,73,90,.2)}.pr-btn:hover{background:var(--dteal)}
+
+/* WIN */
+.wo{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}.wo.act{display:flex}
+.wc{padding:32px;max-width:24rem;width:calc(100% - 32px);text-align:center;border-radius:1.5rem;background:#fff;box-shadow:var(--sx);animation:slideUp .5s}
+.wi{font-size:3rem;margin-bottom:12px}.wt{font-family:var(--fd);font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:4px}
+.wsub{color:var(--g400);font-size:.875rem;margin-bottom:16px}.wst{font-size:2rem;margin-bottom:16px}
+.wss{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ws{background:var(--g50);border-radius:12px;padding:12px}.wsl{font-size:10px;color:var(--g400);text-transform:uppercase;font-weight:700;display:block}.wsv{font-size:1.125rem;font-family:var(--fs);font-weight:700;color:var(--teal)}
+.wb{display:flex;gap:8px}
+.wb1{flex:1;padding:12px;background:#fff;border:1px solid var(--g200);color:var(--g600);font-weight:600;border-radius:12px;font-size:.875rem;transition:background .2s}.wb1:hover{background:var(--g50)}
+.wb2{flex:1;padding:12px;background:var(--teal);color:#fff;font-weight:600;border-radius:12px;font-size:.875rem;transition:background .2s;box-shadow:0 4px 12px rgba(34,73,90,.2)}.wb2:hover{background:var(--dteal)}
+.cf{position:fixed;top:-10px;width:10px;height:10px;z-index:60;pointer-events:none;border-radius:2px;animation:confF 3s linear forwards}
+
+@media print{
+  body *{visibility:hidden}
+  .pra,.pra *{visibility:visible!important}
+  .pra{position:fixed;left:0;top:0;width:100%;padding:10mm;grid-template-columns:1fr 1fr;gap:8mm;background:#fff;border:none;box-shadow:none}
+  .pr-puzzle{border:1px solid #000;padding:4mm}
+  .pr-title{color:#000!important}
+  .pr-grid td.gc2{border:1px solid #000}
+  .pr-grid td.clue{color:#000!important}
+  .pr-diag{color:#000!important}
+  .pr-ans{color:#999!important}
+}
+</style>
+</head>
+<body>
+<div class="bg1"></div><div class="bg2"></div>
+
+<header class="hdr">
+  <div class="hdr-logo" onclick="showScr('menu')"><div class="hdr-ic">A</div><span class="hdr-t">Harf Bilmecesi</span></div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="bilim-kadinlari.html" class="bi" title="Bilim Kadınları" style="text-decoration:none;font-size:16px">&#x1F469;&#x200D;&#x1F52C;</a>
+    <button class="bi" onclick="showScr('print')" title="Yazdır">&#x1F5B6;</button>
+    <button class="bi" onclick="showScr('tutorial')" title="Nasıl Oynanır">?</button>
+  </div>
+</header>
+
+<div id="scr-menu" class="screen active sp">
+  <div class="mw">
+    <div class="hero">
+      <div class="hero-ic">&#x1F520;</div>
+      <h1>Harf Bilmecesi</h1>
+      <p>Kenar ipuçlarını kullanarak harfleri yerleştir, her satır ve sütunda her harf bir kez bulunsun!</p>
+    </div>
+    <div class="stats"><div class="stc card"><span class="stl">Çözülen</span><span class="stv" id="st-d">0</span></div><div class="stc card"><span class="stl">En İyi Süre</span><span class="stv" id="st-b">--</span></div><div class="stc card"><span class="stl">Yıldız</span><span class="stv" id="st-s">0</span></div></div>
+    <button class="btn-tm" onclick="showScr('tutorial')">&#x2753; Nasıl Oynanır?</button>
+    <div class="ds"><div class="dt"><h3>Kolay</h3><span class="db easy">4\u00d74 Izgara</span></div><div class="lg" id="lv-e"></div></div>
+    <div class="ds"><div class="dt"><h3>Orta</h3><span class="db med">5\u00d75 Izgara</span></div><div class="lg" id="lv-m"></div></div>
+    <div class="ds"><div class="dt"><h3>Zor</h3><span class="db hard">6\u00d76 Izgara</span></div><div class="lg" id="lv-h"></div></div>
+  </div>
+</div>
+
+<div id="scr-tutorial" class="screen sp"><div class="tw"><div class="tp" id="tp"></div><div id="tb"></div><button class="bsk" onclick="showScr('menu')">Atla ve oynamaya başla</button></div></div>
+
+<div id="scr-game" class="screen sp">
+  <div class="gw">
+    <div class="gh"><button class="bb" onclick="bk()">&#x2190;</button><div class="gi"><span class="gil">Seviye</span><span class="gin" id="gn">1</span></div><div class="gt"><span class="gtl">Süre</span><span class="gtv" id="gtm">00:00</span></div></div>
+    <div class="pb" id="pbox"></div>
+    <div class="nb" id="lbank"></div>
+    <div class="da" id="dbox"></div>
+    <div class="ga">
+      <button class="gbtn gcl" onclick="clr()">&#x1f5d1;&#xfe0e; Temizle</button>
+      <button class="gbtn ghi" onclick="hint()">&#x1f4a1; İpucu <span class="hc" id="hcnt">3</span></button>
+      <button class="gbtn gch" onclick="chk()">&#x2714;&#xfe0e; Kontrol Et</button>
+    </div>
+    <div class="ef" id="efb"></div>
+  </div>
+</div>
+
+<div id="scr-print" class="screen sp">
+  <div class="prw">
+    <div class="prh"><button class="bb" onclick="showScr('menu')">&#x2190;</button><h2>Yazdır</h2></div>
+    <div class="prs">
+      <button class="prd active" data-d="easy" onclick="setPD('easy')">Kolay (4\u00d74)</button>
+      <button class="prd" data-d="medium" onclick="setPD('medium')">Orta (5\u00d75)</button>
+      <button class="prd" data-d="hard" onclick="setPD('hard')">Zor (6\u00d76)</button>
+    </div>
+    <div class="pra" id="print-area"></div>
+    <button class="pr-btn" onclick="window.print()">&#x1F5B6; Yazdır</button>
+  </div>
+</div>
+
+<div class="wo" id="wov">
+  <div class="wc">
+    <div class="wi">&#x1f389;</div><div class="wt">Tebrikler!</div>
+    <div class="wsub" id="wsub">Bilmeceyi çözdün!</div>
+    <div class="wst" id="wstar"></div>
+    <div class="wss"><div class="ws"><span class="wsl">Süre</span><span class="wsv" id="wtm">00:00</span></div><div class="ws"><span class="wsl">İpucu</span><span class="wsv" id="whi">0</span></div></div>
+    <div class="ws" style="margin-bottom:16px"><span class="wsl">Köşegen Cevap</span><span class="wsv" id="wdiag"></span></div>
+    <div class="wb"><button class="wb1" onclick="rpl()">&#x1f504; Yeni Bulmaca</button><button class="wb2" onclick="wov.classList.remove('act');showScr('menu')">Menü &#x2192;</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   LEVEL DEFINITIONS
+   ===================================================== */
+const LVLS=[
+  {id:1,d:'easy',size:4,letters:['A','B','C'],n:'İlk Harfler',clueCount:12},
+  {id:2,d:'easy',size:4,letters:['A','B','C'],n:'Alfabe Oyunu',clueCount:11},
+  {id:3,d:'easy',size:4,letters:['A','B','C'],n:'Harf Dansı',clueCount:10},
+  {id:4,d:'easy',size:4,letters:['A','B','C'],n:'Kolay Başla',clueCount:10},
+  {id:5,d:'medium',size:5,letters:['A','B','C','D'],n:'Derin Harfler',clueCount:14},
+  {id:6,d:'medium',size:5,letters:['A','B','C','D'],n:'Harf Labirenti',clueCount:12},
+  {id:7,d:'medium',size:5,letters:['A','B','C','D'],n:'Alfabe Bulmacası',clueCount:11},
+  {id:8,d:'medium',size:5,letters:['A','B','C','D'],n:'Orta Seviye',clueCount:10},
+  {id:9,d:'hard',size:6,letters:['A','B','C','D','E'],n:'Uzman',clueCount:15},
+  {id:10,d:'hard',size:6,letters:['A','B','C','D','E'],n:'Beyin Fırtınası',clueCount:14},
+  {id:11,d:'hard',size:6,letters:['A','B','C','D','E'],n:'Son Sınav',clueCount:12},
+  {id:12,d:'hard',size:6,letters:['A','B','C','D','E'],n:'Efsane',clueCount:11},
+];
+
+/* =====================================================
+   PUZZLE GENERATOR
+   ===================================================== */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function generateLatinSquare(size,letters){
+  const syms=[...letters,''];
+  // cyclic base
+  const base=[];
+  for(let r=0;r<size;r++){
+    const row=[];
+    for(let c=0;c<size;c++) row.push(syms[(r+c)%size]);
+    base.push(row);
+  }
+  // shuffle rows
+  const ro=shuffle([...Array(size).keys()]);
+  let g=ro.map(r=>[...base[r]]);
+  // shuffle cols
+  const co=shuffle([...Array(size).keys()]);
+  g=g.map(row=>co.map(c=>row[c]));
+  // permute letter symbols
+  const lp=shuffle([...letters]);
+  const mp={};letters.forEach((l,i)=>mp[l]=lp[i]);mp['']='';
+  g=g.map(row=>row.map(c=>mp[c]));
+  return g;
+}
+
+function computeAllClues(grid,size){
+  const cl={top:[],bottom:[],left:[],right:[]};
+  for(let c=0;c<size;c++){
+    cl.top[c]='';
+    for(let r=0;r<size;r++)if(grid[r][c]!==''){cl.top[c]=grid[r][c];break}
+    cl.bottom[c]='';
+    for(let r=size-1;r>=0;r--)if(grid[r][c]!==''){cl.bottom[c]=grid[r][c];break}
+  }
+  for(let r=0;r<size;r++){
+    cl.left[r]='';
+    for(let c=0;c<size;c++)if(grid[r][c]!==''){cl.left[r]=grid[r][c];break}
+    cl.right[r]='';
+    for(let c=size-1;c>=0;c--)if(grid[r][c]!==''){cl.right[r]=grid[r][c];break}
+  }
+  return cl;
+}
+
+function selectClues(allCl,size,count){
+  const pos=[];
+  for(let i=0;i<size;i++){
+    pos.push({s:'top',i});pos.push({s:'bottom',i});
+    pos.push({s:'left',i});pos.push({s:'right',i});
+  }
+  const sel=shuffle(pos).slice(0,Math.min(count,pos.length));
+  const cl={top:Array(size).fill(''),bottom:Array(size).fill(''),left:Array(size).fill(''),right:Array(size).fill('')};
+  sel.forEach(({s,i:idx})=>cl[s][idx]=allCl[s][idx]);
+  return cl;
+}
+
+/* SOLVER - backtracking with pruning */
+function solvePuzzle(size,letters,clues,maxSol){
+  maxSol=maxSol||2;
+  const N=size,syms=[...letters,''];
+  const grid2=Array.from({length:N},()=>Array(N).fill(null));
+  const solutions=[];
+  const cells2=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)cells2.push([r,c]);
+
+  function canPlace(r,c,val){
+    for(let c2=0;c2<N;c2++) if(c2!==c&&grid2[r][c2]===val) return false;
+    for(let r2=0;r2<N;r2++) if(r2!==r&&grid2[r2][c]===val) return false;
+    return true;
+  }
+
+  function checkPartial(r,c){
+    const rowFull=grid2[r].every(v=>v!==null);
+    if(rowFull){
+      if(clues.left[r]){let f='';for(let c2=0;c2<N;c2++)if(grid2[r][c2]!==''){f=grid2[r][c2];break}if(f!==clues.left[r])return false}
+      if(clues.right[r]){let f='';for(let c2=N-1;c2>=0;c2--)if(grid2[r][c2]!==''){f=grid2[r][c2];break}if(f!==clues.right[r])return false}
+    }
+    let colFull=true;for(let r2=0;r2<N;r2++)if(grid2[r2][c]===null){colFull=false;break}
+    if(colFull){
+      if(clues.top[c]){let f='';for(let r2=0;r2<N;r2++)if(grid2[r2][c]!==''){f=grid2[r2][c];break}if(f!==clues.top[c])return false}
+      if(clues.bottom[c]){let f='';for(let r2=N-1;r2>=0;r2--)if(grid2[r2][c]!==''){f=grid2[r2][c];break}if(f!==clues.bottom[c])return false}
+    }
+    if(clues.left[r]&&grid2[r][c]!==''&&grid2[r][c]!==null){
+      let allEB=true;
+      for(let c2=0;c2<c;c2++){if(grid2[r][c2]===null||grid2[r][c2]!==''){allEB=false;break}}
+      if(allEB&&c>0&&grid2[r][c]!==clues.left[r])return false;
+      if(c===0&&grid2[r][0]!==''&&grid2[r][0]!==clues.left[r])return false;
+    }
+    if(clues.top[c]&&grid2[r][c]!==''&&grid2[r][c]!==null){
+      let allEB=true;
+      for(let r2=0;r2<r;r2++){if(grid2[r2][c]===null||grid2[r2][c]!==''){allEB=false;break}}
+      if(allEB&&r>0&&grid2[r][c]!==clues.top[c])return false;
+      if(r===0&&grid2[0][c]!==''&&grid2[0][c]!==clues.top[c])return false;
+    }
+    return true;
+  }
+
+  function bt(idx){
+    if(solutions.length>=maxSol) return;
+    if(idx===cells2.length){solutions.push(grid2.map(r=>[...r]));return}
+    const [r,c]=cells2[idx];
+    for(const val of syms){
+      if(!canPlace(r,c,val)) continue;
+      grid2[r][c]=val;
+      if(checkPartial(r,c)) bt(idx+1);
+      grid2[r][c]=null;
+      if(solutions.length>=maxSol) return;
+    }
+  }
+  bt(0);
+  return solutions;
+}
+
+function verifyClues(grid,size,clues){
+  for(let c=0;c<size;c++){
+    if(clues.top[c]){let f='';for(let r=0;r<size;r++)if(grid[r][c]!==''){f=grid[r][c];break}if(f!==clues.top[c])return false}
+    if(clues.bottom[c]){let f='';for(let r=size-1;r>=0;r--)if(grid[r][c]!==''){f=grid[r][c];break}if(f!==clues.bottom[c])return false}
+  }
+  for(let r=0;r<size;r++){
+    if(clues.left[r]){let f='';for(let c=0;c<size;c++)if(grid[r][c]!==''){f=grid[r][c];break}if(f!==clues.left[r])return false}
+    if(clues.right[r]){let f='';for(let c=size-1;c>=0;c--)if(grid[r][c]!==''){f=grid[r][c];break}if(f!==clues.right[r])return false}
+  }
+  return true;
+}
+
+function generatePuzzle(lv){
+  const {size,letters,clueCount}=lv;
+  const maxTotal=size*4;
+  const toRemove=maxTotal-clueCount;
+  const deadline=Date.now()+5000; // 5 saniye timeout
+  for(let attempt=0;attempt<200&&Date.now()<deadline;attempt++){
+    const grid=generateLatinSquare(size,letters);
+    const allCl=computeAllClues(grid,size);
+    // Strategy: start with all clues, remove one at a time
+    const cl={top:[...allCl.top],bottom:[...allCl.bottom],left:[...allCl.left],right:[...allCl.right]};
+    // Build list of all clue positions and shuffle
+    const pos=[];
+    for(let i=0;i<size;i++){pos.push({s:'top',i});pos.push({s:'bottom',i});pos.push({s:'left',i});pos.push({s:'right',i})}
+    const shPos=shuffle(pos);
+    let removed=0;
+    for(const p of shPos){
+      if(removed>=toRemove) break;
+      const old=cl[p.s][p.i];
+      if(!old) continue;
+      cl[p.s][p.i]='';
+      const sols=solvePuzzle(size,letters,cl,2);
+      if(sols.length===1){removed++}
+      else{cl[p.s][p.i]=old} // put it back
+    }
+    if(removed<toRemove) continue;
+    // diagonal
+    const diagCells=[];const diagAnswer=[];
+    for(let i=0;i<size;i++){diagCells.push([i,i]);diagAnswer.push(grid[i][i]===''?'Z':grid[i][i])}
+    return {size,letters,grid,clues:cl,diagonal:{cells:diagCells,answer:diagAnswer.join('')}};
+  }
+  // Fallback: try random selection method
+  for(let attempt=0;attempt<300&&Date.now()<deadline;attempt++){
+    const grid=generateLatinSquare(size,letters);
+    const allCl=computeAllClues(grid,size);
+    const clues=selectClues(allCl,size,clueCount);
+    const sols=solvePuzzle(size,letters,clues,2);
+    if(sols.length!==1) continue;
+    const diagCells=[];const diagAnswer=[];
+    for(let i=0;i<size;i++){diagCells.push([i,i]);diagAnswer.push(grid[i][i]===''?'Z':grid[i][i])}
+    return {size,letters,grid,clues,diagonal:{cells:diagCells,answer:diagAnswer.join('')}};
+  }
+  return null;
+}
+
+/* =====================================================
+   STATE
+   ===================================================== */
+let S={lvl:null,puz:null,sel:null,pg:{},timer:0,tI:null,hints:3,hU:0,done:{}};
+const wov=document.getElementById('wov');
+
+function load(){try{S.done=JSON.parse(localStorage.getItem('hb1')||'{}').d||{}}catch(e){}}
+function save(){try{localStorage.setItem('hb1',JSON.stringify({d:S.done}))}catch(e){}}
+
+function showScr(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+n).classList.add('active');
+  if(n==='menu')renderMenu();if(n==='tutorial')initTut();if(n==='print')setPD('easy');
+  if(S.tI&&n!=='game'){clearInterval(S.tI);S.tI=null}
+}
+function bk(){if(S.tI){clearInterval(S.tI);S.tI=null}showScr('menu')}
+
+/* MENU */
+function renderMenu(){
+  load();
+  let nd=Object.keys(S.done).length,ts=0,bt2=Infinity;
+  Object.values(S.done).forEach(v=>{ts+=v.s||0;if(v.t<bt2)bt2=v.t});
+  document.getElementById('st-d').textContent=nd;
+  document.getElementById('st-s').textContent=ts;
+  document.getElementById('st-b').textContent=bt2<Infinity?fT(bt2):'--';
+  [{k:'e',d:'easy'},{k:'m',d:'medium'},{k:'h',d:'hard'}].forEach(({k,d})=>{
+    const c=document.getElementById('lv-'+k);c.innerHTML='';
+    LVLS.filter(l=>l.d===d).forEach(lv=>{
+      const dn=!!S.done[lv.id];
+      const el=document.createElement('div');
+      el.className='lc card'+(dn?' done':'');
+      const st=dn?S.done[lv.id].s:0;
+      el.innerHTML=`<div class="ln">${lv.id}</div><div class="ld">${lv.n}</div><div class="ls">${'\u2b50'.repeat(st)}${'\u2606'.repeat(3-st)}</div>`;
+      el.onclick=()=>startLvl(lv.id);
+      c.appendChild(el);
+    });
+  });
+}
+
+function startLvl(id){
+  const lv=LVLS.find(l=>l.id===id);if(!lv)return;
+  S.lvl=lv;S.pg={};S.sel=null;S.timer=0;S.hints=3;S.hU=0;
+  showScr('game');
+  const box=document.getElementById('pbox');
+  box.innerHTML='<div class="loading"><div class="spin"></div><br>Bulmaca hazırlanıyor...</div>';
+  document.getElementById('gn').textContent=lv.id+' - '+lv.n;
+  document.getElementById('hcnt').textContent=S.hints;
+  document.getElementById('efb').innerHTML='';
+  setTimeout(()=>{
+    S.puz=generatePuzzle(lv);
+    if(!S.puz){box.innerHTML='<div class="loading">Bulmaca üretilemedi, tekrar deneyin.</div>';return}
+    if(S.tI)clearInterval(S.tI);
+    S.timer=0;uT();
+    S.tI=setInterval(()=>{S.timer++;uT()},1000);
+    renderGrid();renderBank();renderDiag();
+  },50);
+}
+
+/* GAME RENDER */
+function renderGrid(){
+  const p=S.puz;if(!p)return;
+  const N=p.size;
+  const box=document.getElementById('pbox');box.innerHTML='';
+  let cs;
+  if(N===4) cs=innerWidth>=768?80:innerWidth>=500?65:56;
+  else if(N===5) cs=innerWidth>=768?70:innerWidth>=500?58:48;
+  else cs=innerWidth>=768?60:innerWidth>=500?50:42;
+  const gap=2;
+  const clS=Math.round(cs*0.65);
+  const cont=document.createElement('div');cont.className='gc';
+  const g=document.createElement('div');g.className='gg';
+  g.style.gridTemplateColumns=`repeat(${N},${cs}px)`;
+  g.style.gridTemplateRows=`repeat(${N},${cs}px)`;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const el=document.createElement('div');
+    el.className='pc em';el.dataset.r=r;el.dataset.c=c;
+    const k=r+'-'+c;
+    if(S.pg[k]){
+      el.textContent=S.pg[k];
+      if(S.pg[k]==='Z') el.classList.add('is-z');
+    }
+    if(S.sel===k) el.classList.add('sl');
+    if(p.diagonal.cells.some(([dr,dc])=>dr===r&&dc===c)) el.classList.add('diag');
+    el.onclick=()=>{S.sel=k;renderGrid()};
+    g.appendChild(el);
+  }
+  cont.appendChild(g);
+  const gridW=N*cs+(N-1)*gap;
+  // top clues
+  for(let c=0;c<N;c++){
+    if(!p.clues.top[c])continue;
+    const lb=document.createElement('div');lb.className='cl';
+    lb.style.width=clS+'px';lb.style.height=clS+'px';
+    lb.style.top=(-clS-6)+'px';
+    lb.style.left=(c*(cs+gap)+cs/2-clS/2)+'px';
+    lb.textContent=p.clues.top[c];
+    cont.appendChild(lb);
+  }
+  // bottom clues
+  const gridH=N*cs+(N-1)*gap;
+  for(let c=0;c<N;c++){
+    if(!p.clues.bottom[c])continue;
+    const lb=document.createElement('div');lb.className='cl';
+    lb.style.width=clS+'px';lb.style.height=clS+'px';
+    lb.style.top=(gridH+6)+'px';
+    lb.style.left=(c*(cs+gap)+cs/2-clS/2)+'px';
+    lb.textContent=p.clues.bottom[c];
+    cont.appendChild(lb);
+  }
+  // left clues
+  for(let r=0;r<N;r++){
+    if(!p.clues.left[r])continue;
+    const lb=document.createElement('div');lb.className='cl';
+    lb.style.width=clS+'px';lb.style.height=clS+'px';
+    lb.style.left=(-clS-6)+'px';
+    lb.style.top=(r*(cs+gap)+cs/2-clS/2)+'px';
+    lb.textContent=p.clues.left[r];
+    cont.appendChild(lb);
+  }
+  // right clues
+  for(let r=0;r<N;r++){
+    if(!p.clues.right[r])continue;
+    const lb=document.createElement('div');lb.className='cl';
+    lb.style.width=clS+'px';lb.style.height=clS+'px';
+    lb.style.left=(gridW+6)+'px';
+    lb.style.top=(r*(cs+gap)+cs/2-clS/2)+'px';
+    lb.textContent=p.clues.right[r];
+    cont.appendChild(lb);
+  }
+  box.appendChild(cont);
+}
+
+function renderBank(){
+  const p=S.puz;if(!p)return;
+  const bk=document.getElementById('lbank');bk.innerHTML='';
+  const allSym=[...p.letters,'Z'];
+  const maxPer=p.size; // each symbol appears exactly N times in NxN latin square
+  allSym.forEach(letter=>{
+    const b=document.createElement('button');b.className='nbtn';b.textContent=letter;
+    if(letter==='Z') b.classList.add('is-z');
+    const placed=Object.values(S.pg).filter(v=>v===letter).length;
+    if(placed>=maxPer) b.classList.add('used');
+    b.onclick=()=>placeL(letter);
+    bk.appendChild(b);
+  });
+}
+
+function renderDiag(){
+  const p=S.puz;if(!p)return;
+  const db=document.getElementById('dbox');db.innerHTML='';
+  const lbl=document.createElement('span');lbl.className='da-lbl';lbl.textContent='Köşegen:';
+  db.appendChild(lbl);
+  p.diagonal.cells.forEach(([r,c])=>{
+    const d=document.createElement('span');d.className='da-cell';
+    const k=r+'-'+c;
+    if(S.pg[k]){d.textContent=S.pg[k];d.classList.add('filled')}
+    db.appendChild(d);
+  });
+}
+
+function eK(){
+  const ks=[];if(!S.puz)return ks;
+  const N=S.puz.size;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++) ks.push(r+'-'+c);
+  return ks;
+}
+
+function placeL(letter){
+  if(!S.sel||!S.puz)return;
+  const p=S.puz,maxPer=p.size;
+  const tmp={...S.pg};delete tmp[S.sel];
+  const placed=Object.values(tmp).filter(v=>v===letter).length;
+  if(placed>=maxPer)return;
+  S.pg[S.sel]=letter;
+  const ek=eK(),ci=ek.indexOf(S.sel);
+  let nx=null;
+  for(let i=ci+1;i<ek.length;i++){if(!S.pg[ek[i]]){nx=ek[i];break}}
+  if(!nx)for(let i=0;i<ci;i++){if(!S.pg[ek[i]]){nx=ek[i];break}}
+  S.sel=nx;renderGrid();renderBank();renderDiag();
+}
+
+function clr(){S.pg={};S.sel='0-0';renderGrid();renderBank();renderDiag();document.getElementById('efb').innerHTML=''}
+
+function hint(){
+  if(S.hints<=0||!S.puz)return;
+  const p=S.puz,N=p.size;
+  const cands=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const k=r+'-'+c;
+    const correct=p.grid[r][c]===''?'Z':p.grid[r][c];
+    if(S.pg[k]!==correct) cands.push(k);
+  }
+  if(!cands.length)return;
+  const pick=cands[Math.floor(Math.random()*cands.length)];
+  const[pr,pc]=pick.split('-').map(Number);
+  S.pg[pick]=S.puz.grid[pr][pc]===''?'Z':S.puz.grid[pr][pc];
+  S.hints--;S.hU++;
+  document.getElementById('hcnt').textContent=S.hints;
+  renderGrid();renderBank();renderDiag();
+  // auto check if all filled
+  const N2=S.puz.size;
+  let allFilled=true;
+  for(let r=0;r<N2;r++)for(let c=0;c<N2;c++)if(!S.pg[r+'-'+c])allFilled=false;
+  if(allFilled) chk();
+}
+
+function getFirstSeen(pg,N,side,idx){
+  if(side==='top'){for(let r=0;r<N;r++){const v=pg[r+'-'+idx];if(v&&v!=='Z')return v}}
+  if(side==='bottom'){for(let r=N-1;r>=0;r--){const v=pg[r+'-'+idx];if(v&&v!=='Z')return v}}
+  if(side==='left'){for(let c=0;c<N;c++){const v=pg[idx+'-'+c];if(v&&v!=='Z')return v}}
+  if(side==='right'){for(let c=N-1;c>=0;c--){const v=pg[idx+'-'+c];if(v&&v!=='Z')return v}}
+  return '';
+}
+
+function chk(){
+  const p=S.puz;if(!p)return;
+  const N=p.size;
+  const fb=document.getElementById('efb');fb.innerHTML='';
+  let ok=true;const res=[];
+  // check all filled
+  let incomplete=false;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!S.pg[r+'-'+c])incomplete=true;
+  if(incomplete){res.push({l:'Genel',s:'pend',d:'Tüm hücreler doldurulmalı'});ok=false}
+  if(!incomplete){
+    // check rows
+    for(let r=0;r<N;r++){
+      const cnt={};
+      for(let c=0;c<N;c++){const v=S.pg[r+'-'+c];cnt[v]=(cnt[v]||0)+1}
+      let rowOk=true;
+      [...p.letters,'Z'].forEach(s=>{if((cnt[s]||0)!==1)rowOk=false});
+      if(!rowOk){res.push({l:'Satır '+(r+1),s:'fail',d:'Her harf bir kez olmalı'});ok=false}
+      else res.push({l:'Satır '+(r+1),s:'ok',d:'Doğru'});
+    }
+    // check cols
+    for(let c=0;c<N;c++){
+      const cnt={};
+      for(let r=0;r<N;r++){const v=S.pg[r+'-'+c];cnt[v]=(cnt[v]||0)+1}
+      let colOk=true;
+      [...p.letters,'Z'].forEach(s=>{if((cnt[s]||0)!==1)colOk=false});
+      if(!colOk){res.push({l:'Sütun '+(c+1),s:'fail',d:'Her harf bir kez olmalı'});ok=false}
+      else res.push({l:'Sütun '+(c+1),s:'ok',d:'Doğru'});
+    }
+    // check clues
+    ['top','bottom','left','right'].forEach(side=>{
+      const len=N;
+      for(let i=0;i<len;i++){
+        const cl=p.clues[side][i];
+        if(!cl)continue;
+        const actual=getFirstSeen(S.pg,N,side,i);
+        if(actual!==cl){
+          const lbl=side==='top'?'Üst-'+(i+1):side==='bottom'?'Alt-'+(i+1):side==='left'?'Sol-'+(i+1):'Sağ-'+(i+1);
+          res.push({l:lbl+' ipucu',s:'fail',d:cl+' olmalı, '+actual+' var'});ok=false;
+        }
+      }
+    });
+  }
+  // render feedback
+  res.forEach(r2=>{
+    const el=document.createElement('div');el.className='er2 '+r2.s;
+    el.innerHTML=`<strong>${r2.l}:</strong> ${r2.d}`;fb.appendChild(el);
+  });
+  // highlight cells
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const cell=document.querySelector(`.pc[data-r="${r}"][data-c="${c}"]`);
+    if(!cell)continue;cell.classList.remove('ok','er');
+    const k=r+'-'+c;
+    const correct=p.grid[r][c]===''?'Z':p.grid[r][c];
+    if(S.pg[k]&&S.pg[k]===correct) cell.classList.add('ok');
+    else if(S.pg[k]) cell.classList.add('er');
+  }
+  if(ok) win();
+}
+
+function win(){
+  clearInterval(S.tI);S.tI=null;
+  const t=S.timer;let st=3;
+  if(S.hU>=2)st=2;if(S.hU>=3)st=1;if(t>300)st=Math.max(1,st-1);
+  const prev=S.done[S.lvl.id];
+  if(!prev||prev.s<st)S.done[S.lvl.id]={s:st,t};
+  save();
+  document.getElementById('wtm').textContent=fT(t);
+  document.getElementById('whi').textContent=S.hU;
+  document.getElementById('wstar').innerHTML='\u2b50'.repeat(st)+'\u2606'.repeat(3-st);
+  document.getElementById('wsub').textContent=st===3?'Mükemmel! Tam puan!':st===2?'Harika!':'Başardın!';
+  document.getElementById('wdiag').textContent=S.puz.diagonal.answer;
+  wov.classList.add('act');
+  const cols=['#22495A','#D8C7BD','#22c55e','#3b82f6','#f97316','#8b5cf6','#ec4899'];
+  for(let i=0;i<40;i++){const e=document.createElement('div');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=cols[~~(Math.random()*cols.length)];e.style.width=(6+Math.random()*8)+'px';e.style.height=(6+Math.random()*8)+'px';e.style.animationDelay=Math.random()+'s';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}
+}
+function rpl(){wov.classList.remove('act');startLvl(S.lvl.id)}
+
+function fT(s){return String(~~(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function uT(){document.getElementById('gtm').textContent=fT(S.timer)}
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{
+  if(!S.puz||!document.getElementById('scr-game').classList.contains('active'))return;
+  const key=e.key.toUpperCase();
+  const allSym=[...S.puz.letters,'Z'];
+  if(allSym.includes(key)&&S.sel){placeL(key);return}
+  if((e.key==='Backspace'||e.key==='Delete')&&S.sel&&S.pg[S.sel]){delete S.pg[S.sel];renderGrid();renderBank();renderDiag()}
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)&&S.sel){
+    e.preventDefault();const[r,c]=S.sel.split('-').map(Number);const ek=eK();let t=null;
+    if(e.key==='ArrowRight')t=ek.find(k=>{const[rr,cc]=k.split('-').map(Number);return rr===r&&cc>c});
+    if(e.key==='ArrowLeft')t=[...ek].reverse().find(k=>{const[rr,cc]=k.split('-').map(Number);return rr===r&&cc<c});
+    if(e.key==='ArrowDown')t=ek.find(k=>{const[rr,cc]=k.split('-').map(Number);return cc===c&&rr>r});
+    if(e.key==='ArrowUp')t=[...ek].reverse().find(k=>{const[rr,cc]=k.split('-').map(Number);return cc===c&&rr<r});
+    if(t){S.sel=t;renderGrid()}
+  }
+  if(e.key==='Enter')chk();
+});
+
+/* TUTORIAL */
+const TS=[
+  {t:'Harf Bilmecesine Hoş Geldin!',h:'<p>Bu oyunda, kenar ipuçlarını kullanarak bir ızgaraya harf yerleştirirsin.</p><p>Her satır ve sütunda her harf <strong>tam bir kez</strong> bulunmalı!</p><div style="font-size:3rem;margin:16px 0">&#x1F520;</div>'},
+  {t:'Izgarayı Tanıyalım',h:'<p>Izgara boş hücrelerden oluşur. Etrafındaki harfler <strong>ipuçları</strong>dır.</p><div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:300px"><div class="rc"><div class="ri" style="background:#fff;border:2px dashed var(--teal)">?</div><div class="rt"><strong>Boş Hücre:</strong> Buraya harf veya Z (boş) yerleştir</div></div><div class="rc"><div class="ri" style="background:var(--lbeige);color:var(--teal)">A</div><div class="rt"><strong>Kenar İpucu:</strong> Bu yönden bakınca ilk görülen harf</div></div><div class="rc"><div class="ri" style="background:var(--beige);color:var(--teal)">\u25CB</div><div class="rt"><strong>Köşegen İşareti:</strong> Cevap köşegenindeki hücreler</div></div></div>'},
+  {t:'Temel Kurallar',h:'<div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:340px"><div class="rc"><div class="ri">1</div><div class="rt">Her <strong>satırda</strong> ve <strong>sütunda</strong> her harf tam <strong>bir kez</strong> bulunur</div></div><div class="rc"><div class="ri">2</div><div class="rt">Her satır/sütunda bir hücre <span class="hl">Z (boş)</span> kalır</div></div><div class="rc"><div class="ri">3</div><div class="rt">Kenar ipucu = o yönden bakınca <strong>ilk görülen harf</strong></div></div></div>'},
+  {t:'İpuçları Nasıl Çalışır?',h:'<p>Solda <span class="hl">B</span> ipucu varsa, o satırda soldan bakınca ilk harf <strong>B</strong> olmalı.</p><div style="display:flex;align-items:center;gap:4px;justify-content:center;margin:16px 0;font-size:1.1rem;font-weight:700"><span style="color:var(--teal);font-family:var(--fs);padding:6px 10px;background:var(--lbeige);border-radius:8px">B</span><span style="color:var(--g400)">\u2192</span><span style="padding:6px 10px;border:2px solid var(--g300);border-radius:6px;color:var(--g400);font-style:italic">Z</span><span style="padding:6px 10px;border:2px solid var(--teal);border-radius:6px;color:var(--teal);background:var(--lbeige)">B</span><span style="padding:6px 10px;border:2px solid var(--g300);border-radius:6px;color:var(--g500)">A</span><span style="padding:6px 10px;border:2px solid var(--g300);border-radius:6px;color:var(--g500)">C</span></div><p style="font-size:.85rem;color:var(--g500)">Z (boş) görünmez, ondan sonraki B ilk görülen harf olur.</p>'},
+  {t:'Deneyelim!',h:'<p>Soldan bakınca ilk harf <span class="hl">A</span> olmalı. Hangi harf eksik?</p><div style="display:flex;align-items:center;gap:4px;justify-content:center;margin:16px 0;font-size:1.1rem;font-weight:700"><span style="color:var(--teal);font-family:var(--fs);padding:6px 10px;background:var(--lbeige);border-radius:8px">A</span><span style="color:var(--g400)">\u2192</span><span id="tdc" style="padding:6px 10px;border-radius:6px;border:2px dashed var(--teal);min-width:36px;cursor:pointer;background:#fff;color:var(--teal);animation:glow 1.5s infinite">?</span><span style="padding:6px 10px;border:2px solid var(--g300);border-radius:6px">C</span><span style="padding:6px 10px;border:2px solid var(--g300);border-radius:6px">B</span></div><div class="tbk"><button class="nbtn" onclick="tdS(\'A\')">A</button><button class="nbtn" onclick="tdS(\'B\')">B</button><button class="nbtn" onclick="tdS(\'Z\')" style="color:var(--g400);font-style:italic">Z</button></div><div id="tdf" style="min-height:24px;font-weight:700;font-size:.875rem"></div>'},
+  {t:'Zorluk Seviyeleri',h:'<div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:320px"><div class="rc"><div class="ri" style="background:#dcfce7;color:#16a34a">4\u00d74</div><div class="rt"><strong>Kolay:</strong> A, B, C harfleri. Çok sayıda ipucu.</div></div><div class="rc"><div class="ri" style="background:#fef3c7;color:#d97706">5\u00d75</div><div class="rt"><strong>Orta:</strong> A, B, C, D harfleri. Orta ipucu sayısı.</div></div><div class="rc"><div class="ri" style="background:#fee2e2;color:#dc2626">6\u00d76</div><div class="rt"><strong>Zor:</strong> A, B, C, D, E harfleri. Az ipucu.</div></div></div>'},
+  {t:'Hazırsın!',h:'<div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:320px"><div class="rc"><div class="ri">&#x1f4a1;</div><div class="rt"><strong>İpucu:</strong> Her seviyede 3 ipucu hakkın var</div></div><div class="rc"><div class="ri">\u2b50</div><div class="rt"><strong>Yıldızlar:</strong> Az ipucu + hızlı çözüm = fazla yıldız</div></div><div class="rc"><div class="ri">&#x1F5B6;</div><div class="rt"><strong>Yazdır:</strong> Bulmacaları A4 kağıda yazdırabilirsin</div></div></div><div style="margin-top:16px"><button class="bt btn" onclick="showScr(\'menu\')" style="font-size:1rem;padding:14px 32px">&#x1f3ae; Oynamaya Başla!</button></div>'}
+];
+let tI=0;
+function initTut(){tI=0;rTut()}
+function rTut(){
+  const pg=document.getElementById('tp'),bd=document.getElementById('tb');
+  pg.innerHTML='';TS.forEach((_,i)=>{const d=document.createElement('div');d.className='td'+(i<tI?' dn':'')+(i===tI?' act':'');pg.appendChild(d)});
+  const s=TS[tI];
+  bd.innerHTML=`<div class="tc card" style="animation:fadeIn .4s"><h2>${s.t}</h2>${s.h}<div class="tb">${tI>0?'<button class="bt btp" onclick="tP()">\u2190 Geri</button>':''}${tI<TS.length-1?'<button class="bt btn" onclick="tN()">İleri \u2192</button>':''}</div></div>`;
+}
+function tN(){if(tI<TS.length-1){tI++;rTut()}}
+function tP(){if(tI>0){tI--;rTut()}}
+function tdS(letter){
+  const c=document.getElementById('tdc'),f=document.getElementById('tdf');
+  if(!c||!f)return;c.textContent=letter;c.style.animation='none';
+  if(letter==='A'){
+    c.style.borderColor='var(--grn500)';c.style.background='var(--grn100)';c.style.color='var(--grn600)';
+    f.textContent='Doğru! Soldan bakınca ilk görülen harf A. \u2713';f.style.color='var(--grn600)';
+  }else{
+    c.style.borderColor='var(--red500)';c.style.background='var(--red50)';c.style.color='var(--red500)';
+    if(letter==='Z') f.textContent='Z boş demek, ipucu A diyor. A yerleşmeli!';
+    else f.textContent=letter+' değil, ipucu A diyor!';
+    f.style.color='var(--red500)';
+    setTimeout(()=>{c.textContent='?';c.style.cssText='padding:6px 10px;border-radius:6px;border:2px dashed var(--teal);min-width:36px;cursor:pointer;background:#fff;color:var(--teal);animation:glow 1.5s infinite';f.textContent=''},1500);
+  }
+}
+
+/* PRINT */
+function setPD(d){
+  document.querySelectorAll('.prd').forEach(b=>b.classList.remove('active'));
+  const btn=document.querySelector('.prd[data-d="'+d+'"]');
+  if(btn) btn.classList.add('active');
+  renderPrint(d);
+}
+
+function renderPrint(difficulty){
+  const area=document.getElementById('print-area');
+  area.innerHTML='<div class="loading"><div class="spin"></div><br>Bulmacalar hazırlanıyor...</div>';
+  setTimeout(()=>{
+    area.innerHTML='';
+    const levels=LVLS.filter(l=>l.d===difficulty);
+    for(let i=0;i<levels.length;i++){
+      const lv=levels[i];
+      const puz=generatePuzzle(lv);
+      if(!puz)continue;
+      const div=document.createElement('div');div.className='pr-puzzle';
+      // title
+      const title=document.createElement('div');title.className='pr-title';
+      title.textContent='Bulmaca '+(i+1)+' - '+lv.n;
+      div.appendChild(title);
+      // grid
+      const gd=document.createElement('div');gd.className='pr-grid';
+      const N=puz.size;
+      const table=document.createElement('table');
+      // top clues row
+      let tr=document.createElement('tr');
+      tr.appendChild(mkTd('',true));
+      for(let c=0;c<N;c++) tr.appendChild(mkTd(puz.clues.top[c]||'',true));
+      tr.appendChild(mkTd('',true));
+      table.appendChild(tr);
+      // grid rows
+      for(let r=0;r<N;r++){
+        tr=document.createElement('tr');
+        tr.appendChild(mkTd(puz.clues.left[r]||'',true));
+        for(let c=0;c<N;c++){
+          const td=mkTd('',false);td.className='gc2';
+          if(puz.diagonal.cells.some(([dr,dc])=>dr===r&&dc===c)) td.style.background='#f0f0f0';
+          tr.appendChild(td);
+        }
+        tr.appendChild(mkTd(puz.clues.right[r]||'',true));
+        table.appendChild(tr);
+      }
+      // bottom clues row
+      tr=document.createElement('tr');
+      tr.appendChild(mkTd('',true));
+      for(let c=0;c<N;c++) tr.appendChild(mkTd(puz.clues.bottom[c]||'',true));
+      tr.appendChild(mkTd('',true));
+      table.appendChild(tr);
+      gd.appendChild(table);
+      div.appendChild(gd);
+      // diagonal label
+      const dl=document.createElement('div');dl.className='pr-diag';
+      dl.textContent='Köşegen Cevap: '+'_'.repeat(N);
+      div.appendChild(dl);
+      // answer (upside down)
+      const ans=document.createElement('div');
+      ans.innerHTML='<span class="pr-ans">Cevap: '+puz.diagonal.answer+'</span>';
+      div.appendChild(ans);
+      area.appendChild(div);
+    }
+  },100);
+}
+
+function mkTd(text,isClue){
+  const td=document.createElement('td');
+  td.textContent=text;
+  if(isClue) td.className='clue';
+  return td;
+}
+
+load();renderMenu();
+</script>
+</body>
+</html>

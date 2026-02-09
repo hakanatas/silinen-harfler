@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilim Kadınları | Tarihe Damga Vuran 18 Kadın Bilim İnsanı</title>
+<link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Forum&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:#FAFAFA;color:#1F2937;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:#D8C7BD;color:#22495A}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#f5f5f5}::-webkit-scrollbar-thumb{background:#D8C7BD;border-radius:3px}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+a{text-decoration:none;color:inherit}
+:root{
+  --teal:#22495A;--dteal:#1A3642;--beige:#D8C7BD;--lbeige:#F2EBE7;
+  --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g800:#1f2937;
+  --red50:#fef2f2;--red500:#ef4444;--grn100:#dcfce7;--grn500:#22c55e;--grn600:#16a34a;
+  --fs:'Caudex',Georgia,serif;--fd:'Forum','Caudex',serif;
+  --sc:0 4px 6px -1px rgba(0,0,0,.04);--sl:0 8px 25px rgba(0,0,0,.08);--sx:0 20px 25px -5px rgba(0,0,0,.1);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes confF{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+.bg1{position:fixed;top:0;right:0;width:500px;height:500px;background:rgba(216,199,189,.1);border-radius:50%;filter:blur(100px);z-index:-1;pointer-events:none}
+.bg2{position:fixed;bottom:0;left:0;width:600px;height:600px;background:rgba(34,73,90,.05);border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none}
+.card{background:#fff;box-shadow:var(--sc);border:1px solid rgba(229,231,235,.5);border-radius:1rem}
+
+/* HEADER */
+.hdr{width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40}
+@media(min-width:768px){.hdr{padding:12px 32px}}
+.hdr-logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.hdr-ic{width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.hdr-t{font-family:var(--fd);font-size:1.25rem;color:var(--teal);font-weight:700}
+.bi{width:32px;height:32px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;color:var(--g500);transition:background .2s;font-size:14px}.bi:hover{background:var(--g200)}
+
+/* MAIN */
+.sp{padding:16px;flex:1;overflow-y:auto}@media(min-width:768px){.sp{padding:32px}}
+.mw{width:100%;max-width:72rem;margin:0 auto}
+
+/* HERO */
+.hero{text-align:center;margin-bottom:2rem;animation:fadeIn .6s}
+.hero-ic{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:var(--lbeige);color:var(--teal);margin-bottom:16px;box-shadow:0 8px 25px rgba(216,199,189,.2);font-size:2.5rem}
+.hero h1{font-size:2.25rem;font-family:var(--fd);font-weight:700;color:var(--teal);margin-bottom:8px}
+@media(min-width:768px){.hero h1{font-size:3rem}}
+.hero p{color:var(--g500);font-size:1rem;max-width:36rem;margin:0 auto}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:1.5rem}
+.stat-item{background:#fff;border-radius:12px;padding:16px 8px;text-align:center;box-shadow:var(--sc);border:1px solid rgba(229,231,235,.5)}
+.stat-val{font-family:var(--fs);font-size:1.75rem;font-weight:700;color:var(--teal);line-height:1.2}
+.stat-lbl{font-size:.75rem;color:var(--g400);margin-top:4px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat-val{font-size:1.4rem}}
+
+/* SECTION NAV */
+.sec-nav{position:sticky;top:50px;z-index:35;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100);padding:10px 0;margin-bottom:2rem;display:flex;gap:6px;overflow-x:auto;justify-content:center;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sec-nav::-webkit-scrollbar{display:none}
+.sec-nav a{display:inline-block;padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:500;color:var(--g500);white-space:nowrap;transition:all .2s;border:1px solid var(--g200)}
+.sec-nav a:hover{background:var(--g50);color:var(--g800)}
+.sec-nav a.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(max-width:560px){.sec-nav{justify-content:flex-start;padding:10px 8px}}
+
+/* SECTION TITLE */
+.sec-title{font-family:var(--fd);font-size:1.75rem;color:var(--teal);font-weight:700;text-align:center;margin-bottom:1.5rem;position:relative;padding-bottom:12px}
+.sec-title::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:3px;background:var(--beige);border-radius:2px}
+
+/* ACTIONS */
+.actions{display:flex;gap:12px;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
+.act-btn{display:flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.875rem;transition:all .2s;cursor:pointer}
+.act-primary{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(34,73,90,.2)}.act-primary:hover{background:var(--dteal);transform:translateY(-1px)}
+.act-secondary{background:#fff;border:1px solid var(--g200);color:var(--g600)}.act-secondary:hover{background:var(--g50)}
+.act-btn .spinner{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+.act-btn.loading .spinner{display:inline-block}
+.act-btn.loading .btn-text{display:none}
+
+/* FILTER BAR */
+.filter-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.filter-btn{padding:6px 16px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid var(--g200);color:var(--g500);background:#fff;transition:all .2s;cursor:pointer}
+.filter-btn:hover{background:var(--g50);color:var(--g800)}
+.filter-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* PERSON GRID */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+
+/* PERSON CARD */
+.pcard{padding:24px 20px;text-align:center;transition:all .25s;position:relative;overflow:hidden;animation:slideUp .5s both;cursor:pointer}
+.pcard:nth-child(1){animation-delay:.05s}.pcard:nth-child(2){animation-delay:.1s}.pcard:nth-child(3){animation-delay:.15s}
+.pcard:nth-child(4){animation-delay:.2s}.pcard:nth-child(5){animation-delay:.25s}.pcard:nth-child(6){animation-delay:.3s}
+.pcard:nth-child(7){animation-delay:.35s}.pcard:nth-child(8){animation-delay:.4s}.pcard:nth-child(9){animation-delay:.45s}
+.pcard:nth-child(10){animation-delay:.5s}.pcard:nth-child(11){animation-delay:.55s}.pcard:nth-child(12){animation-delay:.6s}
+.pcard:nth-child(13){animation-delay:.65s}.pcard:nth-child(14){animation-delay:.7s}.pcard:nth-child(15){animation-delay:.75s}
+.pcard:nth-child(16){animation-delay:.8s}.pcard:nth-child(17){animation-delay:.85s}.pcard:nth-child(18){animation-delay:.9s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sl)}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--beige));opacity:0;transition:opacity .3s}
+.pcard:hover::before{opacity:1}
+.pcard.hidden{display:none}
+
+.pimg-wrap{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;overflow:hidden;border:3px solid var(--beige);box-shadow:0 4px 12px rgba(216,199,189,.3);position:relative;background:var(--lbeige)}
+.pimg{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pcard:hover .pimg{transform:scale(1.05)}
+.pimg-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-family:var(--fd);color:var(--teal);font-weight:700;background:var(--lbeige)}
+
+.pname{font-family:var(--fd);font-size:1.125rem;font-weight:700;color:var(--teal);margin-bottom:4px}
+.pfield{display:inline-block;font-size:.65rem;padding:2px 10px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--lbeige);color:var(--teal);margin-bottom:4px}
+.pfield.cat-fizik{background:#dbeafe;color:#1d4ed8}
+.pfield.cat-matematik{background:#ede9fe;color:#6d28d9}
+.pfield.cat-biyoloji{background:var(--grn100);color:var(--grn600)}
+.pfield.cat-kimya{background:#fef3c7;color:#d97706}
+.pfield.cat-astronomi{background:#e0e7ff;color:#4338ca}
+.pfield.cat-diger{background:#fce7f3;color:#be185d}
+.pyears{display:block;font-size:.75rem;color:var(--g400);margin-bottom:8px}
+.pbio{font-size:.8rem;color:var(--g500);line-height:1.6}
+
+/* PERSON MODAL */
+.modal-box{background:#fff;border-radius:1.5rem;padding:32px;max-width:32rem;width:calc(100% - 32px);text-align:center;box-shadow:var(--sx);animation:slideUp .4s;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--g500);cursor:pointer;transition:background .2s;border:none}
+.modal-close:hover{background:var(--g200)}
+.modal-img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid var(--beige);box-shadow:0 8px 25px rgba(216,199,189,.3);margin:0 auto 16px;display:block}
+.modal-img-placeholder{width:160px;height:160px;border-radius:50%;border:4px solid var(--beige);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:4rem;font-family:var(--fd);color:var(--teal);font-weight:700;background:var(--lbeige)}
+.modal-name{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+.modal-years{font-size:.85rem;color:var(--g400);margin-bottom:12px}
+.modal-detail{font-size:.9rem;color:var(--g600);line-height:1.7;text-align:left;margin-bottom:16px}
+.modal-funfact{background:var(--lbeige);border-left:4px solid var(--teal);padding:14px 16px;border-radius:0 12px 12px 0;text-align:left;margin-bottom:8px}
+.modal-funfact-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin-bottom:4px}
+.modal-funfact-text{font-size:.85rem;color:var(--g600);line-height:1.6}
+
+/* TIMELINE */
+.timeline{position:relative;padding:20px 0;max-width:48rem;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--beige);transform:translateX(-50%)}
+.tl-item{position:relative;display:flex;align-items:flex-start;margin-bottom:24px}
+.tl-item:nth-child(odd){flex-direction:row;padding-right:calc(50% + 24px);justify-content:flex-end}
+.tl-item:nth-child(even){flex-direction:row-reverse;padding-left:calc(50% + 24px);justify-content:flex-end}
+.tl-dot{position:absolute;left:50%;top:8px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 2px var(--beige);transform:translateX(-50%);z-index:2}
+.tl-content{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:var(--sc);border:1px solid rgba(229,231,235,.5);max-width:280px;width:100%}
+.tl-content .tl-name{font-family:var(--fd);font-size:1rem;font-weight:700;color:var(--teal);margin-bottom:2px}
+.tl-content .tl-field{font-size:.65rem;display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.tl-content .tl-years{font-size:.75rem;color:var(--g400)}
+@media(max-width:768px){
+  .timeline::before{left:20px}
+  .tl-item:nth-child(odd),.tl-item:nth-child(even){flex-direction:row;padding-right:0;padding-left:48px;justify-content:flex-start}
+  .tl-dot{left:20px}
+}
+
+/* CATEGORY GRID */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat-card{padding:24px 16px;text-align:center;transition:all .25s;cursor:default}
+.cat-card:hover{transform:translateY(-2px);box-shadow:var(--sl)}
+.cat-emoji{font-size:2.5rem;margin-bottom:8px}
+.cat-name{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--teal);margin-bottom:4px}
+.cat-count{font-size:.8rem;color:var(--g400);margin-bottom:12px}
+.cat-avatars{display:flex;justify-content:center;gap:0;flex-wrap:wrap}
+.cat-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-left:-6px}
+.cat-avatar:first-child{margin-left:0}
+.cat-avatar-placeholder{width:36px;height:36px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-left:-6px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--teal);background:var(--lbeige)}
+.cat-avatar-placeholder:first-child{margin-left:0}
+@media(max-width:768px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cat-grid{grid-template-columns:1fr}}
+
+/* QUIZ */
+.quiz-box{padding:32px 24px;max-width:36rem;margin:0 auto}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.quiz-progress-text{font-size:.85rem;color:var(--g400);font-weight:500}
+.quiz-progress-bar{flex:1;height:6px;background:var(--g100);border-radius:3px;margin-left:12px;overflow:hidden}
+.quiz-progress-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .3s}
+.quiz-question{font-family:var(--fd);font-size:1.15rem;color:var(--g800);text-align:center;margin-bottom:24px;line-height:1.6;min-height:3.5em}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.quiz-options{grid-template-columns:1fr}}
+.quiz-opt{padding:14px 16px;border-radius:12px;background:#fff;border:2px solid var(--g200);font-size:.9rem;font-weight:500;color:var(--g600);cursor:pointer;transition:all .2s;text-align:left}
+.quiz-opt:hover{border-color:var(--teal);color:var(--teal);background:rgba(34,73,90,.03)}
+.quiz-opt.correct{border-color:var(--grn500);background:var(--grn100);color:var(--grn600)}
+.quiz-opt.wrong{border-color:var(--red500);background:var(--red50);color:var(--red500);animation:shake .4s}
+.quiz-opt.disabled{pointer-events:none;opacity:.7}
+.quiz-result{text-align:center;padding:32px 16px}
+.quiz-result-emoji{font-size:4rem;margin-bottom:12px}
+.quiz-result-score{font-family:var(--fd);font-size:2rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+.quiz-result-msg{font-size:.95rem;color:var(--g500);margin-bottom:24px}
+.quiz-restart{padding:12px 32px;border-radius:12px;background:var(--teal);color:#fff;font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:all .2s}
+.quiz-restart:hover{background:var(--dteal)}
+.quiz-start-wrap{text-align:center;padding:40px 16px}
+.quiz-start-wrap p{color:var(--g500);font-size:.95rem;margin-bottom:20px}
+
+/* MEMORY GAME */
+.memo-header{display:flex;justify-content:center;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.memo-stat{text-align:center}
+.memo-stat-val{font-family:var(--fs);font-size:1.5rem;font-weight:700;color:var(--teal)}
+.memo-stat-lbl{font-size:.7rem;color:var(--g400);text-transform:uppercase;letter-spacing:.04em}
+.memo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:32rem;margin:0 auto}
+@media(max-width:560px){.memo-grid{grid-template-columns:repeat(3,1fr)}}
+.memo-card{aspect-ratio:1;perspective:600px;cursor:pointer}
+.memo-card-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.memo-card.flipped .memo-card-inner{transform:rotateY(180deg)}
+.memo-card .front,.memo-card .back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--g200);overflow:hidden}
+.memo-card .front{background:var(--lbeige);font-size:1.8rem;color:var(--teal)}
+.memo-card .back{background:#fff;transform:rotateY(180deg);flex-direction:column;padding:6px;text-align:center}
+.memo-card .back img{width:60%;aspect-ratio:1;border-radius:50%;object-fit:cover;margin-bottom:4px}
+.memo-card .back .memo-label{font-size:.6rem;font-weight:600;color:var(--teal);line-height:1.2;font-family:var(--fd)}
+.memo-card.matched .front,.memo-card.matched .back{border-color:var(--grn500);box-shadow:0 0 12px rgba(34,197,94,.2)}
+.memo-card.matched{pointer-events:none}
+.memo-start-wrap{text-align:center;padding:40px 16px}
+.memo-start-wrap p{color:var(--g500);font-size:.95rem;margin-bottom:20px}
+.memo-result{text-align:center;padding:32px 16px}
+.memo-result-emoji{font-size:4rem;margin-bottom:12px}
+.memo-result-score{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--teal);margin-bottom:8px}
+.memo-result-msg{font-size:.9rem;color:var(--g500);margin-bottom:20px}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;top:-10px;width:10px;height:10px;border-radius:2px;z-index:200;pointer-events:none;animation:confF 3s ease-out forwards}
+
+/* FOOTER */
+.footer{text-align:center;padding:24px;color:var(--g400);font-size:.75rem;border-top:1px solid var(--g100);margin-top:2rem}
+
+/* OVERLAY */
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
+.overlay.active{display:flex}
+.overlay-box{background:#fff;border-radius:1.5rem;padding:32px;max-width:24rem;width:calc(100% - 32px);text-align:center;box-shadow:var(--sx);animation:slideUp .4s}
+.overlay-icon{font-size:3rem;margin-bottom:12px}
+.overlay-title{font-family:var(--fd);font-size:1.5rem;color:var(--teal);font-weight:700;margin-bottom:8px}
+.overlay-text{color:var(--g500);font-size:.875rem;margin-bottom:16px}
+.overlay-progress{width:100%;height:6px;background:var(--g100);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.overlay-bar{height:100%;background:var(--teal);border-radius:3px;transition:width .3s;width:0%}
+.overlay-status{font-size:.75rem;color:var(--g400)}
+
+/* SECTIONS */
+section{margin-bottom:3rem;scroll-margin-top:110px}
+
+/* EXPERIMENTS */
+/* EXPERIMENT CARDS (grid in section) */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.exp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.exp-grid{grid-template-columns:1fr}}
+.exp-card{padding:28px 20px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.exp-card:hover{transform:translateY(-4px);box-shadow:var(--sl)}
+.exp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--beige));opacity:0;transition:opacity .3s}
+.exp-card:hover::before{opacity:1}
+.exp-card-emoji{font-size:2.5rem;margin-bottom:10px;display:block}
+.exp-card-title{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--teal);margin-bottom:4px}
+.exp-card-scientist{font-size:.75rem;color:var(--g400);margin-bottom:8px}
+.exp-card-desc{font-size:.78rem;color:var(--g500);line-height:1.5}
+.exp-card-btn{display:inline-block;margin-top:12px;padding:6px 20px;border-radius:999px;font-size:.72rem;font-weight:600;background:var(--lbeige);color:var(--teal);transition:all .2s}
+.exp-card:hover .exp-card-btn{background:var(--teal);color:#fff}
+
+/* EXPERIMENT FULLSCREEN OVERLAY */
+.exp-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:110;background:#0a0e17;display:none;flex-direction:column;overflow:hidden}
+.exp-overlay.active{display:flex}
+.exp-overlay-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:rgba(34,73,90,.95);flex-shrink:0}
+.exp-overlay-title{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.exp-overlay-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;cursor:pointer;border:none;transition:background .2s}
+.exp-overlay-close:hover{background:rgba(255,255,255,.25)}
+.exp-overlay-body{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:0;position:relative;background:#0a0e17}
+.exp-overlay-body canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.exp-bottom{flex-shrink:0;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.06);padding:12px 20px;max-height:50vh;overflow-y:auto}
+.exp-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:8px}
+.exp-ctrl-group{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);padding:6px 14px;border-radius:10px}
+.exp-label{font-size:.75rem;color:rgba(255,255,255,.5);font-weight:500;white-space:nowrap}
+.exp-val{font-size:.75rem;font-weight:700;color:#5cb8d6;min-width:28px;text-align:center}
+.exp-slider{-webkit-appearance:none;width:110px;height:5px;border-radius:3px;background:rgba(255,255,255,.15);outline:none}
+.exp-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#5cb8d6;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.exp-slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#5cb8d6;cursor:pointer;border:none}
+.exp-btn{padding:7px 20px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none}
+.exp-btn-primary{background:#5cb8d6;color:#0a0e17}.exp-btn-primary:hover{background:#7dd0e8}
+.exp-btn-secondary{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}.exp-btn-secondary:hover{background:rgba(255,255,255,.18)}
+.exp-toggle-wrap{display:flex;align-items:center;gap:8px}
+.exp-toggle{position:relative;width:44px;height:24px;background:rgba(255,255,255,.15);border-radius:12px;cursor:pointer;transition:background .3s;border:none}
+.exp-toggle.on{background:#5cb8d6}
+.exp-toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.exp-toggle.on::after{transform:translateX(20px)}
+.exp-toggle-label{font-size:.73rem;color:rgba(255,255,255,.5);font-weight:500}
+.exp-data{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-bottom:8px}
+.exp-data-item{text-align:center}
+.exp-data-val{font-family:var(--fs);font-size:1.25rem;font-weight:700;color:#5cb8d6;line-height:1.2}
+.exp-data-lbl{font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.04em}
+.exp-info{background:rgba(255,255,255,.04);border-left:3px solid #5cb8d6;padding:10px 14px;border-radius:0 8px 8px 0;margin-top:8px}
+.exp-info-text{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.5}
+/* INNER TABS */
+.exp-itab-bar{display:flex;gap:2px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.exp-itab{padding:8px 18px;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.35);background:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s}
+.exp-itab:hover{color:rgba(255,255,255,.65)}
+.exp-itab.active{color:#5cb8d6;border-bottom-color:#5cb8d6}
+.exp-itab-panel{display:none;max-height:260px;overflow-y:auto;padding-right:4px}
+.exp-itab-panel.active{display:block}
+.exp-itab-panel::-webkit-scrollbar{width:4px}
+.exp-itab-panel::-webkit-scrollbar-track{background:rgba(255,255,255,.02)}
+.exp-itab-panel::-webkit-scrollbar-thumb{background:rgba(92,184,214,.25);border-radius:2px}
+/* EDU CONTENT */
+.edu-section{margin-bottom:14px}
+.edu-badge{display:inline-block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5cb8d6;background:rgba(92,184,214,.1);padding:3px 10px;border-radius:6px;margin-bottom:6px}
+.edu-text{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.65;margin:0}
+.edu-list{list-style:none;padding:0;margin:0}
+.edu-list li{font-size:.76rem;color:rgba(255,255,255,.48);line-height:1.6;padding:4px 0 4px 16px;position:relative}
+.edu-list li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:#5cb8d6;opacity:.5}
+.edu-funfact{background:rgba(92,184,214,.07);border:1px solid rgba(92,184,214,.13);border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.edu-funfact-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.edu-funfact p{font-size:.76rem;color:rgba(255,255,255,.55);line-height:1.6;margin:0}
+.edu-apps{display:flex;flex-wrap:wrap;gap:6px}
+.edu-app-chip{font-size:.72rem;color:rgba(255,255,255,.55);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:5px 12px;border-radius:8px;line-height:1.4}
+.edu-questions{display:flex;flex-direction:column;gap:8px}
+.edu-question{display:flex;gap:10px;align-items:flex-start}
+.edu-q-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:rgba(92,184,214,.12);color:#5cb8d6;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;margin-top:2px}
+.edu-question p{font-size:.76rem;color:rgba(255,255,255,.48);line-height:1.6;margin:0}
+.edu-keywords{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.edu-keyword{font-size:.7rem;color:#5cb8d6;background:rgba(92,184,214,.08);padding:4px 10px;border-radius:6px}
+.edu-search-hint{font-size:.68rem;color:rgba(255,255,255,.25);font-style:italic;margin-top:4px}
+@media(max-width:560px){
+  .exp-bottom{padding:10px 12px}
+  .exp-slider{width:80px}
+  .exp-controls{gap:8px}
+  .exp-ctrl-group{padding:4px 10px}
+  .exp-overlay-hdr{padding:8px 12px}
+  .exp-overlay-title{font-size:.9rem}
+  .exp-itab{padding:6px 12px;font-size:.72rem}
+  .exp-itab-panel{max-height:200px}
+  .edu-text,.edu-list li,.edu-funfact p,.edu-question p{font-size:.72rem}
+  .edu-app-chip{font-size:.68rem;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<div class="bg1"></div><div class="bg2"></div>
+
+<header class="hdr">
+  <a class="hdr-logo" href="index.html"><div class="hdr-ic">BK</div><span class="hdr-t">Bilim Kadınları</span></a>
+</header>
+
+<main class="sp">
+  <div class="mw">
+    <div class="hero">
+      <div class="hero-ic">&#x1F469;&#x200D;&#x1F52C;</div>
+      <h1>Bilim Kadınları</h1>
+      <p>Tarihe damga vuran 18 kadın bilim insanını tanıyın. Kartlarını inceleyin, zaman çizelgesini keşfedin, bilginizi quiz ile test edin!</p>
+      <div class="stats">
+        <div class="stat-item"><div class="stat-val">18</div><div class="stat-lbl">Bilim Kadını</div></div>
+        <div class="stat-item"><div class="stat-val">8</div><div class="stat-lbl">Farklı Alan</div></div>
+        <div class="stat-item"><div class="stat-val">6</div><div class="stat-lbl">Nobel Ödülü</div></div>
+        <div class="stat-item"><div class="stat-val">~2500</div><div class="stat-lbl">Yıl</div></div>
+      </div>
+    </div>
+
+    <nav class="sec-nav" id="sec-nav">
+      <a href="#kartlar" class="active" data-sec="kartlar">Kartlar</a>
+      <a href="#zaman-cizelgesi" data-sec="zaman-cizelgesi">Zaman Çizelgesi</a>
+      <a href="#bilim-dallari" data-sec="bilim-dallari">Bilim Dalları</a>
+      <a href="#deneyler" data-sec="deneyler">Deneyler</a>
+      <a href="#quiz" data-sec="quiz">Quiz</a>
+      <a href="#hafiza-oyunu" data-sec="hafiza-oyunu">Hafıza Oyunu</a>
+    </nav>
+
+    <div class="actions">
+      <button class="act-btn act-primary" id="btn-pdf" onclick="generatePDF()">
+        <span class="btn-text">&#x1F4E5; PDF Kartları İndir</span>
+        <span class="spinner"></span>
+      </button>
+    </div>
+
+    <section id="kartlar">
+      <h2 class="sec-title">Bilim Kadınları</h2>
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-btn active" onclick="filterCards('all',this)">Tümü</button>
+        <button class="filter-btn" onclick="filterCards('fizik',this)">Fizik</button>
+        <button class="filter-btn" onclick="filterCards('matematik',this)">Matematik</button>
+        <button class="filter-btn" onclick="filterCards('biyoloji',this)">Biyoloji</button>
+        <button class="filter-btn" onclick="filterCards('kimya',this)">Kimya &amp; Farmakoloji</button>
+        <button class="filter-btn" onclick="filterCards('astronomi',this)">Astronomi</button>
+        <button class="filter-btn" onclick="filterCards('diger',this)">Diğer</button>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+
+    <section id="zaman-cizelgesi">
+      <h2 class="sec-title">Zaman Çizelgesi</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section id="bilim-dallari">
+      <h2 class="sec-title">Bilim Dalları</h2>
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <section id="deneyler">
+      <h2 class="sec-title">İnteraktif Deneyler</h2>
+      <p style="text-align:center;color:var(--g500);font-size:.95rem;max-width:44rem;margin:0 auto 1.5rem">Bilim kadınlarının keşiflerini canlı simülasyonlarla keşfedin! Bir deney kartına tıklayarak başlayın.</p>
+      <div class="exp-grid" id="exp-grid"></div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="sec-title">Kim Bu Bilim Kadını?</h2>
+      <div class="quiz-box card" id="quiz-container">
+        <div class="quiz-start-wrap">
+          <p>18 bilim kadını hakkında 10 soruluk bir teste hazır mısın?</p>
+          <button class="quiz-restart" onclick="startQuiz()">Teste Başla</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="hafiza-oyunu">
+      <h2 class="sec-title">Hafıza Oyunu</h2>
+      <div class="card" id="memo-container" style="padding:24px;max-width:36rem;margin:0 auto">
+        <div class="memo-start-wrap">
+          <p>6 bilim kadınının fotoğrafını ve ismini eşleştirin!</p>
+          <button class="quiz-restart" onclick="startMemo()">Oyunu Başlat</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="footer">Bilim Kadınları Kartları &bull; Eğitim Amaçlıdır &bull; Görseller Wikimedia Commons</div>
+
+<div class="overlay" id="pdf-overlay">
+  <div class="overlay-box">
+    <div class="overlay-icon">&#x1F4C4;</div>
+    <div class="overlay-title">PDF Hazırlanıyor</div>
+    <div class="overlay-text" id="pdf-status-text">Görseller yükleniyor...</div>
+    <div class="overlay-progress"><div class="overlay-bar" id="pdf-bar"></div></div>
+    <div class="overlay-status" id="pdf-status-detail">0 / 18</div>
+  </div>
+</div>
+
+<div class="overlay" id="person-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePersonModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div class="exp-overlay" id="exp-overlay">
+  <div class="exp-overlay-hdr">
+    <span class="exp-overlay-title" id="exp-overlay-title"></span>
+    <button class="exp-overlay-close" onclick="closeExperiment()">&times;</button>
+  </div>
+  <div class="exp-overlay-body" id="exp-overlay-body"></div>
+  <div class="exp-bottom" id="exp-bottom"></div>
+</div>
+
+<script>
+/* =====================================================
+   DATA - 18 Bilim Kadını
+   ===================================================== */
+const SCIENTISTS = [
+  {
+    name: 'Marie Curie',
+    field: 'Fizik / Kimya',
+    years: '1867 - 1934',
+    bio: 'Radyoaktivite alanındaki öncü çalışmalarıyla iki Nobel ödülü kazanan ilk bilim insanı.',
+    detail: 'Polonyum ve radyumu keşfetti. 1903 Fizik Nobel\'i ve 1911 Kimya Nobel\'i kazandı. Radyoaktivite terimini ilk kullanan bilim insanıdır.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/200px-Marie_Curie_c._1920s.jpg',
+    funFact: 'Kullandığı defterleri hâlâ radyoaktif olduğu için kurşun kaplı kutularda saklanmaktadır.',
+    category: 'fizik',
+    birthYear: 1867,
+    deathYear: 1934
+  },
+  {
+    name: 'Rosalind Franklin',
+    field: 'Biyofizik',
+    years: '1920 - 1958',
+    bio: 'DNA\'nın çift sarmal yapısının anlaşılmasında kritik rol oynayan X-ışını kırınım fotoğrafını çekti.',
+    detail: 'Ünlü "Fotoğraf 51" ile DNA\'nın yapısını ortaya koydu. Watson ve Crick\'in DNA modelinin temelini oluşturdu. 37 yaşında hayatını kaybetti.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Rosalind_Franklin.jpg/200px-Rosalind_Franklin.jpg',
+    funFact: 'Ünlü Fotoğraf 51 sadece birkaç saat pozlama süresinde çekilmiştir.',
+    category: 'biyoloji',
+    birthYear: 1920,
+    deathYear: 1958
+  },
+  {
+    name: 'Ada Lovelace',
+    field: 'Matematik / Bilgisayar',
+    years: '1815 - 1852',
+    bio: 'Charles Babbage\'ın Analitik Makinesi için ilk algoritmayı yazarak tarihin ilk programcısı oldu.',
+    detail: 'Lord Byron\'ın kızıdır. Analitik Makine\'nin sayılardan öte sembol ve müzik işleyebileceğini öngördü. Modern bilgisayar biliminin öncüsüdür.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Ada_Lovelace_portrait.jpg/200px-Ada_Lovelace_portrait.jpg',
+    funFact: 'Lord Byron\'ın kızı olmasına rağmen babası ile hiç tanışmamıştır.',
+    category: 'matematik',
+    birthYear: 1815,
+    deathYear: 1852
+  },
+  {
+    name: 'Jane Goodall',
+    field: 'Primatoloji',
+    years: '1934 -',
+    bio: 'Şempanzelerle 60 yılı aşkın çalışmasıyla hayvan davranışı araştırmalarında devrim yarattı.',
+    detail: 'Şempanzelerin alet kullandığını ilk keşfeden bilim insanıdır. BM Barış Elçisi ve çevre aktivisti. Gombe\'de şempanze araştırma merkezi kurdu.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Jane_Goodall_2015.jpg/200px-Jane_Goodall_2015.jpg',
+    funFact: 'Çocukken 5 saat tavuk kümesinde oturup yumurtanın nasıl çıktığını gözlemlemiştir.',
+    category: 'biyoloji',
+    birthYear: 1934,
+    deathYear: null
+  },
+  {
+    name: 'Hypatia',
+    field: 'Matematik / Astronomi',
+    years: '~360 - 415',
+    bio: 'Antik İskenderiye\'nin en ünlü kadın matematikçisi ve filozofu.',
+    detail: 'Konik kesitler üzerine yorumlar yazdı. Astronomi aletleri tasarladı. Antik dünyanın son büyük düşünürlerinden biridir.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Hypatia_portrait.png/200px-Hypatia_portrait.png',
+    funFact: 'Astronomi aletleri tasarlamış ve İskenderiye\'de halka açık dersler vermiştir.',
+    category: 'astronomi',
+    birthYear: 360,
+    deathYear: 415
+  },
+  {
+    name: 'Emmy Noether',
+    field: 'Matematik',
+    years: '1882 - 1935',
+    bio: 'Soyut cebirin kurucusu ve fizikteki temel simetri-korunum ilişkisini kanıtlayan Noether teoreminin sahibi.',
+    detail: 'Einstein "en önemli kadın matematikçi" demiştir. Halka teorisi ve ideal teorisinin temellerini attı. Noether teoremi modern fiziğin temel taşıdır.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Noether.jpg/200px-Noether.jpg',
+    funFact: 'Einstein, onu "en önemli kadın matematikçi" olarak tanımlamıştır.',
+    category: 'matematik',
+    birthYear: 1882,
+    deathYear: 1935
+  },
+  {
+    name: 'Lise Meitner',
+    field: 'Fizik',
+    years: '1878 - 1968',
+    bio: 'Nükleer fisyonu ilk kez teorik olarak açıklayan ve adlandıran fizikçi.',
+    detail: 'Otto Hahn ile uranyum deneyleri yaptı. Fisyon sürecini matematiksel olarak açıkladı. Nobel\'i hak etmesine rağmen ödül verilmedi.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Lise_Meitner12.jpg/200px-Lise_Meitner12.jpg',
+    funFact: 'Nükleer fisyon terimini yeğeni ile Noel tatilinde yürüyüş yaparken açıklamıştır.',
+    category: 'fizik',
+    birthYear: 1878,
+    deathYear: 1968
+  },
+  {
+    name: 'Barbara McClintock',
+    field: 'Genetik',
+    years: '1902 - 1992',
+    bio: 'Transpozonları (atlayan genleri) keşfederek genetik biliminde devrim yarattı.',
+    detail: 'Mısır kromozomları üzerinde çalıştı. Genlerin kromozom üzerinde yer değiştirebildiğini kanıtladı. 1983\'te Nobel Fizyoloji/Tıp Ödülü aldı.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Barbara_McClintock_%281902-1992%29_shown_in_her_laboratory_in_1947.jpg/200px-Barbara_McClintock_%281902-1992%29_shown_in_her_laboratory_in_1947.jpg',
+    funFact: 'Keşfi onlarca yıl reddedildikten sonra 81 yaşında Nobel Ödülü almıştır.',
+    category: 'biyoloji',
+    birthYear: 1902,
+    deathYear: 1992
+  },
+  {
+    name: 'Rachel Carson',
+    field: 'Deniz Biyolojisi',
+    years: '1907 - 1964',
+    bio: 'Modern çevre hareketinin öncüsü. "Sessiz Bahar" kitabıyla pestisitlerin zararlarını dünyaya duyurdu.',
+    detail: '"Sessiz Bahar" (1962) DDT\'nin ekolojik yıkımını belgeledi. ABD\'de Çevre Koruma Ajansı\'nın kurulmasına ilham verdi.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Rachel-Carson.jpg/200px-Rachel-Carson.jpg',
+    funFact: 'Sessiz Bahar kitabı ABD\'de DDT\'nin yasaklanmasına doğrudan yol açmıştır.',
+    category: 'biyoloji',
+    birthYear: 1907,
+    deathYear: 1964
+  },
+  {
+    name: 'Dorothy Hodgkin',
+    field: 'Kimya',
+    years: '1910 - 1994',
+    bio: 'X-ışını kristalografisi ile penisilin ve insülinin moleküler yapısını çözdü.',
+    detail: 'B12 vitamini, penisilin ve insülinin 3 boyutlu yapısını belirledi. 1964 Nobel Kimya Ödülü kazandı. Barış aktivisti olarak da tanınır.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Professor_Dorothy_Hodgkin.jpg/200px-Professor_Dorothy_Hodgkin.jpg',
+    funFact: 'Romatoid artrit hastalığına rağmen kristalografi çalışmalarına yıllarca devam etmiştir.',
+    category: 'kimya',
+    birthYear: 1910,
+    deathYear: 1994
+  },
+  {
+    name: 'Chien-Shiung Wu',
+    field: 'Fizik',
+    years: '1912 - 1997',
+    bio: 'Parite korunumunun zayıf etkileşimde bozulduğunu deneysel olarak kanıtladı.',
+    detail: '"Fiziğin First Lady\'si" olarak anılır. Wu deneyi fizikte temel bir değişime yol açtı. Manhattan Projesi\'nde de çalıştı.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Chien-shiung_Wu_%281912-1997%29_%28cropped%29.jpg/200px-Chien-shiung_Wu_%281912-1997%29_%28cropped%29.jpg',
+    funFact: 'Deneyi kanıtlamasına rağmen Nobel Ödülü yalnızca teorisyenlere verilmiştir.',
+    category: 'fizik',
+    birthYear: 1912,
+    deathYear: 1997
+  },
+  {
+    name: 'Katherine Johnson',
+    field: 'Matematik',
+    years: '1918 - 2020',
+    bio: 'NASA\'da yörünge hesaplamalarıyla Mercury ve Apollo uzay uçuşlarının başarısına katkıda bulundu.',
+    detail: 'John Glenn\'in ilk yörünge uçuşu hesaplamalarını yaptı. Apollo 11 Ay görevi için yörünge hesapladı. "Gizli Kahramanlar" filminin ilham kaynağı.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Katherine_Johnson_at_NASA%2C_in_1966.jpg/200px-Katherine_Johnson_at_NASA%2C_in_1966.jpg',
+    funFact: 'NASA astronotları, bilgisayar sonuçlarını onun elle doğrulamasını isterdi.',
+    category: 'matematik',
+    birthYear: 1918,
+    deathYear: 2020
+  },
+  {
+    name: 'Tu Youyou',
+    field: 'Farmakoloji',
+    years: '1930 -',
+    bio: 'Geleneksel Çin tıbbından yola çıkarak sıtma tedavisinde kullanılan artemisinini keşfetti.',
+    detail: 'Pelin otundan artemisinin izole etti. Milyonlarca insanın hayatını kurtaran bu buluş için 2015 Nobel Tıp Ödülü aldı.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Tu_Youyou_5012-1-2015.jpg/200px-Tu_Youyou_5012-1-2015.jpg',
+    funFact: '1600 yıllık geleneksel Çin tıp reçetelerini inceleyerek artemisinini bulmuştur.',
+    category: 'kimya',
+    birthYear: 1930,
+    deathYear: null
+  },
+  {
+    name: 'Maryam Mirzakhani',
+    field: 'Matematik',
+    years: '1977 - 2017',
+    bio: 'Matematiğin en prestijli ödülü Fields Madalyası\'nı kazanan ilk kadın.',
+    detail: 'Riemann yüzeylerinin geometrisi ve dinamiği üzerine çalıştı. 2014\'te Fields Madalyası aldı. İranlı bir matematikçi olarak tarihe geçti.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Maryam_Mirzakhani_%28cropped%29.jpg/200px-Maryam_Mirzakhani_%28cropped%29.jpg',
+    funFact: 'Matematik problemlerini çözerken büyük kağıtlara resim çizer, kızı buna "resim yapıyor" derdi.',
+    category: 'matematik',
+    birthYear: 1977,
+    deathYear: 2017
+  },
+  {
+    name: 'Mae C. Jemison',
+    field: 'Tıp / Uzay',
+    years: '1956 -',
+    bio: 'Uzaya giden ilk Afroamerikan kadın astronot.',
+    detail: 'Tıp doktoru ve NASA astronotu. 1992\'de Endeavour uzay mekiğiyle uzaya çıktı. 100 Year Starship projesinin lideri.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Mae_Carol_Jemison.jpg/200px-Mae_Carol_Jemison.jpg',
+    funFact: 'Star Trek hayranıdır ve dizide konuk oyuncu olarak rol almıştır.',
+    category: 'diger',
+    birthYear: 1956,
+    deathYear: null
+  },
+  {
+    name: 'Vera Rubin',
+    field: 'Astronomi',
+    years: '1928 - 2016',
+    bio: 'Galaksi dönüş eğrileri gözlemleriyle karanlık maddenin varlığına dair güçlü kanıtlar sundu.',
+    detail: 'Galaksilerin dış bölgelerinin beklenenden hızlı döndüğünü keşfetti. Bu gözlem karanlık madde teorisinin temel kanıtı oldu.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Vera_Rubin.jpg/200px-Vera_Rubin.jpg',
+    funFact: 'Yüksek lisans tezinde galaksilerin kümelenebildiğini ileri sürmüş ama ciddiye alınmamıştır.',
+    category: 'astronomi',
+    birthYear: 1928,
+    deathYear: 2016
+  },
+  {
+    name: 'Nettie Stevens',
+    field: 'Genetik',
+    years: '1861 - 1912',
+    bio: 'Cinsiyetin X ve Y kromozomları tarafından belirlendiğini keşfetti.',
+    detail: 'Un kurtları üzerinde çalışarak XY cinsiyet belirleme mekanizmasını ortaya koydu. Keşfi genetik biliminin temel taşlarından biri oldu.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Nettie_Stevens.jpg/200px-Nettie_Stevens.jpg',
+    funFact: 'Keşfinin büyük kısmını un kurtları üzerinde yapılan deneylerle gerçekleştirmiştir.',
+    category: 'biyoloji',
+    birthYear: 1861,
+    deathYear: 1912
+  },
+  {
+    name: 'Hedy Lamarr',
+    field: 'Mühendislik / Sinema',
+    years: '1914 - 2000',
+    bio: 'Frekans atlamalı yayılım spektrumu tekniğini icat etti; Wi-Fi ve Bluetooth\'un temelini attı.',
+    detail: 'Hollywood yıldızı ve mucit. II. Dünya Savaşı\'nda torpido güdümü için frekans atlama tekniği geliştirdi. Bu teknoloji bugün kablosuz iletişimin temelini oluşturur.',
+    img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Hedy_lamarr_-_1940.jpg/200px-Hedy_lamarr_-_1940.jpg',
+    funFact: 'Frekans atlama patentini besteci George Antheil ile birlikte almıştır.',
+    category: 'diger',
+    birthYear: 1914,
+    deathYear: 2000
+  }
+];
+
+/* =====================================================
+   RENDER CARDS - Enhanced
+   ===================================================== */
+function renderCards() {
+  const grid = document.getElementById('pgrid');
+  grid.innerHTML = '';
+  SCIENTISTS.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'pcard card';
+    card.setAttribute('data-category', s.category);
+    card.onclick = function() { openPersonModal(i); };
+    card.innerHTML = `
+      <div class="pimg-wrap">
+        <img class="pimg" src="${s.img}" alt="${s.name}" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="pimg-placeholder" style="display:none">${s.name.charAt(0)}</div>
+      </div>
+      <div class="pname">${s.name}</div>
+      <span class="pfield cat-${s.category}">${s.field}</span>
+      <span class="pyears">${s.years}</span>
+      <p class="pbio">${s.bio}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* =====================================================
+   FILTER CARDS
+   ===================================================== */
+function filterCards(category, el) {
+  const btns = document.querySelectorAll('.filter-btn');
+  btns.forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  const cards = document.querySelectorAll('.pcard');
+  cards.forEach(c => {
+    if (category === 'all' || c.getAttribute('data-category') === category) {
+      c.classList.remove('hidden');
+    } else {
+      c.classList.add('hidden');
+    }
+  });
+}
+
+/* =====================================================
+   PERSON MODAL
+   ===================================================== */
+function openPersonModal(index) {
+  const s = SCIENTISTS[index];
+  const modal = document.getElementById('person-modal');
+  const content = document.getElementById('modal-content');
+
+  content.innerHTML = `
+    <img class="modal-img" src="${s.img}" alt="${s.name}"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="modal-img-placeholder" style="display:none">${s.name.charAt(0)}</div>
+    <div class="modal-name">${s.name}</div>
+    <span class="pfield cat-${s.category}" style="margin-bottom:8px">${s.field}</span>
+    <div class="modal-years">${s.years}</div>
+    <p class="modal-detail">${s.detail}</p>
+    <div class="modal-funfact">
+      <div class="modal-funfact-label">Biliyor muydunuz?</div>
+      <div class="modal-funfact-text">${s.funFact}</div>
+    </div>
+  `;
+
+  modal.classList.add('active');
+}
+
+function closePersonModal() {
+  document.getElementById('person-modal').classList.remove('active');
+}
+
+// Close modal on overlay click
+document.getElementById('person-modal').addEventListener('click', function(e) {
+  if (e.target === this) closePersonModal();
+});
+
+/* =====================================================
+   TIMELINE
+   ===================================================== */
+function renderTimeline() {
+  const container = document.getElementById('timeline');
+  const sorted = [...SCIENTISTS].sort((a, b) => a.birthYear - b.birthYear);
+  const catColors = {
+    fizik: { bg: '#dbeafe', color: '#1d4ed8' },
+    matematik: { bg: '#ede9fe', color: '#6d28d9' },
+    biyoloji: { bg: '#dcfce7', color: '#16a34a' },
+    kimya: { bg: '#fef3c7', color: '#d97706' },
+    astronomi: { bg: '#e0e7ff', color: '#4338ca' },
+    diger: { bg: '#fce7f3', color: '#be185d' }
+  };
+
+  container.innerHTML = sorted.map(s => {
+    const cc = catColors[s.category] || catColors.diger;
+    return `
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-name">${s.name}</div>
+          <span class="tl-field" style="background:${cc.bg};color:${cc.color}">${s.field}</span>
+          <div class="tl-years">${s.years}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =====================================================
+   CATEGORIES
+   ===================================================== */
+function renderCategories() {
+  const container = document.getElementById('cat-grid');
+  const catMeta = {
+    fizik: { emoji: '\u269B\uFE0F', label: 'Fizik' },
+    matematik: { emoji: '\uD83D\uDCD0', label: 'Matematik' },
+    biyoloji: { emoji: '\uD83E\uddEC', label: 'Biyoloji' },
+    kimya: { emoji: '\uD83E\uddEA', label: 'Kimya & Farmakoloji' },
+    astronomi: { emoji: '\uD83D\uDD2D', label: 'Astronomi' },
+    diger: { emoji: '\uD83D\uDCA1', label: 'Diğer' }
+  };
+
+  const groups = {};
+  SCIENTISTS.forEach(s => {
+    if (!groups[s.category]) groups[s.category] = [];
+    groups[s.category].push(s);
+  });
+
+  container.innerHTML = Object.entries(catMeta).map(([key, meta]) => {
+    const members = groups[key] || [];
+    if (members.length === 0) return '';
+    const avatarsHtml = members.map(m =>
+      `<img class="cat-avatar" src="${m.img}" alt="${m.name}" onerror="this.outerHTML='<div class=&quot;cat-avatar-placeholder&quot;>${m.name.charAt(0)}</div>'">`
+    ).join('');
+
+    return `
+      <div class="cat-card card">
+        <div class="cat-emoji">${meta.emoji}</div>
+        <div class="cat-name">${meta.label}</div>
+        <div class="cat-count">${members.length} bilim kadını</div>
+        <div class="cat-avatars">${avatarsHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* =====================================================
+   QUIZ SYSTEM
+   ===================================================== */
+let quizState = { questions: [], current: 0, score: 0, answered: false };
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  quizState = { questions: [], current: 0, score: 0, answered: false };
+  const shuffled = shuffleArray(SCIENTISTS);
+  const picked = shuffled.slice(0, 10);
+
+  picked.forEach(s => {
+    const wrongPool = SCIENTISTS.filter(x => x.name !== s.name);
+    const wrongNames = shuffleArray(wrongPool).slice(0, 3).map(x => x.name);
+    const options = shuffleArray([s.name, ...wrongNames]);
+    // Alternate between bio and detail as clue
+    const useDetail = Math.random() > 0.5;
+    const clue = useDetail ? s.detail : s.bio;
+    quizState.questions.push({ clue, correctName: s.name, options });
+  });
+
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const container = document.getElementById('quiz-container');
+  const q = quizState.questions[quizState.current];
+  const progress = ((quizState.current) / quizState.questions.length) * 100;
+
+  container.innerHTML = `
+    <div class="quiz-progress">
+      <span class="quiz-progress-text">Soru ${quizState.current + 1} / ${quizState.questions.length}</span>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${progress}%"></div></div>
+    </div>
+    <div class="quiz-question">${q.clue}</div>
+    <div class="quiz-options">
+      ${q.options.map((opt, idx) => `
+        <button class="quiz-opt" onclick="selectQuizAnswer(${idx})">${opt}</button>
+      `).join('')}
+    </div>
+  `;
+  quizState.answered = false;
+}
+
+function selectQuizAnswer(idx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+
+  const q = quizState.questions[quizState.current];
+  const btns = document.querySelectorAll('.quiz-opt');
+  const selectedName = q.options[idx];
+  const isCorrect = selectedName === q.correctName;
+
+  if (isCorrect) quizState.score++;
+
+  btns.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (q.options[i] === q.correctName) {
+      btn.classList.add('correct');
+    } else if (i === idx && !isCorrect) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  setTimeout(() => {
+    quizState.current++;
+    if (quizState.current < quizState.questions.length) {
+      renderQuizQuestion();
+    } else {
+      showQuizResult();
+    }
+  }, 1500);
+}
+
+function showQuizResult() {
+  const container = document.getElementById('quiz-container');
+  const score = quizState.score;
+  const total = quizState.questions.length;
+  let emoji, msg;
+
+  if (score === total) { emoji = '\uD83C\uDFC6'; msg = 'Muhte\u015Fem! Tam puan!'; confetti(); }
+  else if (score >= 8) { emoji = '\uD83C\uDF1F'; msg = 'Harika bir sonu\u00E7!'; }
+  else if (score >= 6) { emoji = '\uD83D\uDC4F'; msg = '\u0130yi gidiyorsun!'; }
+  else { emoji = '\uD83D\uDCAA'; msg = 'Tekrar deneyerek geli\u015Febilirsin!'; }
+
+  container.innerHTML = `
+    <div class="quiz-result">
+      <div class="quiz-result-emoji">${emoji}</div>
+      <div class="quiz-result-score">${score} / ${total}</div>
+      <div class="quiz-result-msg">${msg}</div>
+      <button class="quiz-restart" onclick="startQuiz()">Tekrar Oyna</button>
+    </div>
+  `;
+}
+
+/* =====================================================
+   MEMORY GAME
+   ===================================================== */
+let memoState = { cards: [], flipped: [], matched: 0, moves: 0, timer: null, seconds: 0, total: 0, lockBoard: false };
+
+function startMemo() {
+  const picked = shuffleArray(SCIENTISTS).slice(0, 6);
+  memoState = { cards: [], flipped: [], matched: 0, moves: 0, timer: null, seconds: 0, total: 6, lockBoard: false };
+
+  // Create pairs: one with image, one with name
+  const pairs = [];
+  picked.forEach((s, i) => {
+    pairs.push({ type: 'img', scientist: s, pairId: i });
+    pairs.push({ type: 'name', scientist: s, pairId: i });
+  });
+
+  memoState.cards = shuffleArray(pairs);
+  renderMemo();
+  startMemoTimer();
+}
+
+function startMemoTimer() {
+  if (memoState.timer) clearInterval(memoState.timer);
+  memoState.timer = setInterval(() => {
+    memoState.seconds++;
+    const el = document.getElementById('memo-time');
+    if (el) {
+      const m = Math.floor(memoState.seconds / 60);
+      const s = memoState.seconds % 60;
+      el.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+    }
+  }, 1000);
+}
+
+function renderMemo() {
+  const container = document.getElementById('memo-container');
+  container.innerHTML = `
+    <div class="memo-header">
+      <div class="memo-stat"><div class="memo-stat-val" id="memo-moves">0</div><div class="memo-stat-lbl">Hamle</div></div>
+      <div class="memo-stat"><div class="memo-stat-val" id="memo-time">0:00</div><div class="memo-stat-lbl">Süre</div></div>
+      <div class="memo-stat"><div class="memo-stat-val" id="memo-matched">0 / ${memoState.total}</div><div class="memo-stat-lbl">Eşleşme</div></div>
+    </div>
+    <div class="memo-grid">
+      ${memoState.cards.map((c, i) => `
+        <div class="memo-card" data-idx="${i}" onclick="flipMemoCard(${i})">
+          <div class="memo-card-inner">
+            <div class="front">?</div>
+            <div class="back">
+              ${c.type === 'img'
+                ? `<img src="${c.scientist.img}" alt="${c.scientist.name}" onerror="this.style.display='none'"><span class="memo-label">&nbsp;</span>`
+                : `<span class="memo-label" style="font-size:.85rem">${c.scientist.name}</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function flipMemoCard(idx) {
+  if (memoState.lockBoard) return;
+  const card = document.querySelector(`.memo-card[data-idx="${idx}"]`);
+  if (!card || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+  card.classList.add('flipped');
+  memoState.flipped.push(idx);
+
+  if (memoState.flipped.length === 2) {
+    memoState.moves++;
+    document.getElementById('memo-moves').textContent = memoState.moves;
+    memoState.lockBoard = true;
+
+    const [a, b] = memoState.flipped;
+    const cA = memoState.cards[a];
+    const cB = memoState.cards[b];
+
+    if (cA.pairId === cB.pairId && cA.type !== cB.type) {
+      // Match
+      document.querySelector(`.memo-card[data-idx="${a}"]`).classList.add('matched');
+      document.querySelector(`.memo-card[data-idx="${b}"]`).classList.add('matched');
+      memoState.matched++;
+      document.getElementById('memo-matched').textContent = `${memoState.matched} / ${memoState.total}`;
+      memoState.flipped = [];
+      memoState.lockBoard = false;
+
+      if (memoState.matched === memoState.total) {
+        clearInterval(memoState.timer);
+        confetti();
+        setTimeout(showMemoResult, 800);
+      }
+    } else {
+      // No match - flip back
+      setTimeout(() => {
+        document.querySelector(`.memo-card[data-idx="${a}"]`).classList.remove('flipped');
+        document.querySelector(`.memo-card[data-idx="${b}"]`).classList.remove('flipped');
+        memoState.flipped = [];
+        memoState.lockBoard = false;
+      }, 1000);
+    }
+  }
+}
+
+function showMemoResult() {
+  const container = document.getElementById('memo-container');
+  const m = Math.floor(memoState.seconds / 60);
+  const s = memoState.seconds % 60;
+  const timeStr = `${m}:${s.toString().padStart(2, '0')}`;
+
+  container.innerHTML = `
+    <div class="memo-result">
+      <div class="memo-result-emoji">\uD83C\uDF89</div>
+      <div class="memo-result-score">Tebrikler!</div>
+      <div class="memo-result-msg">${memoState.moves} hamlede, ${timeStr} sürede tamamladınız!</div>
+      <button class="quiz-restart" onclick="startMemo()">Tekrar Oyna</button>
+    </div>
+  `;
+}
+
+/* =====================================================
+   SECTION NAVIGATION
+   ===================================================== */
+function initSecNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.sec-nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const activeLink = document.querySelector(`.sec-nav a[data-sec="${entry.target.id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-120px 0px -60% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.getAttribute('data-sec'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+}
+
+/* =====================================================
+   CONFETTI
+   ===================================================== */
+function confetti() {
+  const colors = ['#22495A', '#D8C7BD', '#ef4444', '#22c55e', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899'];
+  for (let i = 0; i < 30; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3500);
+  }
+}
+
+/* =====================================================
+   PDF GENERATION (jsPDF)
+   ===================================================== */
+function loadImage(url) {
+  return new Promise((resolve) => {
+    const timeout = setTimeout(() => { console.warn('Timeout:', url); resolve(null); }, 8000);
+
+    // Method 1: fetch API
+    if (location.protocol !== 'file:') {
+      fetch(url).then(resp => {
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.blob();
+      }).then(blob => {
+        const reader = new FileReader();
+        reader.onloadend = () => { clearTimeout(timeout); resolve(reader.result); };
+        reader.onerror = () => { clearTimeout(timeout); resolve(null); };
+        reader.readAsDataURL(blob);
+      }).catch(() => {
+        // Fallback to Image element
+        loadViaImg(url, timeout, resolve);
+      });
+    } else {
+      loadViaImg(url, timeout, resolve);
+    }
+  });
+}
+
+function loadViaImg(url, timeout, resolve) {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      clearTimeout(timeout);
+      resolve(c.toDataURL('image/jpeg', 0.85));
+    } catch(e) { clearTimeout(timeout); resolve(null); }
+  };
+  img.onerror = () => { clearTimeout(timeout); resolve(null); };
+  img.src = url;
+}
+
+async function generatePDF() {
+  const btn = document.getElementById('btn-pdf');
+  const overlay = document.getElementById('pdf-overlay');
+  const bar = document.getElementById('pdf-bar');
+  const statusText = document.getElementById('pdf-status-text');
+  const statusDetail = document.getElementById('pdf-status-detail');
+
+  btn.classList.add('loading');
+  overlay.classList.add('active');
+
+  try {
+
+  // Load all images first
+  const images = [];
+  for (let i = 0; i < SCIENTISTS.length; i++) {
+    statusText.textContent = SCIENTISTS[i].name + ' yükleniyor...';
+    statusDetail.textContent = `${i + 1} / ${SCIENTISTS.length}`;
+    bar.style.width = ((i + 1) / SCIENTISTS.length * 60) + '%';
+    const imgData = await loadImage(SCIENTISTS[i].img);
+    images.push(imgData);
+    console.log(`Image ${i+1}: ${imgData ? 'OK ('+imgData.substring(0,30)+'...)' : 'NULL'}`);
+  }
+  const loaded = images.filter(x=>x).length;
+  console.log('Images loaded:', loaded, '/', SCIENTISTS.length);
+
+  statusText.textContent = 'PDF oluşturuluyor...';
+  bar.style.width = '70%';
+
+  // jsPDF yüklenmediyse dinamik yükle
+  if (!window.jspdf) {
+    statusText.textContent = 'jsPDF kütüphanesi yükleniyor...';
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('jsPDF yüklenemedi'));
+      document.head.appendChild(s);
+    });
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  // Turkce karakter donusturme (jsPDF Helvetica desteklemez)
+  function tr(s) {
+    return s
+      .replace(/ş/g,'s').replace(/Ş/g,'S')
+      .replace(/ı/g,'i').replace(/İ/g,'I')
+      .replace(/ö/g,'o').replace(/Ö/g,'O')
+      .replace(/ü/g,'u').replace(/Ü/g,'U')
+      .replace(/ç/g,'c').replace(/Ç/g,'C')
+      .replace(/ğ/g,'g').replace(/Ğ/g,'G')
+      .replace(/â/g,'a').replace(/Â/g,'A')
+      .replace(/—/g,'-').replace(/•/g,'*')
+      .replace(/'/g,"'").replace(/'/g,"'")
+      .replace(/"/g,'"').replace(/"/g,'"');
+  }
+
+  // A4 = 210 x 297 mm, 2 sutun x 3 satir = 6 kart/sayfa
+  const pw = 210, ph = 297;
+  const mx = 15, my = 14;
+  const cols = 2, rows = 3;
+  const gapX = 8, gapY = 6;
+  const headerH = 9, footerH = 7;
+  const usableW = pw - mx * 2;           // 180
+  const usableH = ph - my - headerH - footerH; // 267
+  const cw = (usableW - gapX) / cols;    // ~86
+  const ch = (usableH - gapY * (rows - 1)) / rows; // ~85
+
+  function cardXY(i) {
+    const col = i % cols, row = Math.floor(i / cols);
+    return { x: mx + col * (cw + gapX), y: my + headerH + row * (ch + gapY) };
+  }
+
+  function drawPageHeader(title) {
+    doc.setFillColor(34, 73, 90);
+    doc.rect(0, 0, pw, headerH, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.text(tr(title), pw / 2, headerH - 2.5, { align: 'center' });
+  }
+
+  function drawPageFooter(text) {
+    doc.setTextColor(156, 163, 175);
+    doc.setFontSize(6);
+    doc.text(tr(text), pw / 2, ph - 3, { align: 'center' });
+  }
+
+  function drawNumberBadge(x, y, num) {
+    doc.setFillColor(34, 73, 90);
+    doc.circle(x + 4.5, y + 4.5, 3, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(6.5);
+    doc.setFont('helvetica', 'bold');
+    doc.text(String(num), x + 4.5, y + 6, { align: 'center' });
+  }
+
+  // Resmi canvas'ta dairesel kirp
+  function cropCircle(base64) {
+    if (!base64) return null;
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        const size = Math.min(img.width, img.height);
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.beginPath();
+        ctx.arc(size/2, size/2, size/2, 0, Math.PI*2);
+        ctx.closePath();
+        ctx.clip();
+        const sx = (img.width - size) / 2;
+        const sy = (img.height - size) / 2;
+        ctx.drawImage(img, sx, sy, size, size, 0, 0, size, size);
+        resolve(c.toDataURL('image/png'));
+      };
+      img.onerror = () => resolve(null);
+      img.src = base64;
+    });
+  }
+
+  statusText.textContent = 'Resimler kirpiliyor...';
+  bar.style.width = '72%';
+  const circImages = [];
+  for (let i = 0; i < images.length; i++) {
+    circImages.push(images[i] ? await cropCircle(images[i]) : null);
+  }
+
+  // Kesme cizgileri
+  function drawCutMarks(x, y, w, h) {
+    doc.setDrawColor(170, 170, 170);
+    doc.setLineWidth(0.15);
+    doc.setLineDashPattern([1.5, 1.5], 0);
+    const m = 3;
+    doc.line(x-1,y,x+m,y); doc.line(x,y-1,x,y+m);
+    doc.line(x+w-m,y,x+w+1,y); doc.line(x+w,y-1,x+w,y+m);
+    doc.line(x-1,y+h,x+m,y+h); doc.line(x,y+h-m,x,y+h+1);
+    doc.line(x+w-m,y+h,x+w+1,y+h); doc.line(x+w,y+h-m,x+w,y+h+1);
+    doc.setLineDashPattern([], 0);
+  }
+
+  // === SAYFA URETIMI ===
+  for (let page = 0; page < 3; page++) {
+    const startIdx = page * 6;
+
+    // --- ON YUZ ---
+    if (page > 0) doc.addPage();
+    drawPageHeader('BILIM KADINLARI KARTLARI');
+
+    for (let i = 0; i < 6; i++) {
+      const idx = startIdx + i;
+      if (idx >= SCIENTISTS.length) break;
+      const s = SCIENTISTS[idx];
+      const { x, y } = cardXY(i);
+      const pad = 5; // kart ic bosluk
+
+      // Kart arka plan + kenar
+      doc.setFillColor(228, 216, 205);
+      doc.roundedRect(x, y, cw, ch, 2.5, 2.5, 'F');
+      doc.setDrawColor(165, 150, 140);
+      doc.setLineWidth(0.4);
+      doc.roundedRect(x, y, cw, ch, 2.5, 2.5, 'S');
+
+      drawCutMarks(x, y, cw, ch);
+      drawNumberBadge(x, y, idx + 1);
+
+      // Dairesel resim (r=10mm - kompakt)
+      const imgR = 10;
+      const imgCX = x + cw / 2;
+      const imgCY = y + pad + imgR;
+
+      // Beyaz daire cerceve
+      doc.setFillColor(255, 255, 255);
+      doc.circle(imgCX, imgCY, imgR + 1, 'F');
+      doc.setDrawColor(165, 150, 140);
+      doc.setLineWidth(0.3);
+      doc.circle(imgCX, imgCY, imgR + 1, 'S');
+
+      if (circImages[idx]) {
+        doc.addImage(circImages[idx], 'PNG', imgCX - imgR, imgCY - imgR, imgR * 2, imgR * 2);
+      } else {
+        doc.setFillColor(190, 175, 165);
+        doc.circle(imgCX, imgCY, imgR, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(14);
+        doc.setFont('helvetica', 'bold');
+        doc.text(s.name.charAt(0), imgCX, imgCY + 4, { align: 'center' });
+      }
+
+      // Isim
+      let ty = imgCY + imgR + 5;
+      doc.setTextColor(34, 73, 90);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.text(tr(s.name), x + cw / 2, ty, { align: 'center' });
+
+      // Alan badge
+      ty += 5;
+      doc.setFontSize(5.5);
+      doc.setFont('helvetica', 'bold');
+      const fTxt = tr(s.field);
+      const fieldW = doc.getTextWidth(fTxt) + 5;
+      doc.setFillColor(34, 73, 90);
+      doc.roundedRect(x + (cw - fieldW) / 2, ty - 2.5, fieldW, 4, 1.5, 1.5, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.text(fTxt, x + cw / 2, ty + 0.5, { align: 'center' });
+
+      // Yillar
+      ty += 5;
+      doc.setTextColor(110, 110, 110);
+      doc.setFontSize(6);
+      doc.setFont('helvetica', 'normal');
+      doc.text(tr(s.years), x + cw / 2, ty, { align: 'center' });
+
+      // Bio (satirlara bol, karttan tasma kontrolu)
+      ty += 4;
+      doc.setTextColor(55, 55, 55);
+      doc.setFontSize(6.5);
+      doc.setFont('helvetica', 'normal');
+      const bioText = tr(s.bio);
+      const maxBioY = y + ch - pad;
+      const availH = maxBioY - ty;
+      if (availH > 3) {
+        const bLines = doc.splitTextToSize(bioText, cw - pad * 2);
+        const lh = 3;
+        const maxL = Math.floor(availH / lh);
+        doc.text(bLines.slice(0, Math.max(1, maxL)), x + pad, ty);
+      }
+    }
+
+    drawPageFooter('Sayfa ' + (page * 2 + 1) + ' / 6  -  On Yuz');
+    bar.style.width = (75 + (page + 1) * 3) + '%';
+
+    // --- ARKA YUZ (cevaplar) ---
+    doc.addPage();
+    drawPageHeader('BILIM KADINLARI - CEVAPLAR');
+
+    for (let i = 0; i < 6; i++) {
+      const idx = startIdx + i;
+      if (idx >= SCIENTISTS.length) break;
+      const s = SCIENTISTS[idx];
+
+      // Mirror columns (cift tarafli baskida hizalama)
+      const mirrorI = (Math.floor(i / cols)) * cols + (cols - 1 - (i % cols));
+      const { x, y } = cardXY(mirrorI);
+      const pad = 5;
+
+      // Kart arka plan + kenar
+      doc.setFillColor(240, 237, 233);
+      doc.roundedRect(x, y, cw, ch, 2.5, 2.5, 'F');
+      doc.setDrawColor(165, 150, 140);
+      doc.setLineWidth(0.4);
+      doc.roundedRect(x, y, cw, ch, 2.5, 2.5, 'S');
+
+      drawCutMarks(x, y, cw, ch);
+      drawNumberBadge(x, y, idx + 1);
+
+      // Ust teal serit
+      doc.setFillColor(34, 73, 90);
+      doc.roundedRect(x, y, cw, 5.5, 2.5, 2.5, 'F');
+      doc.setFillColor(240, 237, 233);
+      doc.rect(x, y + 3.5, cw, 2, 'F');
+
+      // Isim
+      let ty = y + 13;
+      doc.setTextColor(34, 73, 90);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text(tr(s.name), x + cw / 2, ty, { align: 'center' });
+
+      // Alan | Yillar
+      ty += 5;
+      doc.setFontSize(6.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(90, 90, 90);
+      doc.text(tr(s.field) + '  |  ' + tr(s.years), x + cw / 2, ty, { align: 'center' });
+
+      // Ayirici cizgi
+      ty += 4;
+      doc.setDrawColor(34, 73, 90);
+      doc.setLineWidth(0.25);
+      doc.line(x + 8, ty, x + cw - 8, ty);
+
+      // Detay metni
+      ty += 4;
+      doc.setTextColor(45, 45, 45);
+      doc.setFontSize(7);
+      doc.setFont('helvetica', 'normal');
+      const detText = tr(s.detail);
+      const maxDY = y + ch - pad;
+      const availDH = maxDY - ty;
+      if (availDH > 3) {
+        const dLines = doc.splitTextToSize(detText, cw - pad * 2);
+        const dlh = 3.4;
+        const maxDL = Math.floor(availDH / dlh);
+        doc.text(dLines.slice(0, Math.max(1, maxDL)), x + pad, ty);
+      }
+    }
+
+    drawPageFooter('Sayfa ' + (page * 2 + 2) + ' / 6  -  Arka Yuz (Cevaplar)');
+    bar.style.width = (84 + (page + 1) * 4) + '%';
+  }
+
+  bar.style.width = '100%';
+  statusText.textContent = 'PDF indiriliyor...';
+  statusDetail.textContent = 'Tamamlandı!';
+
+  doc.save('bilim-kadinlari-kartlari.pdf');
+
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    btn.classList.remove('loading');
+  }, 1000);
+
+  } catch(err) {
+    console.error('PDF Error:', err);
+    statusText.textContent = 'Hata: ' + err.message;
+    statusDetail.textContent = 'Sayfayı yenileyip tekrar deneyin';
+    bar.style.width = '0%';
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      btn.classList.remove('loading');
+    }, 3000);
+  }
+}
+
+/* =====================================================
+   EXPERIMENTS - Interactive Science Simulations
+   ===================================================== */
+const EXPERIMENTS = [
+  { title:'Radyoaktif Bozunum', scientist:'Marie Curie', scientistIdx:0, emoji:'\u2622\uFE0F',
+    desc:'Radyoaktif atomlar\u0131n bozunumunu ve yar\u0131 \u00F6m\u00FCr kavram\u0131n\u0131 ke\u015Ffedin.',
+    what:'Radyoaktif bozunum, karars\u0131z atom \u00E7ekirdeklerinin enerji yayarak daha kararl\u0131 bir hale ge\u00E7mesidir. Bu s\u00FCre\u00E7te alfa, beta veya gama \u0131\u015F\u0131nlar\u0131 yay\u0131l\u0131r. Her radyoaktif maddenin kendine \u00F6zg\u00FC bir "yar\u0131 \u00F6m\u00FCr" s\u00FCresi vard\u0131r \u2014 bu s\u00FCre i\u00E7inde atomlar\u0131n yar\u0131s\u0131 bozunur.',
+    why:'Radyoaktivite, n\u00FCkleer enerji \u00FCretiminden kanser tedavisine, arkeolojik ya\u015Flama y\u00F6ntemlerinden uzay ara\u015Ft\u0131rmalar\u0131na kadar pek \u00E7ok alanda hayati \u00F6neme sahiptir.',
+    concepts:['Yar\u0131 \u00F6m\u00FCr: Radyoaktif atomlar\u0131n yar\u0131s\u0131n\u0131n bozundu\u011Fu s\u00FCre','\u00DCstel azalma: Bozunum h\u0131z\u0131 kalan atom say\u0131s\u0131yla orant\u0131l\u0131d\u0131r','Rastgele s\u00FCre\u00E7ler: Her atomun bozunmas\u0131 ba\u011F\u0131ms\u0131z bir olas\u0131l\u0131kt\u0131r'],
+    applications:['N\u00FCkleer t\u0131p: PET ve SPECT taramalar\u0131 ile hastal\u0131k te\u015Fhisi','Karbon-14 ya\u015Flama: Arkeolojik bulgular\u0131n ya\u015F\u0131n\u0131n belirlenmesi','N\u00FCkleer enerji: Elektrik \u00FCretiminde fisyon reakt\u00F6rleri','Kanser tedavisi: Radyoterapi ile t\u00FCm\u00F6rlerin yok edilmesi','Duman dedekt\u00F6rleri: Americium-241 ile duman alg\u0131lama'],
+    howItWorks:'Her renkli daire bir radyoaktif atomu temsil eder. Yar\u0131 \u00F6m\u00FCr s\u00FCresi slider\u0131n\u0131 ayarlayarak atomlar\u0131n ne h\u0131zda bozundu\u011Funu g\u00F6zlemleyin. Sa\u011F \u00FCstteki grafikte kalan atom say\u0131s\u0131n\u0131n \u00FCstel bir e\u011Friyle azald\u0131\u011F\u0131n\u0131 fark edin.',
+    scientistStory:'Marie Curie, polonyum ve radyum elementlerini ke\u015Ffetti. "Radyoaktivite" terimini o icat etti. Fizik ve kimya alanlar\u0131nda Nobel \u00D6d\u00FCl\u00FC kazanan ilk ve tek ki\u015Fi olma unvan\u0131n\u0131 ta\u015F\u0131r.',
+    funFact:'Marie Curie\'nin laboratuvar defterleri h\u00E2l\u00E2 o kadar radyoaktif ki, \u00F6zel kur\u015Fun kutularda saklan\u0131yorlar ve okumak i\u00E7in koruyucu giysiler giyilmesi gerekiyor!',
+    thinkAbout:['Yar\u0131 \u00F6m\u00FCr s\u00FCresi de\u011Fi\u015Ftirin: Grafik nas\u0131l de\u011Fi\u015Fiyor? Baz\u0131 radyoaktif maddeler neden tehlikeliyken baz\u0131lar\u0131 t\u0131pta kullan\u0131l\u0131yor?','Karbon-14\'\u00FCn yar\u0131 \u00F6mr\u00FC 5.730 y\u0131l. Bu y\u00F6ntemle en fazla ne kadar eski bir nesnenin ya\u015F\u0131 \u00F6l\u00E7\u00FClebilir?','N\u00FCkleer enerji ile fosil yak\u0131t enerji \u00FCretiminin avantaj ve dezavantajlar\u0131n\u0131 ara\u015Ft\u0131r\u0131n.'],
+    keywords:['radyoaktif bozunum','yar\u0131 \u00F6m\u00FCr','n\u00FCkleer fizik','Marie Curie','karbon-14 ya\u015Flama']
+  },
+  { title:'DNA \u00C7ift Sarmal\u0131', scientist:'Rosalind Franklin', scientistIdx:1, emoji:'\uD83E\uddEC',
+    desc:'DNA\'n\u0131n 3 boyutlu \u00E7ift sarmal yap\u0131s\u0131n\u0131 ke\u015Ffedin ve X-\u0131\u015F\u0131n\u0131 modunda inceleyin.',
+    what:'DNA (Deoksiribonukleik Asit), t\u00FCm canl\u0131 organizmalar\u0131n genetik bilgisini ta\u015F\u0131yan molek\u00FCld\u00FCr. \u00C7ift sarmal yap\u0131s\u0131nda iki iplik birbirine baz \u00E7iftleriyle ba\u011Flan\u0131r: Adenin\u2013Timin ve Guanin\u2013Sitozin.',
+    why:'DNA\'n\u0131n yap\u0131s\u0131n\u0131 anlamak, modern biyoloji ve t\u0131bb\u0131n temelini olu\u015Fturur. Genetik hastal\u0131klar\u0131n te\u015Fhisi, gen tedavisi, adli t\u0131p ve tar\u0131m biyoteknolojisi DNA bilgisine dayan\u0131r.',
+    concepts:['\u00C7ift sarmal yap\u0131s\u0131: \u0130ki ipli\u011Fin birbirine sar\u0131larak merdiven \u015Feklini olu\u015Fturmas\u0131','Baz \u00E7iftlenmesi: A\u2013T ve G\u2013C e\u015Fle\u015Fme kural\u0131 (Chargaff kural\u0131)','X-\u0131\u015F\u0131n\u0131 kristalografisi: Molek\u00FCl yap\u0131lar\u0131n\u0131n X-\u0131\u015F\u0131nlar\u0131yla belirlenmesi'],
+    applications:['Genetik m\u00FChendislik: CRISPR ile gen d\u00FCzenleme teknolojisi','Adli t\u0131p: DNA parmak izi ile kimlik belirleme','Ki\u015Fiselle\u015Ftirilmi\u015F t\u0131p: Genetik profile \u00F6zel tedavi','Tar\u0131m biyoteknolojisi: Daha dayan\u0131kl\u0131 bitki \u00E7e\u015Fitleri','Soybilim: Atalar\u0131n\u0131z\u0131 ve genetik miras\u0131n\u0131z\u0131 ke\u015Ffetme'],
+    howItWorks:'DNA\'n\u0131n 3 boyutlu \u00E7ift sarmal yap\u0131s\u0131n\u0131 g\u00F6rebilirsiniz. Mavi \u00E7izgiler A\u2013T, bej \u00E7izgiler G\u2013C baz \u00E7iftleridir. X-\u0131\u015F\u0131n\u0131 moduna ge\u00E7erek Rosalind Franklin\'in \u00FCnl\u00FC "Foto\u011Fraf 51" g\u00F6r\u00FCnt\u00FCs\u00FCn\u00FC inceleyin. S\u00FCr\u00FCkleyerek molek\u00FCl\u00FC d\u00F6nd\u00FCrebilirsiniz.',
+    scientistStory:'Rosalind Franklin, X-\u0131\u015F\u0131n\u0131 kristalografisi kullanarak DNA\'n\u0131n \u00FCnl\u00FC "Foto\u011Fraf 51"ini \u00E7ekti. Bu foto\u011Fraf, DNA\'n\u0131n sarmal yap\u0131s\u0131n\u0131n kan\u0131t\u0131yd\u0131. Watson ve Crick, Franklin\'in verileri sayesinde \u00E7ift sarmal modelini olu\u015Fturdu.',
+    funFact:'V\u00FCcut h\u00FCcrelerinizdeki t\u00FCm DNA ipliklerini u\u00E7 uca ekleseniz, D\u00FCnya\'dan G\u00FCne\u015F\'e gidip gelecek kadar uzun olurdu \u2014 yakla\u015F\u0131k 600 kez!',
+    thinkAbout:['X-\u0131\u015F\u0131n\u0131 modundaki deseni inceleyerek sarmal yap\u0131s\u0131n\u0131 nas\u0131l \u00E7\u0131karabilirsiniz?','CRISPR gen d\u00FCzenleme teknolojisi hangi hastal\u0131klar\u0131n tedavisinde kullan\u0131labilir? Etik s\u0131n\u0131rlar nerede olmal\u0131?','DNA\'n\u0131n kendini kopyalama mekanizmas\u0131n\u0131 ara\u015Ft\u0131r\u0131n \u2014 hata oran\u0131 nas\u0131l bu kadar d\u00FC\u015F\u00FCk tutuluyor?'],
+    keywords:['DNA yap\u0131s\u0131','\u00E7ift sarmal','Rosalind Franklin','X-\u0131\u015F\u0131n\u0131 kristalografisi','genetik']
+  },
+  { title:'Y\u00F6r\u00FCnge Mekani\u011Fi', scientist:'Katherine Johnson', scientistIdx:11, emoji:'\uD83D\uDE80',
+    desc:'Uzay arac\u0131n\u0131n y\u00F6r\u00FCnge parametrelerini ayarlayarak Kepler yasalar\u0131n\u0131 ke\u015Ffedin.',
+    what:'Y\u00F6r\u00FCnge mekani\u011Fi, bir cismin (uydu, uzay arac\u0131) ba\u015Fka bir cismin k\u00FCtlecekim etkisiyle izledi\u011Fi yolu tan\u0131mlar. Kepler yasalar\u0131 ve Newton\'un k\u00FCtle \u00E7ekim yasas\u0131 bu hareketleri matematiksel olarak ifade eder.',
+    why:'Uzay ara\u015Ft\u0131rmalar\u0131, uydu ileti\u015Fimi, GPS navigasyon ve gezegen ke\u015Ffi tamamen y\u00F6r\u00FCnge hesaplamalar\u0131na dayan\u0131r. Katherine Johnson\'in hesaplamalar\u0131, ilk Amerikan insanl\u0131 uzay u\u00E7u\u015Flar\u0131n\u0131n ba\u015Far\u0131s\u0131n\u0131 sa\u011Flad\u0131.',
+    concepts:['Kepler yasalar\u0131: Y\u00F6r\u00FCngelerin eliptik \u015Feklini ve periyot-yar\u0131\u00E7ap ili\u015Fkisini tan\u0131mlar','Orbital h\u0131z: Belirli bir y\u00FCkseklikte y\u00F6r\u00FCngede kalmak i\u00E7in gereken h\u0131z','D\u0131\u015Fmerkezlik: Y\u00F6r\u00FCngenin daireden ne kadar sapt\u0131\u011F\u0131n\u0131 g\u00F6sterir (0=daire, 1\'e yak\u0131n=eliptik)'],
+    applications:['GPS navigasyon: 24+ uydudan al\u0131nan sinyallerle konumland\u0131rma','\u0130leti\u015Fim uydular\u0131: TV, internet ve telefon sinyallerinin iletimi','Hava durumu tahmini: Meteoroloji uydular\u0131 ile atmosfer g\u00F6zlemi','Uzay ke\u015Ffi: Mars\'a ini\u015F hesaplamalar\u0131 ve gezegenleraras\u0131 yolculuklar','Uluslararas\u0131 Uzay \u0130stasyonu: S\u00FCrekli y\u00F6r\u00FCngede kalan laboratuvar'],
+    howItWorks:'Uydunun D\u00FCnya etraf\u0131ndaki y\u00F6r\u00FCngesini g\u00F6zlemleyin. Y\u00FCkseklik artt\u0131k\u00E7a h\u0131z\u0131n d\u00FC\u015F\u00FCp periyodun artt\u0131\u011F\u0131n\u0131 fark edin. D\u0131\u015Fmerkezlik ayar\u0131yla daire yerine eliptik y\u00F6r\u00FCngeler olu\u015Fturun.',
+    scientistStory:'Katherine Johnson, NASA\'n\u0131n en kritik uzay g\u00F6revlerinin y\u00F6r\u00FCnge hesaplamalar\u0131n\u0131 elle yapt\u0131. John Glenn, ilk y\u00F6r\u00FCnge u\u00E7u\u015Funda bilgisayar sonu\u00E7lar\u0131na g\u00FCvenmeyi reddederek "O k\u0131z rakamlar\u0131 kontrol etsin" demi\u015Fti.',
+    funFact:'Uluslararas\u0131 Uzay \u0130stasyonu, D\u00FCnya\'n\u0131n etraf\u0131n\u0131 sadece 90 dakikada dolan\u0131yor. Astronotlar her g\u00FCn 16 kez g\u00FCn do\u011Fumu ve g\u00FCn bat\u0131m\u0131 g\u00F6r\u00FCyor!',
+    thinkAbout:['Y\u00FCksekli\u011Fi 36.000 km\'ye ayarlay\u0131n. Bu \u00F6zel y\u00F6r\u00FCngeye ne ad verilir ve neden ileti\u015Fim uydular\u0131 i\u00E7in kullan\u0131l\u0131r?','Mars\'a bir uzay arac\u0131 g\u00F6ndermek i\u00E7in hangi y\u00F6r\u00FCnge hesaplamalar\u0131 gerekir? Hohmann transfer y\u00F6r\u00FCngesini ara\u015Ft\u0131r\u0131n.','D\u0131\u015Fmerkezli\u011Fi art\u0131r\u0131nca uzay arac\u0131n\u0131n h\u0131z\u0131 y\u00F6r\u00FCnge boyunca nas\u0131l de\u011Fi\u015Fiyor? Kepler\'in 2. yasas\u0131yla a\u00E7\u0131klayabilir misiniz?'],
+    keywords:['y\u00F6r\u00FCnge mekani\u011Fi','Kepler yasalar\u0131','Katherine Johnson','NASA','uydu fizi\u011Fi']
+  },
+  { title:'Galaksi D\u00F6n\u00FC\u015F\u00FC', scientist:'Vera Rubin', scientistIdx:15, emoji:'\uD83C\uDF0C',
+    desc:'Galaksi d\u00F6nme e\u011Frisini inceleyerek karanl\u0131k maddenin kan\u0131t\u0131n\u0131 ke\u015Ffedin.',
+    what:'Galaksi d\u00F6n\u00FC\u015F\u00FC, bir galaksideki y\u0131ld\u0131zlar\u0131n merkezin etraf\u0131ndaki h\u0131zlar\u0131n\u0131 ifade eder. Newton mekani\u011Fine g\u00F6re d\u0131\u015F b\u00F6lgelerdeki y\u0131ld\u0131zlar\u0131n daha yava\u015F d\u00F6nmesi beklenir, ancak g\u00F6zlemler tersini g\u00F6sterir \u2014 bu "karanl\u0131k madde"nin varl\u0131\u011F\u0131na i\u015Faret eder.',
+    why:'Karanl\u0131k madde, evrendeki toplam k\u00FCtlenin yakla\u015F\u0131k %27\'sini olu\u015Fturur. G\u00F6r\u00FCn\u00FCr madde sadece %5 kadard\u0131r. Karanl\u0131k maddenin ne oldu\u011Funu anlamak, evrenin yap\u0131s\u0131n\u0131 ve gelece\u011Fini anlamamiz i\u00E7in kritik \u00F6neme sahiptir.',
+    concepts:['D\u00F6n\u00FC\u015F e\u011Frisi: Y\u0131ld\u0131z h\u0131z\u0131n\u0131n merkeze uzakl\u0131\u011Fa g\u00F6re de\u011Fi\u015Fimi','Karanl\u0131k madde: I\u015F\u0131k yaymayan ama k\u00FCtlecekim etkisi g\u00F6steren gizemli madde','K\u00FCtle-h\u0131z ili\u015Fkisi: Daha fazla k\u00FCtle = d\u0131\u015F b\u00F6lgelerde daha y\u00FCksek d\u00F6n\u00FC\u015F h\u0131z\u0131'],
+    applications:['Kozmoloji: Evrenin b\u00FCy\u00FCk \u00F6l\u00E7ekli yap\u0131s\u0131n\u0131 ve evrimini anlama','K\u00FCtlecekim mercekleme: Karanl\u0131k maddenin \u0131\u015F\u0131\u011F\u0131 b\u00FCkme etkisiyle haritalan\u0131lmas\u0131','Par\u00E7ac\u0131k fizi\u011Fi: Karanl\u0131k madde par\u00E7ac\u0131\u011F\u0131 aray\u0131\u015Flar\u0131 (CERN, XENON deneyleri)','Evren sim\u00FClasyonlar\u0131: Galaksi olu\u015Fumunu modelleyen bilgisayar sim\u00FClasyonlar\u0131'],
+    howItWorks:'"Beklenen" modda Newton fizi\u011Finin \u00F6ng\u00F6r\u00FCs\u00FCn\u00FC, "G\u00F6zlemlenen" modda ger\u00E7ek verileri g\u00F6r\u00FCrs\u00FCn\u00FCz. Karanl\u0131k Madde kayd\u0131r\u0131c\u0131s\u0131n\u0131 art\u0131rarak galaksinin d\u0131\u015F b\u00F6lgelerindeki h\u0131z de\u011Fi\u015Fimini inceleyin. Sa\u011F \u00FCstteki grafik beklenen ve g\u00F6zlemlenen e\u011Frileri kar\u015F\u0131la\u015Ft\u0131r\u0131r.',
+    scientistStory:'Vera Rubin, 1970\'lerde galaksilerin d\u00F6n\u00FC\u015F h\u0131zlar\u0131n\u0131 \u00F6l\u00E7erken d\u0131\u015F b\u00F6lge y\u0131ld\u0131zlar\u0131n\u0131n beklenenden \u00E7ok daha h\u0131zl\u0131 d\u00F6nd\u00FC\u011F\u00FCn\u00FC ke\u015Ffetti. Bu, karanl\u0131k maddenin en g\u00FC\u00E7l\u00FC kan\u0131t\u0131 oldu.',
+    funFact:'Evrenin %95\'i karanl\u0131k madde ve karanl\u0131k enerjiden olu\u015Fur. Bildi\u011Fimiz t\u00FCm y\u0131ld\u0131zlar, gezegenler ve galaksiler evrenin sadece %5\'idir \u2014 geri kalan\u0131 h\u00E2l\u00E2 b\u00FCy\u00FCk bir gizemdir!',
+    thinkAbout:['"Beklenen" ve "G\u00F6zlemlenen" modlar aras\u0131ndaki fark\u0131 inceleyerek karanl\u0131k maddenin etkisini nas\u0131l a\u00E7\u0131klars\u0131n\u0131z?','Karanl\u0131k madde nedir? Bilim insanlar\u0131 onu nas\u0131l tespit etmeye \u00E7al\u0131\u015F\u0131yor? WIMP ve aksiyon hipotezlerini ara\u015Ft\u0131r\u0131n.','E\u011Fer karanl\u0131k madde olmasayd\u0131 galaksiler ve y\u0131ld\u0131z sistemleri var olabilir miydi?'],
+    keywords:['karanl\u0131k madde','galaksi d\u00F6nme e\u011Frisi','Vera Rubin','kozmoloji','evren yap\u0131s\u0131']
+  },
+  { title:'Frekans Atlama', scientist:'Hedy Lamarr', scientistIdx:17, emoji:'\uD83D\uDCE1',
+    desc:'Sabit frekans ve frekans atlamal\u0131 ileti\u015Fimi kar\u015F\u0131la\u015Ft\u0131rarak Wi-Fi\'nin temelini ke\u015Ffedin.',
+    what:'Frekans atlamal\u0131 yay\u0131l\u0131ml\u0131 spektrum (FHSS), bir ileti\u015Fim sinyalinin birden fazla frekans kanal\u0131 aras\u0131nda h\u0131zla ge\u00E7i\u015F yaparak g\u00F6nderilmesidir. Bu y\u00F6ntem sinyalin bozulmas\u0131n\u0131 ve dinlenmesini engeller.',
+    why:'Frekans atlama teknolojisi, bug\u00FCn milyarlarca cihazda kullan\u0131lan Wi-Fi, Bluetooth ve GPS\'in temelini olu\u015Fturur. Askeri ileti\u015Fimden sivil teknolojiye ge\u00E7i\u015Fi, modern kablosuz d\u00FCnyan\u0131n do\u011Fu\u015Funu sa\u011Flad\u0131.',
+    concepts:['Frekans spektrumu: Radyo dalgalar\u0131n\u0131n farkl\u0131 frekans aral\u0131klar\u0131','Sinyal bozma (jamming): Belirli bir frekans\u0131 kar\u0131\u015Ft\u0131rarak ileti\u015Fimi engelleme','Yay\u0131l\u0131ml\u0131 spektrum: Bilginin birden fazla frekansta da\u011F\u0131t\u0131larak g\u00F6nderilmesi'],
+    applications:['Wi-Fi: Kablosuz internet ba\u011Flant\u0131s\u0131 teknolojisi','Bluetooth: K\u0131sa mesafe kablosuz cihaz ileti\u015Fimi','Askeri ileti\u015Fim: Dinlemeye ve bozulmaya dayan\u0131kl\u0131 g\u00FCvenli ileti\u015Fim','GPS: Uydu sinyallerinin g\u00FCvenilir \u015Fekilde al\u0131nmas\u0131','4G/5G mobil ileti\u015Fim: Y\u00FCksek h\u0131zl\u0131 kablosuz veri aktar\u0131m\u0131'],
+    howItWorks:'Sabit frekans ve frekans atlamal\u0131 modlar\u0131 kar\u015F\u0131la\u015Ft\u0131r\u0131n. K\u0131rm\u0131z\u0131 bozucu sinyal belirli bir frekans\u0131 engeller. Sabit frekansta t\u00FCm paketler bloke edilirken, frekans atlamada sadece o kanala denk gelenler etkilenir.',
+    scientistStory:'Hedy Lamarr, Hollywood\'un en \u00FCnl\u00FC y\u0131ld\u0131zlar\u0131ndan biriyken, II. D\u00FCnya Sava\u015F\u0131 s\u0131ras\u0131nda torpido g\u00FCd\u00FCm sistemleri i\u00E7in frekans atlamal\u0131 teknolojinin patentini ald\u0131. Bu bulu\u015F onlarca y\u0131l sonra kablosuz ileti\u015Fimin temelini olu\u015Fturdu.',
+    funFact:'Hedy Lamarr hem Hollywood y\u0131ld\u0131z\u0131 hem de m\u00FChendistir. 2014\'te Ulusal Mucitler Onur Listesi\'ne al\u0131nd\u0131. Onun icat etti\u011Fi teknoloji olmadan ne Wi-Fi ne Bluetooth ne de GPS olurdu!',
+    thinkAbout:['Bozucu sinyal frekans\u0131n\u0131 de\u011Fi\u015Ftirerek farkl\u0131 kanallardaki etkisini g\u00F6zlemleyin. Neden frekans atlama bu sorunun \u00E7\u00F6z\u00FCm\u00FC?','Wi-Fi nas\u0131l \u00E7al\u0131\u015F\u0131yor? Evinizdeki router hangi frekanslar\u0131 kullan\u0131yor? 2.4 GHz ve 5 GHz aras\u0131ndaki fark\u0131 ara\u015Ft\u0131r\u0131n.','Frekans atlaman\u0131n g\u00FCvenlikteki rol\u00FC nedir? Modern \u015Fifreleme y\u00F6ntemleriyle nas\u0131l birle\u015Ftirilir?'],
+    keywords:['frekans atlama','FHSS','Hedy Lamarr','kablosuz ileti\u015Fim','Wi-Fi teknolojisi']
+  }
+];
+
+let expState = { activeExp:0, animFrame:null, running:false, lastFrame:0, visible:true };
+
+function initExperiments() {
+  renderExpCards();
+  window.addEventListener('resize', resizeExpCanvas);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeExperiment();
+  });
+}
+
+function renderExpCards() {
+  const grid = document.getElementById('exp-grid');
+  grid.innerHTML = EXPERIMENTS.map((e, i) => {
+    const s = SCIENTISTS[e.scientistIdx];
+    return `<div class="exp-card" onclick="openExperiment(${i})">
+      <div class="exp-card-emoji">${e.emoji}</div>
+      <div class="exp-card-title">${e.title}</div>
+      <div class="exp-card-scientist">${s.name}</div>
+      <div class="exp-card-desc">${e.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function openExperiment(idx) {
+  if (expState.animFrame) { cancelAnimationFrame(expState.animFrame); expState.running = false; }
+  expState.activeExp = idx;
+  const e = EXPERIMENTS[idx];
+  const overlay = document.getElementById('exp-overlay');
+  document.getElementById('exp-overlay-title').textContent = e.emoji + ' ' + e.title + ' — ' + e.scientist;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  const fns = [renderDecay, renderDna, renderOrbit, renderGalaxy, renderFreq];
+  fns[idx]();
+  setTimeout(resizeExpCanvas, 80);
+}
+
+function closeExperiment() {
+  if (expState.animFrame) { cancelAnimationFrame(expState.animFrame); expState.running = false; }
+  const overlay = document.getElementById('exp-overlay');
+  overlay.classList.remove('active');
+  document.body.style.overflow = '';
+  document.getElementById('exp-overlay-body').innerHTML = '';
+  document.getElementById('exp-bottom').innerHTML = '';
+}
+
+function resizeExpCanvas() {
+  const canvas = document.getElementById('exp-canvas');
+  if (!canvas) return;
+  const body = document.getElementById('exp-overlay-body');
+  if (!body) return;
+  const w = body.clientWidth;
+  const h = body.clientHeight || Math.min(600, Math.max(300, w * 0.55));
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function getExpCtx() {
+  const c = document.getElementById('exp-canvas');
+  if (!c) return null;
+  const dpr = window.devicePixelRatio || 1;
+  return { ctx: c.getContext('2d'), w: c.width / dpr, h: c.height / dpr };
+}
+
+function startExpLoop(drawFn) {
+  expState.running = true;
+  expState.lastFrame = performance.now();
+  function loop() {
+    if (!expState.running) return;
+    const now = performance.now();
+    const dt = Math.min((now - expState.lastFrame) / 1000, 0.1);
+    expState.lastFrame = now;
+    const info = getExpCtx();
+    if (info) drawFn(info.ctx, info.w, info.h, dt);
+    expState.animFrame = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function expInfo(idx) {
+  const e = EXPERIMENTS[idx];
+  return `<div class="exp-itab-bar">
+    <button class="exp-itab active" onclick="switchExpTab(this,'deney')">Deney</button>
+    <button class="exp-itab" onclick="switchExpTab(this,'bilgi')">Bilgi</button>
+    <button class="exp-itab" onclick="switchExpTab(this,'arastir')">Ara\u015Ft\u0131r</button>
+  </div>
+  <div class="exp-itab-panel active" data-panel="deney"></div>
+  <div class="exp-itab-panel" data-panel="bilgi">
+    <div class="edu-section"><div class="edu-badge">Nedir?</div><p class="edu-text">${e.what}</p></div>
+    <div class="edu-section"><div class="edu-badge">Neden \u00D6nemli?</div><p class="edu-text">${e.why}</p></div>
+    <div class="edu-section"><div class="edu-badge">Temel Kavramlar</div><ul class="edu-list">${e.concepts.map(c=>'<li>'+c+'</li>').join('')}</ul></div>
+    <div class="edu-section"><div class="edu-badge">Sim\u00FClasyon Ne G\u00F6steriyor?</div><p class="edu-text">${e.howItWorks}</p></div>
+    <div class="edu-section"><div class="edu-badge">${e.scientist} ve Bu Ke\u015Fif</div><p class="edu-text">${e.scientistStory}</p></div>
+    <div class="edu-funfact"><span class="edu-funfact-icon">\uD83D\uDCA1</span><p>${e.funFact}</p></div>
+  </div>
+  <div class="exp-itab-panel" data-panel="arastir">
+    <div class="edu-section"><div class="edu-badge">Ger\u00E7ek D\u00FCnya Uygulamalar\u0131</div><div class="edu-apps">${e.applications.map(a=>'<div class="edu-app-chip">'+a+'</div>').join('')}</div></div>
+    <div class="edu-section"><div class="edu-badge">D\u00FC\u015F\u00FCn ve Ara\u015Ft\u0131r</div><div class="edu-questions">${e.thinkAbout.map((q,i)=>'<div class="edu-question"><span class="edu-q-num">'+(i+1)+'</span><p>'+q+'</p></div>').join('')}</div></div>
+    <div class="edu-section"><div class="edu-badge">Anahtar Kelimeler</div><div class="edu-keywords">${e.keywords.map(k=>'<span class="edu-keyword">'+k+'</span>').join('')}</div><p class="edu-search-hint">Bu anahtar kelimeleri arama motorunda aratarak daha fazla bilgiye ula\u015Fabilirsiniz.</p></div>
+  </div>`;
+}
+
+function switchExpTab(btn, name) {
+  const bar = btn.parentElement;
+  const wrapper = bar.parentElement;
+  bar.querySelectorAll('.exp-itab').forEach(t => t.classList.remove('active'));
+  wrapper.querySelectorAll('.exp-itab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  wrapper.querySelector('[data-panel="'+name+'"]').classList.add('active');
+}
+
+/* --- EXPERIMENT 1: Radioactive Decay (Marie Curie) --- */
+let decayAtoms = [], decayParticles = [], decayElapsed = 0, decayHistory = [];
+function renderDecay() {
+  const body = document.getElementById('exp-overlay-body');
+  const bottom = document.getElementById('exp-bottom');
+  body.innerHTML = `<canvas id="exp-canvas"></canvas>`;
+  bottom.innerHTML = expInfo(0);
+  bottom.querySelector('[data-panel="deney"]').innerHTML = `
+    <div class="exp-data">
+      <div class="exp-data-item"><div class="exp-data-val" id="d-remaining">200</div><div class="exp-data-lbl">Kalan Atom</div></div>
+      <div class="exp-data-item"><div class="exp-data-val" id="d-elapsed">0.0s</div><div class="exp-data-lbl">S\u00FCre</div></div>
+      <div class="exp-data-item"><div class="exp-data-val" id="d-halflife">0</div><div class="exp-data-lbl">Yar\u0131 \u00D6m\u00FCr Ge\u00E7ti</div></div>
+    </div>
+    <div class="exp-controls">
+      <div class="exp-ctrl-group"><span class="exp-label">Yar\u0131 \u00D6m\u00FCr:</span><input class="exp-slider" type="range" min="1" max="10" value="4" step="0.5" id="d-hl-slider" oninput="document.getElementById('d-hl-val').textContent=this.value+'s'"><span class="exp-val" id="d-hl-val">4s</span></div>
+      <button class="exp-btn exp-btn-primary" onclick="startDecay()">Ba\u015Flat</button>
+      <button class="exp-btn exp-btn-secondary" onclick="resetDecay()">S\u0131f\u0131rla</button>
+    </div>
+    <div class="exp-info"><div class="exp-info-text">${EXPERIMENTS[0].desc}</div></div>`;
+  resizeExpCanvas();
+  resetDecay();
+}
+
+function resetDecay() {
+  if (expState.running) { cancelAnimationFrame(expState.animFrame); expState.running = false; }
+  decayAtoms = []; decayParticles = []; decayElapsed = 0; decayHistory = [{t:0,n:200}];
+  const info = getExpCtx();
+  const cw = info ? info.w : 800, ch = info ? info.h : 600;
+  // Calculate grid to fill canvas center
+  const cols = 16, rows = Math.ceil(200 / cols);
+  const gridW = cw * 0.6, gridH = ch * 0.7;
+  const cellW = gridW / cols, cellH = gridH / rows;
+  const atomR = Math.min(cellW, cellH) * 0.3;
+  const offX = (cw - gridW) / 2, offY = (ch - gridH) / 2;
+  for (let i = 0; i < 200; i++) {
+    const col = i % cols, row = Math.floor(i / cols);
+    decayAtoms.push({
+      x: offX + col * cellW + cellW/2 + (Math.random()-0.5)*cellW*0.2,
+      y: offY + row * cellH + cellH/2 + (Math.random()-0.5)*cellH*0.2,
+      alive: true, r: atomR, fade: 1
+    });
+  }
+  if (info) drawDecayFrame(info.ctx, info.w, info.h, 0);
+  if (document.getElementById('d-remaining')) document.getElementById('d-remaining').textContent = '200';
+  if (document.getElementById('d-elapsed')) document.getElementById('d-elapsed').textContent = '0.0s';
+  if (document.getElementById('d-halflife')) document.getElementById('d-halflife').textContent = '0';
+}
+
+function startDecay() {
+  if (expState.running) return;
+  startExpLoop(drawDecayFrame);
+}
+
+function drawDecayFrame(ctx, w, h, dt) {
+  ctx.clearRect(0, 0, w, h);
+  // Background
+  const bg = ctx.createRadialGradient(w*0.3, h*0.4, 0, w*0.5, h*0.5, w*0.7);
+  bg.addColorStop(0, '#0f1729'); bg.addColorStop(1, '#060a12');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  const hl = parseFloat(document.getElementById('d-hl-slider')?.value || 4);
+  decayElapsed += dt;
+  const prob = 1 - Math.pow(0.5, dt / hl);
+  let alive = 0;
+
+  // Decay atoms
+  decayAtoms.forEach(a => {
+    if (a.alive) {
+      if (dt > 0 && Math.random() < prob) {
+        a.alive = false; a.fade = 1;
+        for (let j = 0; j < 3; j++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (30 + Math.random() * 50) * Math.min(w, h) / 400;
+          decayParticles.push({ x: a.x, y: a.y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, life: 1 });
+        }
+      } else { alive++; }
+    }
+  });
+
+  // Draw atoms
+  decayAtoms.forEach(a => {
+    if (a.alive) {
+      const pulse = 0.8 + 0.2 * Math.sin(decayElapsed * 3 + a.x * 0.1);
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r * pulse, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(34,73,90,${0.9})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r * pulse * 0.5, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(100,180,200,0.4)'; ctx.fill();
+    } else {
+      if (a.fade > 0) a.fade -= dt * 2;
+      if (a.fade > 0) {
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 0.5, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(120,110,100,${a.fade * 0.5})`; ctx.fill();
+      }
+    }
+  });
+
+  // Update and draw particles
+  const pScale = Math.min(w, h) / 400;
+  decayParticles = decayParticles.filter(p => p.life > 0);
+  decayParticles.forEach(p => {
+    p.x += p.vx * dt * pScale; p.y += p.vy * dt * pScale; p.life -= dt * 1.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 2.5 * pScale, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(239,68,68,${p.life})`; ctx.fill();
+  });
+
+  // Record history
+  if (dt > 0) decayHistory.push({ t: decayElapsed, n: alive });
+
+  // Draw graph — scaled to canvas
+  const gw = Math.min(260, w * 0.2), gh = Math.min(160, h * 0.22);
+  const gx = w - gw - 20, gy = 20;
+  ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(gx, gy, gw, gh);
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 0.5; ctx.strokeRect(gx, gy, gw, gh);
+  const gFont = Math.max(10, Math.min(13, gw * 0.05));
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = gFont + 'px Outfit'; ctx.fillText('Atom Say\u0131s\u0131', gx+6, gy + gFont + 4);
+  if (decayHistory.length > 1) {
+    const maxT = Math.max(decayElapsed, hl * 3);
+    ctx.beginPath();
+    decayHistory.forEach((h, i) => {
+      const px = gx + (h.t / maxT) * gw;
+      const py = gy + gh - (h.n / 200) * gh;
+      i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    });
+    ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2; ctx.stroke();
+    // Expected curve
+    ctx.beginPath();
+    for (let t = 0; t <= maxT; t += maxT/50) {
+      const expected = 200 * Math.pow(0.5, t / hl);
+      const px = gx + (t / maxT) * gw;
+      const py = gy + gh - (expected / 200) * gh;
+      t === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(216,199,189,0.6)'; ctx.lineWidth = 1; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+  }
+
+  // Update UI
+  const re = document.getElementById('d-remaining'); if (re) re.textContent = alive;
+  const el = document.getElementById('d-elapsed'); if (el) el.textContent = decayElapsed.toFixed(1) + 's';
+  const hlp = document.getElementById('d-halflife'); if (hlp) hlp.textContent = Math.floor(decayElapsed / hl);
+
+  if (alive === 0 && expState.running) { cancelAnimationFrame(expState.animFrame); expState.running = false; }
+}
+
+/* --- EXPERIMENT 2: DNA Double Helix (Rosalind Franklin) --- */
+let dnaRot = 0, dnaMode = 'dna', dnaDragging = false, dnaLastX = 0, dnaAutoRot = true;
+function renderDna() {
+  const body = document.getElementById('exp-overlay-body');
+  const bottom = document.getElementById('exp-bottom');
+  body.innerHTML = `<canvas id="exp-canvas"></canvas>`;
+  bottom.innerHTML = expInfo(1);
+  bottom.querySelector('[data-panel="deney"]').innerHTML = `
+    <div class="exp-controls">
+      <div class="exp-toggle-wrap"><span class="exp-toggle-label">DNA G\u00F6r\u00FCn\u00FCm\u00FC</span><button class="exp-toggle" id="dna-toggle" onclick="toggleDnaMode(this)"></button><span class="exp-toggle-label">X-I\u015F\u0131n\u0131</span></div>
+      <div class="exp-ctrl-group"><span class="exp-label">Otomatik D\u00F6n\u00FC\u015F:</span><button class="exp-toggle on" id="dna-auto" onclick="this.classList.toggle('on');dnaAutoRot=this.classList.contains('on')"></button></div>
+    </div>
+    <p style="text-align:center;font-size:.72rem;color:rgba(255,255,255,0.4);margin:4px 0 0">S\u00FCr\u00FCkleyerek d\u00F6nd\u00FCrebilirsiniz</p>
+    <div class="exp-info"><div class="exp-info-text">${EXPERIMENTS[1].desc}</div></div>`;
+  resizeExpCanvas();
+  dnaRot = 0; dnaMode = 'dna'; dnaAutoRot = true;
+  const canvas = document.getElementById('exp-canvas');
+  canvas.addEventListener('mousedown', e => { dnaDragging = true; dnaLastX = e.clientX; });
+  canvas.addEventListener('mousemove', e => { if (dnaDragging) { dnaRot += (e.clientX - dnaLastX) * 0.01; dnaLastX = e.clientX; } });
+  canvas.addEventListener('mouseup', () => dnaDragging = false);
+  canvas.addEventListener('mouseleave', () => dnaDragging = false);
+  canvas.addEventListener('touchstart', e => { dnaDragging = true; dnaLastX = e.touches[0].clientX; }, {passive:true});
+  canvas.addEventListener('touchmove', e => { if (dnaDragging) { dnaRot += (e.touches[0].clientX - dnaLastX) * 0.01; dnaLastX = e.touches[0].clientX; } }, {passive:true});
+  canvas.addEventListener('touchend', () => dnaDragging = false);
+  startExpLoop(drawDnaFrame);
+}
+
+function toggleDnaMode(el) { el.classList.toggle('on'); dnaMode = el.classList.contains('on') ? 'xray' : 'dna'; }
+
+function drawDnaFrame(ctx, w, h, dt) {
+  if (dnaAutoRot && !dnaDragging) dnaRot += dt * 0.8;
+  ctx.clearRect(0, 0, w, h);
+
+  const sc = Math.min(w, h) / 380; // scale factor for fullscreen
+
+  if (dnaMode === 'xray') {
+    // X-ray diffraction pattern (Photo 51 style)
+    ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, w, h);
+    const cx = w/2, cy = h/2;
+    for (let layer = 0; layer < 8; layer++) {
+      const spacing = (18 + layer * 4) * sc;
+      const intensity = 1 - layer * 0.1;
+      for (let i = -12; i <= 12; i++) {
+        const px1 = cx + i * spacing * 0.35;
+        const py1 = cy + i * spacing * 0.5;
+        const px2 = cx - i * spacing * 0.35;
+        if (Math.abs(i) > 0) {
+          const br = Math.max(0.1, intensity * (1 - Math.abs(i)/14));
+          const dotR = (2.5 + br*2) * sc;
+          ctx.beginPath(); ctx.arc(px1, py1, dotR, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(200,220,255,${br * 0.7})`; ctx.fill();
+          ctx.beginPath(); ctx.arc(px2, py1, dotR, 0, Math.PI*2);
+          ctx.fillStyle = `rgba(200,220,255,${br * 0.7})`; ctx.fill();
+        }
+      }
+    }
+    const spotR = 30 * sc;
+    const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, spotR);
+    cg.addColorStop(0, 'rgba(255,255,255,0.8)'); cg.addColorStop(1, 'rgba(200,220,255,0)');
+    ctx.fillStyle = cg; ctx.fillRect(cx-spotR, cy-spotR, spotR*2, spotR*2);
+    const fontSize = Math.max(11, 14 * sc);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = fontSize + 'px Outfit';
+    ctx.fillText('Foto\u011Fraf 51 - X-I\u015F\u0131n\u0131 K\u0131r\u0131n\u0131m\u0131', cx - 80*sc, h - 20);
+    return;
+  }
+
+  // DNA helix mode
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#0a1628'); bg.addColorStop(1, '#0d1f3c');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  const cx = w / 2, pairs = 24, vertSpacing = h / (pairs + 2), helixR = Math.min(w * 0.2, h * 0.25);
+  const basePairs = ['A-T','T-A','G-C','C-G','A-T','G-C','T-A','C-G','A-T','T-A','G-C','A-T','C-G','T-A','G-C','A-T','T-A','G-C','C-G','A-T','A-T','G-C','T-A','C-G'];
+  const nodeR = Math.max(4, 7 * sc);
+  const lineW = Math.max(2, 3 * sc);
+  const labelFont = Math.max(9, 12 * sc);
+
+  const elements = [];
+  for (let i = 0; i < pairs; i++) {
+    const y = vertSpacing * (i + 1);
+    const angle = dnaRot + i * 0.55;
+    const x1 = cx + Math.cos(angle) * helixR;
+    const x2 = cx + Math.cos(angle + Math.PI) * helixR;
+    const z1 = Math.sin(angle);
+    const z2 = Math.sin(angle + Math.PI);
+    const bp = basePairs[i % basePairs.length];
+    const isTeal = bp.startsWith('A') || bp.startsWith('T');
+    elements.push({ type:'pair', y, x1, x2, z1, z2, bp, isTeal, zAvg: (z1+z2)/2 });
+    elements.push({ type:'node1', x: x1, y, z: z1, strand: 0 });
+    elements.push({ type:'node2', x: x2, y, z: z2, strand: 1 });
+  }
+  elements.sort((a,b) => (a.zAvg||a.z||0) - (b.zAvg||b.z||0));
+
+  elements.forEach(el => {
+    const alpha = el.z !== undefined ? 0.4 + (el.z + 1) * 0.3 : 0.4 + ((el.zAvg||0) + 1) * 0.3;
+    if (el.type === 'pair') {
+      ctx.beginPath(); ctx.moveTo(el.x1, el.y); ctx.lineTo(el.x2, el.y);
+      ctx.strokeStyle = el.isTeal ? `rgba(34,73,90,${alpha})` : `rgba(216,199,189,${alpha})`;
+      ctx.lineWidth = lineW; ctx.stroke();
+      const labels = el.bp.split('-');
+      ctx.fillStyle = `rgba(255,255,255,${alpha * 0.8})`; ctx.font = labelFont + 'px monospace';
+      ctx.fillText(labels[0], el.x1 + (el.x1 < cx ? -labelFont*1.1 : labelFont*0.4), el.y + labelFont*0.35);
+      ctx.fillText(labels[1], el.x2 + (el.x2 < cx ? -labelFont*1.1 : labelFont*0.4), el.y + labelFont*0.35);
+    } else {
+      const zScale = 0.7 + (el.z + 1) * 0.15;
+      const r = nodeR * zScale;
+      ctx.beginPath(); ctx.arc(el.x, el.y, r, 0, Math.PI*2);
+      ctx.fillStyle = el.strand === 0 ? `rgba(34,73,90,${alpha})` : `rgba(180,140,120,${alpha})`;
+      ctx.fill();
+      ctx.beginPath(); ctx.arc(el.x, el.y, r * 0.5, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha * 0.3})`; ctx.fill();
+    }
+  });
+
+  for (let strand = 0; strand < 2; strand++) {
+    ctx.beginPath();
+    for (let i = 0; i < pairs; i++) {
+      const y = vertSpacing * (i + 1);
+      const angle = dnaRot + i * 0.55 + (strand ? Math.PI : 0);
+      const x = cx + Math.cos(angle) * helixR;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = strand === 0 ? 'rgba(34,73,90,0.3)' : 'rgba(180,140,120,0.3)';
+    ctx.lineWidth = lineW; ctx.stroke();
+  }
+
+  const legFont = Math.max(10, 13 * sc);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = legFont + 'px Outfit';
+  ctx.fillText('A-T baz \u00E7ifti', 15, h - legFont*2.2);
+  ctx.fillStyle = 'rgba(216,199,189,0.6)'; ctx.fillText('G-C baz \u00E7ifti', 15, h - legFont*0.6);
+}
+
+/* --- EXPERIMENT 3: Orbital Mechanics (Katherine Johnson) --- */
+let orbitAngle = 0, orbitTrail = [], orbitStars = [];
+function renderOrbit() {
+  const body = document.getElementById('exp-overlay-body');
+  const bottom = document.getElementById('exp-bottom');
+  body.innerHTML = `<canvas id="exp-canvas"></canvas>`;
+  bottom.innerHTML = expInfo(2);
+  bottom.querySelector('[data-panel="deney"]').innerHTML = `
+    <div class="exp-data">
+      <div class="exp-data-item"><div class="exp-data-val" id="o-alt">400</div><div class="exp-data-lbl">Y\u00FCkseklik (km)</div></div>
+      <div class="exp-data-item"><div class="exp-data-val" id="o-vel">7.7</div><div class="exp-data-lbl">H\u0131z (km/s)</div></div>
+      <div class="exp-data-item"><div class="exp-data-val" id="o-period">92</div><div class="exp-data-lbl">Periyot (dk)</div></div>
+    </div>
+    <div class="exp-controls">
+      <div class="exp-ctrl-group"><span class="exp-label">Y\u00FCkseklik:</span><input class="exp-slider" type="range" min="200" max="36000" value="400" step="100" id="o-alt-slider" oninput="updateOrbitUI()"><span class="exp-val" id="o-alt-val">400km</span></div>
+      <div class="exp-ctrl-group"><span class="exp-label">D\u0131\u015Fmerkezlik:</span><input class="exp-slider" type="range" min="0" max="0.6" value="0" step="0.05" id="o-ecc-slider" oninput="updateOrbitUI()"><span class="exp-val" id="o-ecc-val">0</span></div>
+      <button class="exp-btn exp-btn-secondary" onclick="orbitAngle=0;orbitTrail=[]">S\u0131f\u0131rla</button>
+    </div>
+    <div class="exp-info"><div class="exp-info-text">${EXPERIMENTS[2].desc}</div></div>`;
+  resizeExpCanvas();
+  orbitAngle = 0; orbitTrail = [];
+  orbitStars = [];
+  for (let i = 0; i < 80; i++) orbitStars.push({ x: Math.random(), y: Math.random(), b: 0.3 + Math.random() * 0.7, s: 0.5 + Math.random() });
+  updateOrbitUI();
+  startExpLoop(drawOrbitFrame);
+}
+
+function updateOrbitUI() {
+  const alt = parseFloat(document.getElementById('o-alt-slider')?.value || 400);
+  const ecc = parseFloat(document.getElementById('o-ecc-slider')?.value || 0);
+  const R = 6371; // Earth radius km
+  const a = R + alt; // semi-major axis
+  const mu = 398600.4; // GM km^3/s^2
+  const v = Math.sqrt(mu / a);
+  const T = 2 * Math.PI * Math.sqrt(a*a*a / mu) / 60; // minutes
+  document.getElementById('o-alt-val').textContent = alt + 'km';
+  document.getElementById('o-ecc-val').textContent = ecc.toFixed(2);
+  document.getElementById('o-alt').textContent = Math.round(alt);
+  document.getElementById('o-vel').textContent = v.toFixed(1);
+  document.getElementById('o-period').textContent = Math.round(T);
+}
+
+function drawOrbitFrame(ctx, w, h, dt) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+
+  // Stars
+  orbitStars.forEach(s => {
+    const twinkle = 0.5 + 0.5 * Math.sin(performance.now() * 0.001 + s.x * 100);
+    ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.s, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${s.b * twinkle})`; ctx.fill();
+  });
+
+  const cx = w / 2, cy = h / 2;
+  const alt = parseFloat(document.getElementById('o-alt-slider')?.value || 400);
+  const ecc = parseFloat(document.getElementById('o-ecc-slider')?.value || 0);
+  const R = 6371;
+  const a = R + alt;
+  const scale = Math.min(w, h) * 0.35 / (a * (1 + ecc));
+  const earthR = R * scale;
+
+  // Earth
+  const eg = ctx.createRadialGradient(cx - earthR*0.2, cy - earthR*0.2, 0, cx, cy, earthR);
+  eg.addColorStop(0, '#4488bb'); eg.addColorStop(0.6, '#2266aa'); eg.addColorStop(1, '#0a3060');
+  ctx.beginPath(); ctx.arc(cx, cy, earthR, 0, Math.PI*2); ctx.fillStyle = eg; ctx.fill();
+  // Atmosphere
+  ctx.beginPath(); ctx.arc(cx, cy, earthR + 3, 0, Math.PI*2);
+  ctx.strokeStyle = 'rgba(100,180,255,0.3)'; ctx.lineWidth = 3; ctx.stroke();
+
+  // Orbit path (ellipse)
+  const aScaled = a * scale, bScaled = a * Math.sqrt(1 - ecc*ecc) * scale;
+  const focusOffset = a * ecc * scale;
+  ctx.beginPath(); ctx.ellipse(cx + focusOffset, cy, aScaled, bScaled, 0, 0, Math.PI*2);
+  ctx.setLineDash([4,4]); ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+
+  // Spacecraft position (Kepler equation approximation)
+  const mu = 398600.4;
+  const orbitSpeed = Math.sqrt(mu / (a*a*a)) * 800; // scaled for animation
+  orbitAngle += orbitSpeed * dt;
+
+  // True anomaly from mean anomaly (simplified)
+  let M = orbitAngle;
+  let E = M;
+  for (let i = 0; i < 5; i++) E = M + ecc * Math.sin(E); // Newton iteration
+  const cosV = (Math.cos(E) - ecc) / (1 - ecc * Math.cos(E));
+  const sinV = Math.sqrt(1 - ecc*ecc) * Math.sin(E) / (1 - ecc * Math.cos(E));
+  const trueAnomaly = Math.atan2(sinV, cosV);
+  const r = a * (1 - ecc*ecc) / (1 + ecc * Math.cos(trueAnomaly));
+  const sx = cx + r * scale * Math.cos(trueAnomaly);
+  const sy = cy - r * scale * Math.sin(trueAnomaly);
+
+  // Trail
+  orbitTrail.push({ x: sx, y: sy });
+  if (orbitTrail.length > 80) orbitTrail.shift();
+  const trailR = Math.max(1.5, 2.5 * Math.min(w,h)/380);
+  orbitTrail.forEach((p, i) => {
+    const alpha = i / orbitTrail.length * 0.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, trailR, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(34,197,94,${alpha})`; ctx.fill();
+  });
+
+  // Spacecraft — scaled
+  const oSc = Math.min(w, h) / 380;
+  const craftR = Math.max(4, 6 * oSc);
+  ctx.beginPath(); ctx.arc(sx, sy, craftR, 0, Math.PI*2);
+  ctx.fillStyle = '#22c55e'; ctx.fill();
+  ctx.beginPath(); ctx.arc(sx, sy, craftR * 1.7, 0, Math.PI*2);
+  ctx.strokeStyle = 'rgba(34,197,94,0.4)'; ctx.lineWidth = Math.max(1.5, 2*oSc); ctx.stroke();
+
+  // Velocity arrow
+  const vAngle = trueAnomaly + Math.PI / 2;
+  const vLen = Math.max(15, 25 * oSc);
+  ctx.beginPath(); ctx.moveTo(sx, sy);
+  ctx.lineTo(sx + Math.cos(vAngle) * vLen, sy - Math.sin(vAngle) * vLen);
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = Math.max(2, 3*oSc); ctx.stroke();
+
+  // Labels
+  const oFont = Math.max(10, 14 * oSc);
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = oFont + 'px Outfit';
+  ctx.fillText('D\u00FCnya', cx - oFont*1.5, cy + earthR + oFont*1.5);
+
+  updateOrbitUI();
+}
+
+/* --- EXPERIMENT 4: Galaxy Rotation & Dark Matter (Vera Rubin) --- */
+let galaxyStars = [], galaxyMode = 'expected', galaxyDM = 0;
+function renderGalaxy() {
+  const body = document.getElementById('exp-overlay-body');
+  const bottom = document.getElementById('exp-bottom');
+  body.innerHTML = `<canvas id="exp-canvas"></canvas>`;
+  bottom.innerHTML = expInfo(3);
+  bottom.querySelector('[data-panel="deney"]').innerHTML = `
+    <div class="exp-controls">
+      <div class="exp-toggle-wrap"><span class="exp-toggle-label">Beklenen</span><button class="exp-toggle" id="gal-toggle" onclick="this.classList.toggle('on');galaxyMode=this.classList.contains('on')?'observed':'expected'"></button><span class="exp-toggle-label">G\u00F6zlemlenen</span></div>
+      <div class="exp-ctrl-group"><span class="exp-label">Karanl\u0131k Madde:</span><input class="exp-slider" type="range" min="0" max="100" value="0" step="5" id="gal-dm-slider" oninput="galaxyDM=+this.value;document.getElementById('gal-dm-val').textContent=this.value+'%'"><span class="exp-val" id="gal-dm-val">0%</span></div>
+    </div>
+    <div class="exp-info"><div class="exp-info-text">${EXPERIMENTS[3].desc}</div></div>`;
+  resizeExpCanvas();
+  galaxyStars = []; galaxyMode = 'expected'; galaxyDM = 0;
+  for (let i = 0; i < 300; i++) {
+    const arm = Math.floor(Math.random() * 2);
+    const t = Math.random() * 4;
+    const r = 10 + t * 40 + Math.random() * 15;
+    const theta = arm * Math.PI + t * 0.8 + (Math.random() - 0.5) * 0.5;
+    const brightness = 0.3 + Math.random() * 0.7;
+    const size = 0.5 + Math.random() * 1.5;
+    galaxyStars.push({ r, theta, brightness, size, origTheta: theta });
+  }
+  startExpLoop(drawGalaxyFrame);
+}
+
+function drawGalaxyFrame(ctx, w, h, dt) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#050810'; ctx.fillRect(0, 0, w, h);
+  const cx = w * 0.4, cy = h / 2, maxR = Math.min(w * 0.35, h * 0.42);
+  const isObs = galaxyMode === 'observed';
+  const dmFactor = galaxyDM / 100;
+
+  // Dark matter halo
+  if (dmFactor > 0) {
+    const hg = ctx.createRadialGradient(cx, cy, maxR * 0.3, cx, cy, maxR * 1.3);
+    hg.addColorStop(0, `rgba(100,50,180,${dmFactor * 0.08})`);
+    hg.addColorStop(1, `rgba(60,20,120,0)`);
+    ctx.fillStyle = hg; ctx.fillRect(0, 0, w, h);
+  }
+
+  // Core glow
+  const coreR = Math.max(25, maxR * 0.15);
+  const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+  cg.addColorStop(0, 'rgba(255,220,150,0.9)'); cg.addColorStop(0.5, 'rgba(255,180,80,0.3)'); cg.addColorStop(1, 'rgba(255,150,50,0)');
+  ctx.fillStyle = cg; ctx.fillRect(cx-coreR, cy-coreR, coreR*2, coreR*2);
+
+  // Update and draw stars
+  galaxyStars.forEach(s => {
+    let speed;
+    if (isObs || dmFactor > 0.5) {
+      speed = 0.3; // flat rotation curve
+    } else {
+      const kep = 0.3 * Math.sqrt(60 / Math.max(s.r, 10));
+      const flat = 0.3;
+      const blend = dmFactor * 2; // 0 to 1 when dm 0-50%
+      speed = kep * (1 - blend) + flat * blend;
+    }
+    s.theta += speed * dt;
+    const scale = s.r / 170;
+    const x = cx + Math.cos(s.theta) * s.r * (maxR / 170);
+    const y = cy + Math.sin(s.theta) * s.r * (maxR / 170);
+
+    // Color based on speed
+    const hue = isObs ? 200 : (speed > 0.3 ? 200 : 30 + (0.5 - speed) * 200);
+    const starScale = maxR / 160;
+    ctx.beginPath(); ctx.arc(x, y, s.size * starScale, 0, Math.PI*2);
+    ctx.fillStyle = `hsla(${hue},70%,${60+s.brightness*30}%,${s.brightness})`;
+    ctx.fill();
+  });
+
+  // Rotation curve graph — scaled
+  const gw = Math.min(280, w * 0.22), gh = Math.min(180, h * 0.28);
+  const gx = w - gw - 20, gy = 20;
+  ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(gx, gy, gw, gh);
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 0.5; ctx.strokeRect(gx, gy, gw, gh);
+  const gFont = Math.max(9, Math.min(13, gw * 0.05));
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = gFont + 'px Outfit';
+  ctx.fillText('H\u0131z', gx + 4, gy + gFont + 4); ctx.fillText('Mesafe \u2192', gx + gw - gFont*4.5, gy + gh - 4);
+
+  // Expected curve (Keplerian)
+  ctx.beginPath();
+  for (let r = 10; r <= 170; r += 3) {
+    const v = Math.sqrt(60 / r) * 80;
+    const px = gx + (r / 170) * gw;
+    const py = gy + gh - Math.min(v, gh - 5);
+    r === 10 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = 'rgba(216,199,189,0.7)'; ctx.lineWidth = 1.5; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Observed curve (flat)
+  ctx.beginPath();
+  for (let r = 10; r <= 170; r += 3) {
+    const v = 45;
+    const px = gx + (r / 170) * gw;
+    const py = gy + gh - v;
+    r === 10 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = 'rgba(34,197,94,0.8)'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Legend
+  ctx.fillStyle = 'rgba(216,199,189,0.7)'; ctx.fillText('--- Beklenen', gx + 5, gy + gh - gFont*1.8);
+  ctx.fillStyle = 'rgba(34,197,94,0.8)'; ctx.fillText('\u2014 G\u00F6zlemlenen', gx + 5, gy + gh - gFont*0.4);
+}
+
+/* --- EXPERIMENT 5: Frequency Hopping (Hedy Lamarr) --- */
+let freqMode = 'fixed', freqPackets = [], freqJammer = 3, freqTimer = 0, freqSuccess = 0, freqTotal = 0, freqChannels = 8;
+function renderFreq() {
+  const body = document.getElementById('exp-overlay-body');
+  const bottom = document.getElementById('exp-bottom');
+  body.innerHTML = `<canvas id="exp-canvas"></canvas>`;
+  bottom.innerHTML = expInfo(4);
+  bottom.querySelector('[data-panel="deney"]').innerHTML = `
+    <div class="exp-data">
+      <div class="exp-data-item"><div class="exp-data-val" id="f-success">0%</div><div class="exp-data-lbl">Ba\u015Far\u0131 Oran\u0131</div></div>
+      <div class="exp-data-item"><div class="exp-data-val" id="f-sent">0</div><div class="exp-data-lbl">G\u00F6nderilen</div></div>
+      <div class="exp-data-item"><div class="exp-data-val" id="f-blocked">0</div><div class="exp-data-lbl">Bloklanan</div></div>
+    </div>
+    <div class="exp-controls">
+      <div class="exp-toggle-wrap"><span class="exp-toggle-label">Sabit Frekans</span><button class="exp-toggle" id="freq-toggle" onclick="this.classList.toggle('on');freqMode=this.classList.contains('on')?'hopping':'fixed';freqPackets=[];freqSuccess=0;freqTotal=0;freqTimer=0"></button><span class="exp-toggle-label">Frekans Atlamal\u0131</span></div>
+      <div class="exp-ctrl-group"><span class="exp-label">Bozucu (f):</span><input class="exp-slider" type="range" min="0" max="7" value="3" step="1" id="freq-jam-slider" oninput="freqJammer=+this.value;document.getElementById('freq-jam-val').textContent='f'+(+this.value+1)"><span class="exp-val" id="freq-jam-val">f4</span></div>
+      <button class="exp-btn exp-btn-secondary" onclick="freqPackets=[];freqSuccess=0;freqTotal=0;freqTimer=0">S\u0131f\u0131rla</button>
+    </div>
+    <div class="exp-info"><div class="exp-info-text">${EXPERIMENTS[4].desc}</div></div>`;
+  resizeExpCanvas();
+  freqPackets = []; freqSuccess = 0; freqTotal = 0; freqTimer = 0; freqMode = 'fixed';
+  startExpLoop(drawFreqFrame);
+}
+
+function drawFreqFrame(ctx, w, h, dt) {
+  ctx.clearRect(0, 0, w, h);
+  const bg = ctx.createLinearGradient(0, 0, w, 0);
+  bg.addColorStop(0, '#0a1020'); bg.addColorStop(1, '#0d0a1a');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  const sc = Math.min(w, h) / 380;
+  const ch = freqChannels;
+  const margin = Math.max(60, w * 0.06), topM = Math.max(30, h * 0.05), botM = Math.max(25, h * 0.04);
+  const gridW = w - margin * 2, gridH = h - topM - botM;
+  const rowH = gridH / ch;
+  const fFont = Math.max(10, 14 * sc);
+  const pktW = Math.max(10, 18 * sc), pktH = rowH * 0.7;
+  const xSize = Math.max(4, 6 * sc);
+  const glowR = Math.max(3, 5 * sc);
+
+  // Channel labels
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = fFont + 'px monospace';
+  for (let i = 0; i < ch; i++) {
+    ctx.fillText('f' + (i+1), margin * 0.15, topM + i * rowH + rowH/2 + fFont*0.35);
+  }
+
+  // Grid lines
+  for (let i = 0; i <= ch; i++) {
+    ctx.beginPath(); ctx.moveTo(margin, topM + i * rowH); ctx.lineTo(w - margin, topM + i * rowH);
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 0.5; ctx.stroke();
+  }
+
+  // Jammer band
+  const jy = topM + freqJammer * rowH;
+  ctx.fillStyle = 'rgba(239,68,68,0.15)'; ctx.fillRect(margin, jy, gridW, rowH);
+  const jamFont = Math.max(10, 13 * sc);
+  ctx.fillStyle = 'rgba(239,68,68,0.5)'; ctx.font = jamFont + 'px Outfit'; ctx.fillText('BOZUCU', w - margin + 8, jy + rowH/2 + jamFont*0.35);
+
+  // Generate packets
+  freqTimer += dt;
+  if (freqTimer > 0.7) {
+    freqTimer = 0;
+    freqTotal++;
+    let freq;
+    if (freqMode === 'fixed') {
+      freq = 4;
+    } else {
+      freq = Math.floor(Math.random() * ch);
+    }
+    const jammed = freq === freqJammer;
+    if (!jammed) freqSuccess++;
+    freqPackets.push({ freq, x: 0, jammed, age: 0 });
+  }
+
+  // Update and draw packets
+  freqPackets = freqPackets.filter(p => p.x <= 1.1);
+  freqPackets.forEach(p => {
+    p.x += dt * 0.5; p.age += dt;
+    const px = margin + p.x * gridW;
+    const py = topM + p.freq * rowH + rowH / 2;
+
+    if (p.jammed) {
+      ctx.fillStyle = `rgba(239,68,68,${Math.max(0, 1 - p.age * 0.5)})`;
+      ctx.fillRect(px - pktW/2, py - pktH/2, pktW, pktH);
+      ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = Math.max(1.5, 2*sc);
+      ctx.beginPath(); ctx.moveTo(px-xSize, py-xSize); ctx.lineTo(px+xSize, py+xSize); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px+xSize, py-xSize); ctx.lineTo(px-xSize, py+xSize); ctx.stroke();
+    } else {
+      ctx.fillStyle = `rgba(34,73,90,${Math.max(0.3, 1 - p.age * 0.3)})`;
+      ctx.fillRect(px - pktW/2, py - pktH/2, pktW, pktH);
+      ctx.beginPath(); ctx.arc(px, py, glowR, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(34,197,94,0.8)'; ctx.fill();
+    }
+  });
+
+  // Transmitter & Receiver icons
+  const iconFont = Math.max(18, 28 * sc);
+  ctx.font = iconFont + 'px sans-serif';
+  ctx.fillText('\uD83D\uDCE1', margin * 0.15, h - botM * 0.3);
+  ctx.fillText('\uD83D\uDCF1', w - margin * 0.85, h - botM * 0.3);
+
+  // Mode label
+  const modeFont = Math.max(10, 14 * sc);
+  ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = modeFont + 'px Outfit';
+  ctx.fillText(freqMode === 'hopping' ? 'FREKANS ATLAMALI' : 'SAB\u0130T FREKANS', margin, topM - modeFont * 0.5);
+
+  // Update stats
+  const rate = freqTotal > 0 ? Math.round(freqSuccess / freqTotal * 100) : 0;
+  const fe = document.getElementById('f-success'); if (fe) fe.textContent = rate + '%';
+  const fs = document.getElementById('f-sent'); if (fs) fs.textContent = freqTotal;
+  const fb = document.getElementById('f-blocked'); if (fb) fb.textContent = freqTotal - freqSuccess;
+}
+
+/* =====================================================
+   INIT
+   ===================================================== */
+renderCards();
+renderTimeline();
+renderCategories();
+initSecNav();
+initExperiments();
+</script>
+</body>
+</html>

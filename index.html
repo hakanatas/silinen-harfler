@@ -47,13 +47,14 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .hdr{
   width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border-bottom:1px solid var(--gray-100);padding:16px 24px;
-  display:flex;justify-content:center;align-items:center;
+  display:flex;justify-content:space-between;align-items:center;
   position:sticky;top:0;z-index:40;
 }
 .hdr-inner{display:flex;align-items:center;gap:12px}
 .hdr-icon{width:40px;height:40px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;font-weight:700}
 .hdr-title{font-family:var(--font-display);font-size:1.5rem;color:var(--teal);letter-spacing:.02em;font-weight:700}
 .hdr-sub{font-size:.8rem;color:var(--gray-400);margin-left:4px}
+.hdr-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:var(--light-beige);color:var(--teal);font-weight:600;font-size:.8rem;transition:all .2s;text-decoration:none}.hdr-link:hover{background:var(--beige);transform:translateY(-1px)}
 
 /* Controls */
 .controls{
@@ -182,6 +183,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         <span class="hdr-title">Silinen Harfler</span>
         <span class="hdr-sub">Bulmaca Üretici</span>
     </div>
+    <a href="bilim-kadinlari.html" class="hdr-link" title="Bilim Kadınları">&#x1F469;&#x200D;&#x1F52C; Bilim Kadınları</a>
 </header>
 
 <!-- Controls -->
