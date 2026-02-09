@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayı Bilmecesi | Matematik Bulmaca Oyunu</title>
+<link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Forum&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;background:#FAFAFA;color:#1F2937;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:#D8C7BD;color:#22495A}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#f5f5f5}::-webkit-scrollbar-thumb{background:#D8C7BD;border-radius:3px}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+:root{
+  --teal:#22495A;--dteal:#1A3642;--beige:#D8C7BD;--lbeige:#F2EBE7;
+  --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;--g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;--g600:#4b5563;--g800:#1f2937;
+  --red50:#fef2f2;--red500:#ef4444;--grn100:#dcfce7;--grn500:#22c55e;--grn600:#16a34a;
+  --fs:'Caudex',Georgia,serif;--fd:'Forum','Caudex',serif;
+  --sc:0 4px 6px -1px rgba(0,0,0,.04);--sl:0 8px 25px rgba(0,0,0,.08);--sx:0 20px 25px -5px rgba(0,0,0,.1);
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(34,73,90,.3)}50%{box-shadow:0 0 20px rgba(34,73,90,.5)}}
+@keyframes confF{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+.bg1{position:fixed;top:0;right:0;width:500px;height:500px;background:rgba(216,199,189,.1);border-radius:50%;filter:blur(100px);z-index:-1;pointer-events:none}
+.bg2{position:fixed;bottom:0;left:0;width:600px;height:600px;background:rgba(34,73,90,.05);border-radius:50%;filter:blur(120px);z-index:-1;pointer-events:none}
+.card{background:#fff;box-shadow:var(--sc);border:1px solid rgba(229,231,235,.5);border-radius:1rem}
+.screen{display:none}.screen.active{display:flex;flex-direction:column;align-items:center}
+.sp{padding:16px;flex:1;overflow-y:auto}@media(min-width:768px){.sp{padding:32px}}
+
+.hdr{width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--g100);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:40}
+@media(min-width:768px){.hdr{padding:12px 32px}}
+.hdr-logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.hdr-ic{width:32px;height:32px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.hdr-t{font-family:var(--fd);font-size:1.25rem;color:var(--teal);font-weight:700}
+.bi{width:32px;height:32px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;color:var(--g500);transition:background .2s;font-size:14px}.bi:hover{background:var(--g200)}
+
+/* MENU */
+.mw{width:100%;max-width:48rem;margin:0 auto}
+.hero{text-align:center;margin-bottom:2rem}
+.hero-ic{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:var(--lbeige);color:var(--teal);margin-bottom:16px;box-shadow:0 8px 25px rgba(216,199,189,.2);font-size:2.5rem}
+.hero h1{font-size:2.25rem;font-family:var(--fd);font-weight:700;color:var(--teal);margin-bottom:8px}
+@media(min-width:768px){.hero h1{font-size:3rem}}
+.hero p{color:var(--g500);font-size:1rem;max-width:32rem;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;max-width:28rem;margin-left:auto;margin-right:auto}
+.stc{text-align:center;padding:12px}
+.stl{font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.08em;font-weight:700;display:block}
+.stv{font-size:1.25rem;font-family:var(--fs);font-weight:700;color:var(--teal)}
+
+.ds{margin-top:24px}
+.dt{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dt h3{font-family:var(--fd);font-size:1.125rem;font-weight:700;color:var(--teal)}
+.db{font-size:.65rem;padding:2px 8px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.db.easy{background:#dcfce7;color:#16a34a}.db.med{background:#fef3c7;color:#d97706}.db.hard{background:#fee2e2;color:#dc2626}
+
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.lc{padding:16px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.lc:hover{transform:translateY(-2px);box-shadow:var(--sl)}
+.lc.done::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grn500)}
+.ln{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--teal)}
+.ld{font-size:.7rem;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-top:2px}
+.ls{margin-top:6px;font-size:.875rem}
+.btn-tm{display:flex;align-items:center;gap:8px;margin:0 auto 24px;padding:12px 24px;background:var(--teal);color:#fff;font-weight:600;font-size:.875rem;border-radius:12px;box-shadow:0 4px 12px rgba(34,73,90,.2);transition:background .2s}.btn-tm:hover{background:var(--dteal)}
+
+/* TUTORIAL */
+.tw{width:100%;max-width:40rem;margin:0 auto}
+.tp{display:flex;gap:8px;margin-bottom:24px;justify-content:center}
+.td{width:10px;height:10px;border-radius:50%;background:var(--g200);transition:all .3s}.td.act{background:var(--teal);transform:scale(1.2)}.td.dn{background:var(--grn500)}
+.tc{padding:24px;text-align:center}@media(min-width:768px){.tc{padding:32px}}
+.tc h2{font-family:var(--fd);font-size:1.5rem;color:var(--teal);margin-bottom:12px}
+.tc p{color:var(--g500);margin-bottom:12px;line-height:1.7}
+.hl{background:var(--lbeige);padding:2px 8px;border-radius:6px;color:var(--teal);font-weight:600}
+.tb{display:flex;gap:8px;margin-top:24px;justify-content:center}
+.bt{padding:10px 24px;border-radius:12px;font-weight:600;font-size:.875rem;transition:all .2s}
+.btp{background:#fff;border:1px solid var(--g200);color:var(--g600)}.btp:hover{background:var(--g50)}
+.btn{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(34,73,90,.2)}.btn:hover{background:var(--dteal)}
+.bsk{color:var(--g400);font-size:.75rem;text-decoration:underline;margin-top:12px;display:inline-block}
+.rc{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:12px;background:var(--g50);border-radius:12px;margin-bottom:8px}
+.ri{width:32px;height:32px;border-radius:8px;background:var(--lbeige);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;font-weight:700}
+.rt{font-size:.85rem;color:var(--g600);line-height:1.5}.rt strong{color:var(--teal)}
+.tbk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+
+/* GAME */
+.gw{width:100%;max-width:700px;margin:0 auto}
+.gh{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.bb{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--g200);display:flex;align-items:center;justify-content:center;color:var(--g500);transition:background .2s;font-size:18px}.bb:hover{background:var(--g50)}
+.gi{flex:1}.gil{font-size:.65rem;color:var(--g400);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.gin{font-family:var(--fd);font-size:1.125rem;font-weight:700;color:var(--teal)}
+.gt{text-align:right}.gtl{font-size:.65rem;color:var(--g400);text-transform:uppercase;letter-spacing:.1em;font-weight:700;display:block}.gtv{font-family:var(--fs);font-size:1.25rem;font-weight:700;color:var(--teal)}
+.pb{text-align:center;padding-right:60px;padding-bottom:52px;margin-bottom:8px}
+.pw{position:relative;display:inline-block}
+.pg{display:inline-grid;gap:3px}
+.pc{display:flex;align-items:center;justify-content:center;font-weight:700;border-radius:8px;transition:all .15s;user-select:none}
+.pc.op{background:var(--g100);color:var(--g600);font-size:1.4rem}
+.pc.bk{background:var(--g800)}
+.pc.em{background:#fff;border:2px solid var(--g200);cursor:pointer;font-family:var(--fs);font-size:1.7rem;color:var(--teal)}
+.pc.fx{background:var(--lbeige);color:var(--teal);font-family:var(--fs);font-size:1.7rem;cursor:default;border:2px solid var(--beige)}
+.pc.em:hover{border-color:var(--teal);background:var(--lbeige)}
+.pc.em.sl{border-color:var(--teal);background:var(--lbeige);box-shadow:0 0 12px rgba(34,73,90,.2)}
+.pc.em.ok{border-color:var(--grn500);background:var(--grn100);color:var(--grn600)}
+.pc.em.er{border-color:var(--red500);background:var(--red50);color:var(--red500);animation:shake .4s}
+.rl{position:absolute;display:flex;align-items:center;font-weight:700;font-family:var(--fs);font-size:1.2rem}
+.rl .eq{color:var(--g400);margin-right:4px}.rl .rv{color:var(--teal)}
+.nb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--g200)}
+.nbtn{width:56px;height:56px;border-radius:12px;background:#fff;border:2px solid var(--g200);font-family:var(--fs);font-weight:700;font-size:1.4rem;color:var(--teal);transition:all .15s;display:flex;align-items:center;justify-content:center}
+.nbtn:hover{border-color:var(--teal);background:var(--lbeige);transform:translateY(-2px)}
+.nbtn.used{opacity:.2;pointer-events:none;border-style:dashed}
+.ga{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.gbtn{padding:10px 18px;border-radius:12px;font-weight:600;font-size:.8rem;transition:all .2s;display:flex;align-items:center;gap:6px}
+.gcl{background:#fff;border:1px solid var(--g200);color:var(--g600)}.gcl:hover{background:var(--g50)}
+.ghi{background:#fff;border:1px solid var(--beige);color:var(--teal)}.ghi:hover{background:var(--lbeige)}
+.gch{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(34,73,90,.2)}.gch:hover{background:var(--dteal)}
+.hc{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--beige);color:var(--teal);font-size:.7rem;font-weight:700}
+.ef{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.er2{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;font-size:.8rem;font-weight:600}
+.er2.ok{background:var(--grn100);color:var(--grn600)}.er2.fail{background:var(--red50);color:var(--red500)}.er2.pend{background:var(--g50);color:var(--g400)}
+.loading{text-align:center;padding:40px;color:var(--g400);font-size:.9rem}
+.loading .spin{display:inline-block;width:24px;height:24px;border:3px solid var(--g200);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* WIN */
+.wo{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}.wo.act{display:flex}
+.wc{padding:32px;max-width:24rem;width:calc(100% - 32px);text-align:center;border-radius:1.5rem;background:#fff;box-shadow:var(--sx);animation:slideUp .5s}
+.wi{font-size:3rem;margin-bottom:12px}.wt{font-family:var(--fd);font-size:1.75rem;font-weight:700;color:var(--teal);margin-bottom:4px}
+.wsub{color:var(--g400);font-size:.875rem;margin-bottom:16px}.wst{font-size:2rem;margin-bottom:16px}
+.wss{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.ws{background:var(--g50);border-radius:12px;padding:12px}.wsl{font-size:10px;color:var(--g400);text-transform:uppercase;font-weight:700;display:block}.wsv{font-size:1.125rem;font-family:var(--fs);font-weight:700;color:var(--teal)}
+.wb{display:flex;gap:8px}
+.wb1{flex:1;padding:12px;background:#fff;border:1px solid var(--g200);color:var(--g600);font-weight:600;border-radius:12px;font-size:.875rem;transition:background .2s}.wb1:hover{background:var(--g50)}
+.wb2{flex:1;padding:12px;background:var(--teal);color:#fff;font-weight:600;border-radius:12px;font-size:.875rem;transition:background .2s;box-shadow:0 4px 12px rgba(34,73,90,.2)}.wb2:hover{background:var(--dteal)}
+.cf{position:fixed;top:-10px;width:10px;height:10px;z-index:60;pointer-events:none;border-radius:2px;animation:confF 3s linear forwards}
+</style>
+</head>
+<body>
+<div class="bg1"></div><div class="bg2"></div>
+
+<header class="hdr">
+  <div class="hdr-logo" onclick="showScr('menu')"><div class="hdr-ic">#</div><span class="hdr-t">Sayı Bilmecesi</span></div>
+  <div style="display:flex;gap:12px;align-items:center"><button class="bi" onclick="showScr('tutorial')" title="Nasıl Oynanır">?</button></div>
+</header>
+
+<div id="scr-menu" class="screen active sp">
+  <div class="mw">
+    <div class="hero">
+      <div class="hero-ic">&#x1f9e9;</div>
+      <h1>Sayı Bilmecesi</h1>
+      <p>Boş karelere sayılar yerleştirerek tüm satırları ve sütunları doğru sonuca ulaştır!</p>
+    </div>
+    <div class="stats"><div class="stc card"><span class="stl">Çözülen</span><span class="stv" id="st-d">0</span></div><div class="stc card"><span class="stl">En İyi Süre</span><span class="stv" id="st-b">--</span></div><div class="stc card"><span class="stl">Yıldız</span><span class="stv" id="st-s">0</span></div></div>
+    <button class="btn-tm" onclick="showScr('tutorial')">&#x2753; Nasıl Oynanır?</button>
+    <div class="ds"><div class="dt"><h3>Kolay</h3><span class="db easy">3x3 Izgara</span></div><div class="lg" id="lv-e"></div></div>
+    <div class="ds"><div class="dt"><h3>Orta</h3><span class="db med">5x5 İpuculu</span></div><div class="lg" id="lv-m"></div></div>
+    <div class="ds"><div class="dt"><h3>Zor</h3><span class="db hard">5x5 Tam</span></div><div class="lg" id="lv-h"></div></div>
+  </div>
+</div>
+
+<div id="scr-tutorial" class="screen sp"><div class="tw"><div class="tp" id="tp"></div><div id="tb"></div><button class="bsk" onclick="showScr('menu')">Atla ve oynamaya başla</button></div></div>
+
+<div id="scr-game" class="screen sp">
+  <div class="gw">
+    <div class="gh"><button class="bb" onclick="bk()">&#x2190;</button><div class="gi"><span class="gil">Seviye</span><span class="gin" id="gn">1</span></div><div class="gt"><span class="gtl">Süre</span><span class="gtv" id="gtm">00:00</span></div></div>
+    <div class="pb" id="pbox"></div>
+    <div class="nb" id="nbank"></div>
+    <div class="ga">
+      <button class="gbtn gcl" onclick="clr()">&#x1f5d1;&#xfe0e; Temizle</button>
+      <button class="gbtn ghi" onclick="hint()">&#x1f4a1; İpucu <span class="hc" id="hcnt">3</span></button>
+      <button class="gbtn gch" onclick="chk()">&#x2714;&#xfe0e; Kontrol Et</button>
+    </div>
+    <div class="ef" id="efb"></div>
+  </div>
+</div>
+
+<div class="wo" id="wov">
+  <div class="wc">
+    <div class="wi">&#x1f389;</div><div class="wt">Tebrikler!</div>
+    <div class="wsub" id="wsub">Bilmeceyi çözdün!</div>
+    <div class="wst" id="wstar"></div>
+    <div class="wss"><div class="ws"><span class="wsl">Süre</span><span class="wsv" id="wtm">00:00</span></div><div class="ws"><span class="wsl">İpucu</span><span class="wsv" id="whi">0</span></div></div>
+    <div class="wb"><button class="wb1" onclick="rpl()">&#x1f504; Yeni Bulmaca</button><button class="wb2" onclick="wov.classList.remove('act');showScr('menu')">Menü &#x2192;</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   LEVEL DEFINITIONS
+   size: 3 = 3x3 grid (4 cells, digits 1-4)
+         5 = 5x5 grid (9 cells, digits 1-9)
+   prefilled: number of cells revealed at start (medium)
+   ===================================================== */
+const LVLS=[
+  // EASY: 3x3 grid, only + and -
+  // ops: [row0_ops, [col0_op, col1_op], row2_ops]
+  {id:1,d:'easy',size:3,prefilled:0,n:'Toplama Çıkarma',ops:[['+'],['+','-'],['-']]},
+  {id:2,d:'easy',size:3,prefilled:0,n:'Denge Oyunu',ops:[['-'],['-','+'],['+']]},
+  {id:3,d:'easy',size:3,prefilled:0,n:'Artı Eksi',ops:[['+'],['+','-'],['-']]},
+  {id:4,d:'easy',size:3,prefilled:0,n:'İlk Adımlar',ops:[['-'],['+','-'],['+']]},
+  // MEDIUM: 5x5 grid, 3 prefilled, + - and some *
+  {id:5,d:'medium',size:5,prefilled:3,n:'Çarpma Başlar',ops:[['*','-'],['+','-','+'],['+','-'],['-','+','-'],['-','+']]},
+  {id:6,d:'medium',size:5,prefilled:3,n:'Karışık İşlem',ops:[['+','*'],['-','-','+'],['-','+'],['+','+','-'],['*','-']]},
+  {id:7,d:'medium',size:5,prefilled:3,n:'Bölme Giriş',ops:[['/','+'],['+','-','*'],['-','+'],['-','+','-'],['+','-']]},
+  {id:8,d:'medium',size:5,prefilled:3,n:'Derin Düşün',ops:[['*','+'],['-','-','-'],['+','-'],['+','+','+'],['-','*']]},
+  // HARD: 5x5 grid, 0 prefilled, heavy * and /
+  {id:9,d:'hard',size:5,prefilled:0,n:'Uzman',ops:[['/','*'],['-','+','+'],['+','-'],['+','-','*'],['*','/']]},
+  {id:10,d:'hard',size:5,prefilled:0,n:'Beyin Fırtınası',ops:[['*','/'],['+','*','-'],['/','-'],['-','-','+'],['*','+']]},
+  {id:11,d:'hard',size:5,prefilled:0,n:'Son Sınav',ops:[['+','*'],['*','-','/'],['-','+'],['+','+','-'],['/','-']]},
+  {id:12,d:'hard',size:5,prefilled:0,n:'Efsane',ops:[['*','/'],['-','+','-'],['+','*'],['*','-','+'],['/','+']]},
+];
+
+/* =====================================================
+   PUZZLE GENERATOR
+   ===================================================== */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function buildGrid(ops,size){
+  const g=[];
+  if(size===3){
+    // 3x3: Row0=E op E, Row1=op B op, Row2=E op E
+    g.push(['E',ops[0][0],'E']);
+    g.push([ops[1][0],'B',ops[1][1]]);
+    g.push(['E',ops[2][0],'E']);
+  }else{
+    for(let r=0;r<5;r++){
+      const row=[];
+      if(r%2===0){row.push('E',ops[r][0],'E',ops[r][1],'E')}
+      else{row.push(ops[r][0],'B',ops[r][1],'B',ops[r][2])}
+      g.push(row);
+    }
+  }
+  return g;
+}
+
+function ev(tokens){
+  if(!tokens||tokens.length<1)return null;
+  let s=[tokens[0]];
+  for(let i=1;i<tokens.length;i+=2){
+    const o=tokens[i],n=tokens[i+1];
+    if(o==='*'||o==='/'){const p=s.pop();s.push(o==='*'?p*n:p/n)}
+    else s.push(o,n);
+  }
+  let r=s[0];
+  for(let i=1;i<s.length;i+=2){if(s[i]==='+')r+=s[i+1];else r-=s[i+1]}
+  return r;
+}
+
+function getRowTokens(grid,sol,row){
+  const t=[];
+  for(let c=0;c<grid[row].length;c++){
+    const v=grid[row][c];
+    if(v==='E'||v==='F'){const k=row+'-'+c;t.push(sol[k])}
+    else if(v!=='B')t.push(v);
+  }
+  return t;
+}
+function getColTokens(grid,sol,col){
+  const t=[];
+  for(let r=0;r<grid.length;r++){
+    const v=grid[r][col];
+    if(v==='E'||v==='F'){const k=r+'-'+col;t.push(sol[k])}
+    else if(v!=='B')t.push(v);
+  }
+  return t;
+}
+
+function isInt(n){return Number.isFinite(n)&&Math.abs(n-Math.round(n))<0.0001}
+
+function generatePuzzle(lv){
+  const size=lv.size||5;
+  const grid=buildGrid(lv.ops,size);
+  const sz=size;
+
+  // Determine empty cell positions and digit pool
+  const cells=[];
+  for(let r=0;r<sz;r++)for(let c=0;c<grid[r].length;c++)if(grid[r][c]==='E')cells.push(r+'-'+c);
+  const digitCount=cells.length; // 4 for 3x3, 9 for 5x5
+  const allDigits=[];for(let i=1;i<=digitCount;i++)allDigits.push(i);
+
+  // Number rows and cols (even indices)
+  const numRows=[];for(let r=0;r<sz;r+=2)numRows.push(r);
+  const numCols=[];for(let c=0;c<grid[0].length;c+=2)numCols.push(c);
+
+  for(let attempt=0;attempt<50000;attempt++){
+    const perm=shuffle(allDigits);
+    const sol={};
+    cells.forEach((k,i)=>sol[k]=perm[i]);
+
+    let valid=true;
+    const rowR=[];
+    for(const r of numRows){
+      const t=getRowTokens(grid,sol,r);
+      const v=ev(t);
+      if(!isInt(v)){valid=false;break}
+      rowR.push(Math.round(v));
+    }
+    if(!valid)continue;
+
+    const colR=[];
+    for(const c of numCols){
+      const t=getColTokens(grid,sol,c);
+      const v=ev(t);
+      if(!isInt(v)){valid=false;break}
+      colR.push(Math.round(v));
+    }
+    if(!valid)continue;
+
+    const allR=[...rowR,...colR];
+    if(allR.some(v=>Math.abs(v)>99))continue;
+
+    // Build full-size result arrays with nulls for operator rows/cols
+    const fullRowR=[];for(let r=0;r<sz;r++)fullRowR.push(r%2===0?rowR.shift():null);
+    const fullColR=[];for(let c=0;c<grid[0].length;c++)fullColR.push(c%2===0?colR.shift():null);
+
+    // Handle prefilled cells
+    const prefilled=lv.prefilled||0;
+    let playerDigits=[...allDigits];
+    if(prefilled>0){
+      const preIdxs=shuffle([...Array(cells.length).keys()]).slice(0,prefilled);
+      preIdxs.forEach(i=>{
+        const k=cells[i];
+        grid[parseInt(k[0])][parseInt(k[2])]='F'; // mark as fixed
+      });
+      // Remove prefilled digits from player pool
+      const fixedDigits=preIdxs.map(i=>sol[cells[i]]);
+      playerDigits=allDigits.filter((_,i)=>!preIdxs.includes(i));
+    }
+
+    return {grid,sol,digits:playerDigits,size:sz,
+      rowR:fullRowR,colR:fullColR};
+  }
+  return null;
+}
+
+/* =====================================================
+   STATE
+   ===================================================== */
+let S={lvl:null,puz:null,sel:null,pg:{},timer:0,tI:null,hints:3,hU:0,done:{}};
+const wov=document.getElementById('wov');
+
+function load(){try{S.done=JSON.parse(localStorage.getItem('sb2')||'{}').d||{}}catch(e){}}
+function save(){try{localStorage.setItem('sb2',JSON.stringify({d:S.done}))}catch(e){}}
+
+function showScr(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+n).classList.add('active');
+  if(n==='menu')renderMenu();if(n==='tutorial')initTut();
+  if(S.tI&&n!=='game'){clearInterval(S.tI);S.tI=null}
+}
+function bk(){if(S.tI){clearInterval(S.tI);S.tI=null}showScr('menu')}
+
+/* MENU */
+function renderMenu(){
+  load();
+  let nd=Object.keys(S.done).length,ts=0,bt=Infinity;
+  Object.values(S.done).forEach(v=>{ts+=v.s||0;if(v.t<bt)bt=v.t});
+  document.getElementById('st-d').textContent=nd;
+  document.getElementById('st-s').textContent=ts;
+  document.getElementById('st-b').textContent=bt<Infinity?fT(bt):'--';
+
+  [{k:'e',d:'easy'},{k:'m',d:'medium'},{k:'h',d:'hard'}].forEach(({k,d})=>{
+    const c=document.getElementById('lv-'+k);c.innerHTML='';
+    LVLS.filter(l=>l.d===d).forEach(lv=>{
+      const dn=!!S.done[lv.id];
+      const el=document.createElement('div');
+      el.className='lc card'+(dn?' done':'');
+      const st=dn?S.done[lv.id].s:0;
+      el.innerHTML=`<div class="ln">${lv.id}</div><div class="ld">${lv.n}</div><div class="ls">${'\u2b50'.repeat(st)}${'\u2606'.repeat(3-st)}</div>`;
+      el.onclick=()=>startLvl(lv.id);
+      c.appendChild(el);
+    });
+  });
+}
+
+function startLvl(id){
+  const lv=LVLS.find(l=>l.id===id);if(!lv)return;
+  S.lvl=lv;S.pg={};S.sel=null;S.timer=0;S.hints=3;S.hU=0;
+  showScr('game');
+
+  const box=document.getElementById('pbox');
+  box.innerHTML='<div class="loading"><div class="spin"></div><br>Bulmaca hazırlanıyor...</div>';
+  document.getElementById('gn').textContent=lv.id+' - '+lv.n;
+  document.getElementById('hcnt').textContent=S.hints;
+  document.getElementById('efb').innerHTML='';
+
+  setTimeout(()=>{
+    S.puz=generatePuzzle(lv);
+    if(!S.puz){box.innerHTML='<div class="loading">Bulmaca üretilemedi, tekrar deneyin.</div>';return}
+    if(S.tI)clearInterval(S.tI);
+    S.timer=0;uT();
+    S.tI=setInterval(()=>{S.timer++;uT()},1000);
+    renderGrid();renderBank();
+  },50);
+}
+
+/* GAME */
+function renderGrid(){
+  const p=S.puz;if(!p)return;
+  const sz=p.size;
+  const cols=p.grid[0].length;
+  const box=document.getElementById('pbox');box.innerHTML='';
+  const w=document.createElement('div');w.className='pw';
+  const g=document.createElement('div');g.className='pg';
+
+  // Cell size: bigger for 3x3
+  let cs;
+  if(sz===3){cs=innerWidth>=768?110:innerWidth>=500?90:74}
+  else{cs=innerWidth>=768?92:innerWidth>=500?72:58}
+
+  g.style.gridTemplateColumns=`repeat(${cols},${cs}px)`;
+  g.style.gridTemplateRows=`repeat(${sz},${cs}px)`;
+
+  for(let r=0;r<sz;r++)for(let c=0;c<cols;c++){
+    const v=p.grid[r][c],el=document.createElement('div');
+    el.className='pc';el.dataset.r=r;el.dataset.c=c;
+    if(v==='E'){
+      el.classList.add('em');const k=r+'-'+c;
+      if(S.pg[k])el.textContent=S.pg[k];
+      if(S.sel===k)el.classList.add('sl');
+      el.onclick=()=>{S.sel=k;renderGrid()};
+    }else if(v==='F'){
+      el.classList.add('fx');const k=r+'-'+c;
+      el.textContent=p.sol[k];
+    }else if(v==='B')el.classList.add('bk');
+    else{el.classList.add('op');el.textContent=v==='*'?'\u00d7':v==='/'?'\u00f7':v}
+    g.appendChild(el);
+  }
+  w.appendChild(g);
+
+  const gap=3;
+  // Row results (right side)
+  for(let r=0;r<sz;r++){
+    if(p.rowR[r]===null)continue;
+    const lb=document.createElement('div');lb.className='rl';
+    lb.style.right='-54px';lb.style.top=(r*(cs+gap)+cs/2-10)+'px';
+    lb.innerHTML=`<span class="eq">=</span><span class="rv">${p.rowR[r]}</span>`;
+    w.appendChild(lb);
+  }
+  // Col results (bottom)
+  const gridH=sz*cs+(sz-1)*gap;
+  for(let c=0;c<cols;c++){
+    if(p.colR[c]===null)continue;
+    const lb=document.createElement('div');lb.className='rl';
+    lb.style.top=(gridH+6)+'px';lb.style.left=(c*(cs+gap)+cs/2-14)+'px';
+    lb.style.flexDirection='column';
+    lb.innerHTML=`<span class="eq">=</span><span class="rv">${p.colR[c]}</span>`;
+    w.appendChild(lb);
+  }
+  box.appendChild(w);
+}
+
+function renderBank(){
+  const p=S.puz;if(!p)return;
+  const bk=document.getElementById('nbank');bk.innerHTML='';
+  const used=Object.values(S.pg);
+  const av={};p.digits.forEach(d=>av[d]=(av[d]||0)+1);
+  used.forEach(d=>{if(av[d])av[d]--});
+  p.digits.forEach((d,i)=>{
+    const b=document.createElement('button');b.className='nbtn';b.textContent=d;
+    let cnt=0;for(let j=0;j<=i;j++)if(p.digits[j]===d)cnt++;
+    if(cnt<=used.filter(v=>v===d).length)b.classList.add('used');
+    b.onclick=()=>placeN(d);
+    bk.appendChild(b);
+  });
+}
+
+function eK(){
+  const p=S.puz,ks=[];if(!p)return ks;
+  const sz=p.size,cols=p.grid[0].length;
+  for(let r=0;r<sz;r++)for(let c=0;c<cols;c++)if(p.grid[r][c]==='E')ks.push(r+'-'+c);
+  return ks;
+}
+
+function placeN(d){
+  if(!S.sel||!S.puz)return;
+  const av2={};S.puz.digits.forEach(x=>av2[x]=(av2[x]||0)+1);
+  const tmp={...S.pg};delete tmp[S.sel];
+  Object.values(tmp).forEach(x=>{if(av2[x])av2[x]--});
+  if(!av2[d]||av2[d]<=0)return;
+  S.pg[S.sel]=d;
+  const ek=eK(),ci=ek.indexOf(S.sel);
+  let nx=null;
+  for(let i=ci+1;i<ek.length;i++){if(!S.pg[ek[i]]){nx=ek[i];break}}
+  if(!nx)for(let i=0;i<ci;i++){if(!S.pg[ek[i]]){nx=ek[i];break}}
+  S.sel=nx;renderGrid();renderBank();
+}
+
+function clr(){S.pg={};S.sel=eK()[0]||null;renderGrid();renderBank();document.getElementById('efb').innerHTML=''}
+
+function hint(){
+  if(S.hints<=0||!S.puz)return;
+  const ek=eK(),cands=ek.filter(k=>S.pg[k]!==S.puz.sol[k]);
+  if(!cands.length)return;
+  const pick=cands[Math.floor(Math.random()*cands.length)];
+  S.pg[pick]=S.puz.sol[pick];S.hints--;S.hU++;
+  document.getElementById('hcnt').textContent=S.hints;
+  renderGrid();renderBank();
+  if(ek.every(k=>S.pg[k]!==undefined))chk();
+}
+
+function chk(){
+  const p=S.puz;if(!p)return;
+  const sz=p.size,cols=p.grid[0].length;
+  const fb=document.getElementById('efb');fb.innerHTML='';
+  let ok=true,res=[];
+
+  // Build full solution map (player + fixed)
+  const fullSol={...p.sol};
+  for(let r=0;r<sz;r++)for(let c=0;c<cols;c++){
+    const k=r+'-'+c;
+    if(p.grid[r][c]==='E'&&S.pg[k]!==undefined)fullSol[k]=S.pg[k];
+  }
+
+  for(let r=0;r<sz;r++){
+    if(p.rowR[r]===null)continue;
+    const t=[];let miss=false;
+    for(let c=0;c<cols;c++){
+      const v=p.grid[r][c];
+      if(v==='E'){const k=r+'-'+c;if(S.pg[k]===undefined){miss=true;break}t.push(S.pg[k])}
+      else if(v==='F'){t.push(p.sol[r+'-'+c])}
+      else if(v!=='B')t.push(v);
+    }
+    if(miss){res.push({l:'Satır '+(r+1),s:'pend',d:'Eksik sayı'});ok=false;continue}
+    const val=ev(t),tgt=p.rowR[r];
+    if(Math.abs(val-tgt)<0.001)res.push({l:'Satır '+(r+1),s:'ok',d:val+' = '+tgt+' \u2713'});
+    else{res.push({l:'Satır '+(r+1),s:'fail',d:parseFloat(val.toFixed(2))+' \u2260 '+tgt});ok=false}
+  }
+  for(let c=0;c<cols;c++){
+    if(p.colR[c]===null)continue;
+    const t=[];let miss=false;
+    for(let r=0;r<sz;r++){
+      const v=p.grid[r][c];
+      if(v==='E'){const k=r+'-'+c;if(S.pg[k]===undefined){miss=true;break}t.push(S.pg[k])}
+      else if(v==='F'){t.push(p.sol[r+'-'+c])}
+      else if(v!=='B')t.push(v);
+    }
+    if(miss){res.push({l:'Sütun '+(c+1),s:'pend',d:'Eksik sayı'});ok=false;continue}
+    const val=ev(t),tgt=p.colR[c];
+    if(Math.abs(val-tgt)<0.001)res.push({l:'Sütun '+(c+1),s:'ok',d:val+' = '+tgt+' \u2713'});
+    else{res.push({l:'Sütun '+(c+1),s:'fail',d:parseFloat(val.toFixed(2))+' \u2260 '+tgt});ok=false}
+  }
+  res.forEach(r=>{
+    const el=document.createElement('div');el.className='er2 '+r.s;
+    el.innerHTML=`<strong>${r.l}:</strong> ${r.d}`;fb.appendChild(el);
+  });
+  eK().forEach(k=>{
+    const[rr,cc]=k.split('-');
+    const cell=document.querySelector(`.pc[data-r="${rr}"][data-c="${cc}"]`);
+    if(!cell)return;cell.classList.remove('ok','er');
+    if(S.pg[k]===S.puz.sol[k])cell.classList.add('ok');
+    else if(S.pg[k]!==undefined)cell.classList.add('er');
+  });
+  if(ok)win();
+}
+
+function win(){
+  clearInterval(S.tI);S.tI=null;
+  const t=S.timer;let st=3;
+  if(S.hU>=2)st=2;if(S.hU>=3)st=1;if(t>300)st=Math.max(1,st-1);
+  const prev=S.done[S.lvl.id];
+  if(!prev||prev.s<st)S.done[S.lvl.id]={s:st,t};
+  save();
+  document.getElementById('wtm').textContent=fT(t);
+  document.getElementById('whi').textContent=S.hU;
+  document.getElementById('wstar').innerHTML='\u2b50'.repeat(st)+'\u2606'.repeat(3-st);
+  document.getElementById('wsub').textContent=st===3?'Mükemmel! Tam puan!':st===2?'Harika!':'Başardın!';
+  wov.classList.add('act');
+  const cols=['#22495A','#D8C7BD','#22c55e','#3b82f6','#f97316','#8b5cf6','#ec4899'];
+  for(let i=0;i<40;i++){const e=document.createElement('div');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=cols[~~(Math.random()*cols.length)];e.style.width=(6+Math.random()*8)+'px';e.style.height=(6+Math.random()*8)+'px';e.style.animationDelay=Math.random()+'s';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}
+}
+function rpl(){wov.classList.remove('act');startLvl(S.lvl.id)}
+
+function fT(s){return String(~~(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function uT(){document.getElementById('gtm').textContent=fT(S.timer)}
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{
+  if(!S.puz||!document.getElementById('scr-game').classList.contains('active'))return;
+  const n=parseInt(e.key);
+  const maxD=S.puz.digits.length>0?Math.max(...S.puz.digits):9;
+  if(n>=1&&n<=maxD&&S.sel){
+    if(S.puz.digits.includes(n)){
+      const av={};S.puz.digits.forEach(x=>av[x]=(av[x]||0)+1);
+      const tmp={...S.pg};delete tmp[S.sel];
+      Object.values(tmp).forEach(x=>{if(av[x])av[x]--});
+      if(av[n]>0){S.pg[S.sel]=n;const ek=eK(),ci=ek.indexOf(S.sel);let nx=null;for(let i=ci+1;i<ek.length;i++){if(!S.pg[ek[i]]){nx=ek[i];break}}if(!nx)for(let i=0;i<ci;i++){if(!S.pg[ek[i]]){nx=ek[i];break}}S.sel=nx;renderGrid();renderBank()}
+    }
+  }
+  if((e.key==='Backspace'||e.key==='Delete')&&S.sel&&S.pg[S.sel]){delete S.pg[S.sel];renderGrid();renderBank()}
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)&&S.sel){
+    e.preventDefault();const[r,c]=S.sel.split('-').map(Number),ek=eK();let t=null;
+    if(e.key==='ArrowRight')t=ek.find(k=>{const[rr,cc]=k.split('-').map(Number);return rr===r&&cc>c});
+    if(e.key==='ArrowLeft')t=[...ek].reverse().find(k=>{const[rr,cc]=k.split('-').map(Number);return rr===r&&cc<c});
+    if(e.key==='ArrowDown')t=ek.find(k=>{const[rr,cc]=k.split('-').map(Number);return cc===c&&rr>r});
+    if(e.key==='ArrowUp')t=[...ek].reverse().find(k=>{const[rr,cc]=k.split('-').map(Number);return cc===c&&rr<r});
+    if(t){S.sel=t;renderGrid()}
+  }
+  if(e.key==='Enter')chk();
+});
+
+/* TUTORIAL */
+const TS=[
+  {t:'Sayı Bilmecesine Hoş Geldin!',h:'<p>Bu oyunda, boş karelere sayılar yerleştirerek satırlardaki ve sütunlardaki matematiksel eşitlikleri sağlayacaksın.</p><p>Zorluğa göre <strong>3\u00d73</strong> veya <strong>5\u00d75</strong> ızgaralar seni bekliyor!</p><div style="font-size:3rem;margin:16px 0">&#x1f9e9;</div>'},
+  {t:'Izgarayı Tanıyalım',h:'<p>Izgarada 4 tip kare var:</p><div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:300px"><div class="rc"><div class="ri" style="background:#fff;border:2px dashed var(--teal)">?</div><div class="rt"><strong>Boş Kare:</strong> Buraya sayı yerleştir</div></div><div class="rc"><div class="ri" style="background:var(--g100);color:var(--g600)">+</div><div class="rt"><strong>İşlem Karesi:</strong> +, -, \u00d7, \u00f7</div></div><div class="rc"><div class="ri" style="background:var(--g800)"></div><div class="rt"><strong>Siyah Kare:</strong> Atlanır</div></div><div class="rc"><div class="ri" style="background:var(--lbeige);color:var(--teal)">5</div><div class="rt"><strong>Sonuç:</strong> Satır/sütunun hedef değeri</div></div></div>'},
+  {t:'Nasıl Hesaplanır?',h:'<p>Her satır ve sütun bir <strong>matematiksel ifade</strong> oluşturur.</p><div style="display:flex;align-items:center;gap:6px;justify-content:center;margin:16px 0;font-size:1.25rem;font-weight:700"><span style="color:var(--teal);background:var(--lbeige);padding:6px 12px;border-radius:8px">9</span><span style="color:var(--g500)">\u00f7</span><span style="color:var(--teal);background:var(--lbeige);padding:6px 12px;border-radius:8px">3</span><span style="color:var(--g500)">+</span><span style="color:var(--teal);background:var(--lbeige);padding:6px 12px;border-radius:8px">2</span><span style="color:var(--g400)">=</span><span style="color:var(--grn600);font-family:var(--fs)">5</span></div><p><strong>Önemli:</strong> <span class="hl">Çarpma ve bölme</span>, toplama ve çıkarmadan <strong>önce</strong> yapılır!</p>'},
+  {t:'İşlem Önceliği',h:'<div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:320px"><div class="rc"><div class="ri">1</div><div class="rt"><strong>Önce:</strong> Çarpma (\u00d7) ve Bölme (\u00f7)</div></div><div class="rc"><div class="ri">2</div><div class="rt"><strong>Sonra:</strong> Toplama (+) ve Çıkarma (-)</div></div></div><div style="background:var(--lbeige);padding:12px;border-radius:12px;margin-top:12px"><p style="font-size:.85rem;color:var(--teal)"><strong>Örnek:</strong> 4 + 2 \u00d7 3 = 4 + 6 = <strong>10</strong></p><p style="font-size:.85rem;color:var(--red500)"><strong>Yanlış:</strong> 4 + 2 \u00d7 3 = 6 \u00d7 3 = 18 \u274c</p></div>'},
+  {t:'Deneyelim!',h:'<p>Boş kareye <strong>doğru sayıyı</strong> yerleştir:</p><div style="display:flex;align-items:center;gap:6px;justify-content:center;margin:16px 0;font-size:1.25rem;font-weight:700"><span style="color:var(--teal);background:var(--lbeige);padding:8px 14px;border-radius:8px">3</span><span style="color:var(--g500)">+</span><span id="tdc" style="padding:8px 14px;border-radius:8px;border:2px dashed var(--teal);min-width:40px;cursor:pointer;background:#fff;color:var(--teal);animation:glow 1.5s infinite">?</span><span style="color:var(--g400)">=</span><span style="color:var(--teal);font-family:var(--fs)">7</span></div><div class="tbk"><button class="nbtn" onclick="tdS(2)">2</button><button class="nbtn" onclick="tdS(4)">4</button><button class="nbtn" onclick="tdS(6)">6</button></div><div id="tdf" style="min-height:24px;font-weight:700;font-size:.875rem"></div>'},
+  {t:'Zorluk Seviyeleri',h:'<div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:320px"><div class="rc"><div class="ri" style="background:#dcfce7;color:#16a34a">3\u00d73</div><div class="rt"><strong>Kolay:</strong> Küçük ızgara, sadece toplama ve çıkarma</div></div><div class="rc"><div class="ri" style="background:#fef3c7;color:#d97706">5\u00d75</div><div class="rt"><strong>Orta:</strong> Büyük ızgara, bazı kareler önceden dolu</div></div><div class="rc"><div class="ri" style="background:#fee2e2;color:#dc2626">5\u00d75</div><div class="rt"><strong>Zor:</strong> Tüm kareler boş, çarpma ve bölme işlemleri</div></div></div>'},
+  {t:'Hazırsın!',h:'<div style="display:flex;flex-direction:column;gap:8px;margin:12px auto;max-width:320px"><div class="rc"><div class="ri">&#x1f4a1;</div><div class="rt"><strong>İpucu:</strong> Her seviyede 3 ipucu hakkın var</div></div><div class="rc"><div class="ri">\u2b50</div><div class="rt"><strong>Yıldızlar:</strong> Az ipucu + hızlı çözüm = fazla yıldız</div></div><div class="rc"><div class="ri">&#x1f504;</div><div class="rt"><strong>Yeni Bulmaca:</strong> Her girişte yeni bulmaca üretilir!</div></div></div><div style="margin-top:16px"><button class="bt btn" onclick="showScr(\'menu\')" style="font-size:1rem;padding:14px 32px">&#x1f3ae; Oynamaya Başla!</button></div>'}
+];
+let tI=0;
+function initTut(){tI=0;rTut()}
+function rTut(){
+  const pg=document.getElementById('tp'),bd=document.getElementById('tb');
+  pg.innerHTML='';TS.forEach((_,i)=>{const d=document.createElement('div');d.className='td'+(i<tI?' dn':'')+(i===tI?' act':'');pg.appendChild(d)});
+  const s=TS[tI];
+  bd.innerHTML=`<div class="tc card" style="animation:fadeIn .4s"><h2>${s.t}</h2>${s.h}<div class="tb">${tI>0?'<button class="bt btp" onclick="tP()">\u2190 Geri</button>':''}${tI<TS.length-1?'<button class="bt btn" onclick="tN()">İleri \u2192</button>':''}</div></div>`;
+}
+function tN(){if(tI<TS.length-1){tI++;rTut()}}
+function tP(){if(tI>0){tI--;rTut()}}
+function tdS(n){
+  const c=document.getElementById('tdc'),f=document.getElementById('tdf');
+  if(!c||!f)return;c.textContent=n;c.style.animation='none';
+  if(n===4){c.style.borderColor='var(--grn500)';c.style.background='var(--grn100)';c.style.color='var(--grn600)';f.textContent='Doğru! 3 + 4 = 7 \u2713';f.style.color='var(--grn600)'}
+  else{c.style.borderColor='var(--red500)';c.style.background='var(--red50)';c.style.color='var(--red500)';f.textContent='3+'+n+'='+(3+n)+', ama 7 olmalı!';f.style.color='var(--red500)';setTimeout(()=>{c.textContent='?';c.style.cssText='padding:8px 14px;border-radius:8px;border:2px dashed var(--teal);min-width:40px;cursor:pointer;background:#fff;color:var(--teal);animation:glow 1.5s infinite';f.textContent=''},1500)}
+}
+
+load();renderMenu();
+</script>
+</body>
+</html>
